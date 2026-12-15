@@ -1,6 +1,6 @@
 {
- "name": "PM TK TUNA",
- "short_name": "PM TK TUNA",
+ "name": "TUNA THỐNG KÊ",
+ "short_name": "TUNA THỐNG KÊ",
  "description": "Tổng hợp số liệu BM 07, đấu thầu, Dashboard; đọc Excel, Word, PDF, ảnh không cần mạng",
  "start_url": "./index.html",
  "scope": "./",
