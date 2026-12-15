@@ -1,0 +1,13 @@
+﻿PM TK TUNA – BẢN CHO ĐIỆN THOẠI (ANDROID, IPHONE) DÙNG KHÔNG CẦN MẠNG
+
+Thư mục này là bản web cài được (PWA). Để điện thoại cài được, thư mục cần được đặt lên một địa chỉ web có https
+(máy chủ nội bộ của cơ quan, hoặc dịch vụ trang web tĩnh). Bộ phận CNTT chỉ cần chép nguyên thư mục lên máy chủ, không cần cấu hình gì thêm.
+
+Cài trên điện thoại (chỉ cần mạng ở lần mở đầu tiên):
+- Android (Chrome): mở địa chỉ trang, chờ trang tải xong, bấm ⋮ → "Cài đặt ứng dụng" hoặc "Thêm vào Màn hình chính".
+- iPhone (Safari): mở địa chỉ trang, chờ tải xong, bấm nút Chia sẻ → "Thêm vào MH chính".
+Sau đó tắt mạng vẫn mở được từ biểu tượng PM TK TUNA trên màn hình.
+
+Trên điện thoại chọn được nhiều tệp một lúc (Excel, Word, PDF, ảnh, ảnh chụp từ máy ảnh); không chọn được cả thư mục.
+Nhận dạng ảnh trên điện thoại chậm hơn máy tính (khoảng 30 đến 90 giây một trang).
+Tệp kết quả: Android lưu vào Tải xuống hoặc mở bảng chia sẻ; iPhone mở bảng chia sẻ để lưu vào Tệp hoặc gửi Zalo, thư.

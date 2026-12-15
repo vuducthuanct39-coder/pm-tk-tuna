@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PM TK TUNA"><meta name="theme-color" content="#0f7a3d">
+<title>PM TK TUNA</title>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<script>window.offlineSave=async function(name,data){const b=data instanceof Blob?data:new Blob([data]);const f=new File([b],name);if(navigator.canShare&&/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});return}catch(e){if(e&&e.name==='AbortError')return}}const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);const t=document.getElementById("toast");if(t){t.textContent="Đã lưu "+name+" vào thư mục Tải xuống";t.style.display="block";setTimeout(()=>t.style.display="none",4000)}};
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<meta name="claude:search" content="Công cụ tổng hợp số liệu, giao diện xanh lá chủ đạo, điểm nhấn vàng và đỏ, dải tiêu đề xanh đậm có biểu đồ cột lớn của các đơn vị: chọn thư mục báo cáo, phần mềm tự đọc biểu BM 07 danh mục công trình, ghép cột, quy đổi đơn vị tính, đối chiếu dòng tổng cộng, đọc thêm biểu đấu thầu BM 10, BM 11, hiện Dashboard với thẻ số lớn, thanh tỷ lệ hoàn thành kế hoạch theo đơn vị, so sánh thực hiện và kế hoạch, thanh cơ cấu và biểu đồ vòng, xuất biểu Excel tổng hợp đúng mẫu và báo cáo Word hành chính. Có thêm tab thống kê chung cho tệp Excel, Word, PDF, ảnh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130c);--ink:light-dark(#0c1a12,#eef6f0);--card:light-dark(#ffffff,#0f2018);--soft:light-dark(#f1f6f2,#14281d);--line:light-dark(#d9e5dc,#24402f);--mute:light-dark(#4f5f55,#a9c2b2);--acc:light-dark(#0f7a3d,#3fcf7c);--acc-ink:light-dark(#ffffff,#05200f);--yel:light-dark(#f2b705,#ffd24d);--red:light-dark(#c62828,#ff6b6b);--hero:light-dark(#0b3d23,#0a2416);--ok:light-dark(#0f7a3d,#5ed58f);--warn:light-dark(#8a5a00,#ffd24d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.5px}
+h2{font-size:clamp(26px,3.4vw,34px);display:flex;gap:14px;align-items:center;margin-bottom:6px}
+h2 b{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:24px}
+pre,.scroll{overflow-x:auto}
+/* hero */
+header{position:relative;overflow:hidden;background:var(--hero);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
+header>*{position:relative;max-width:1240px;margin-inline:auto}
+header .art{position:absolute;right:-2vw;bottom:0;width:min(560px,52vw);height:100%;max-width:none;margin:0;pointer-events:none}
+header .lead{max-width:640px;color:#e3efe8;font-size:clamp(16px,1.6vw,19px);margin:14px 0 0}
+header .top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+header .brand{display:flex;gap:10px;align-items:center;font-weight:700;color:#fff}
+header .brand i{width:14px;height:14px;border-radius:3px;background:#f2b705;display:block}
+.steps{list-style:none;padding:0;margin:26px 0 0 max(0px,calc((100% - 1240px)/2));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:780px}
+.steps li{padding:12px 14px 14px;border-top:4px solid #2d5a42;color:#b9d4c4;font-size:14px;line-height:1.3}
+.steps li b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:22px;color:#fff;font-weight:800}
+.steps li.on{border-top-color:#f2b705;color:#fff}
+.steps li.done{border-top-color:#fff}
+#install{background:#f2b705;color:#0c1a12;border-color:#f2b705}
+.devhelp{margin:18px 0 0 max(0px,calc((100% - 1240px)/2));border:1px solid #2d5a42;border-radius:12px;padding:4px 16px;background:#0e2a1b;color:#e3efe8;max-width:780px}
+.devhelp summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.devhelp ol{margin:6px 0 10px;padding-left:20px}.devhelp li{margin:4px 0}.devhelp .small{color:#b9d4c4}
+nav.tabs{display:flex;gap:4px;margin-top:26px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{transition:none;flex:none;white-space:nowrap;border:0;border-radius:12px 12px 0 0;background:transparent;color:#d3e6da;min-height:52px;padding:10px 20px;font-weight:700}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+/* body */
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,30px);margin:0 0 22px;box-shadow:0 1px 0 var(--line)}
+section>p.small:first-of-type{font-size:15px;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+#drop,.drop{border:2px dashed color-mix(in srgb,var(--acc) 55%,var(--line));border-radius:16px;padding:clamp(28px,4vw,48px) 18px;text-align:center;cursor:pointer;margin-top:16px;transition:background .15s,border-color .15s;background:color-mix(in srgb,var(--acc) 5%,var(--card))}
+#drop:hover,.drop:hover,#drop.on,.drop.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+#drop strong,.drop strong{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,30px);display:block;margin-bottom:4px}
+.drop svg,#drop svg{display:block;margin:0 auto 10px;width:64px;height:52px}
+.small{font-size:13.5px;color:var(--mute)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;transition:transform .1s,background .15s}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.pri:hover:not(:disabled){filter:brightness(1.05);border-color:var(--acc)}
+button.acc{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input[type=text],input[type=number],textarea{min-height:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font-size:16px;width:100%}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+textarea{min-height:96px;resize:vertical}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;font-size:13px;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:800;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+tbody tr:hover td{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.files{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.files li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--soft)}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1.5px solid var(--line);white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:currentColor}.tag.warn{color:var(--warn);border-color:currentColor}.tag.err{color:var(--red);border-color:currentColor}
+.tbls{display:grid;gap:6px;margin-top:10px}
+.tbls label{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.tbls input[type=number]{width:80px;min-height:36px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0;margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi{padding:14px 16px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1}
+.kpi.bad b{color:var(--red)}
+.box{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.box table{font-size:13px}.box th{position:sticky;top:0;z-index:1}
+.metrics{display:grid;gap:6px;margin-top:6px}
+.metrics div{display:grid;grid-template-columns:auto 1fr 140px;gap:8px;align-items:center}
+.metrics select{min-height:40px;padding:4px 8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:90vw;display:none;z-index:9;font-weight:600}
+.note{border-left:4px solid var(--yel);padding:10px 14px;margin-top:12px;font-size:14px;background:var(--soft);border-radius:0 10px 10px 0}
+.hide{display:none!important}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+footer{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 40px}
+.mobonly{display:none}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}header .art{opacity:.35;width:90vw;right:-30vw}}
+@media(max-width:600px){section{border-radius:14px}.metrics div{grid-template-columns:auto 1fr}.metrics select{grid-column:1/-1}
+.row>button{flex:1 1 100%}#install{width:100%}table{font-size:12.5px}th,td{padding:6px 7px}.box{max-height:62vh}}
+@media(pointer:coarse) and (max-width:900px){.mobonly{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<svg class="art" viewBox="0 0 560 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<rect x="40" y="250" width="70" height="170" rx="4" fill="#1d5a38"/><rect x="40" y="250" width="70" height="10" fill="#2a7049"/>
+<rect x="130" y="190" width="70" height="230" rx="4" fill="#237047"/><rect x="130" y="190" width="70" height="10" fill="#2f8a58"/>
+<rect x="220" y="140" width="70" height="280" rx="4" fill="#16a34a"/><rect x="220" y="140" width="70" height="10" fill="#3fcf7c"/>
+<rect x="310" y="80" width="70" height="340" rx="4" fill="#22c55e"/><rect x="310" y="80" width="70" height="10" fill="#6ee79a"/>
+<rect x="400" y="30" width="70" height="390" rx="4" fill="#f2b705"/><rect x="400" y="30" width="70" height="10" fill="#ffd24d"/>
+<path d="M75 230 C160 180 210 150 255 120 S380 40 435 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<circle cx="435" cy="14" r="10" fill="#e53935" stroke="#fff" stroke-width="3"/>
+</svg>
+<div class="top"><span class="brand"><i></i>Phòng Tham mưu – Kế hoạch</span><button id="install" class="hide">Cài lên máy tính</button></div>
+<h1>PM TK TUNA</h1>
+<p class="lead">Chọn thư mục báo cáo của các đơn vị, phần mềm tự đọc, rà soát, cộng số và xuất biểu Excel đúng mẫu cùng báo cáo Word theo thể thức hành chính.</p>
+<ol class="steps" id="steps"><li class="on" data-s="0"><b>1. Nạp</b>Chọn thư mục, tệp</li><li data-s="1"><b>2. Rà soát</b>Kiểm tra từng đơn vị</li><li data-s="2"><b>3. Tổng hợp</b>Xem số liệu</li><li data-s="3"><b>4. Xuất</b>Excel, Word</li></ol>
+<details class="devhelp" id="devhelp">
+<summary>Cài đặt trên máy tính, laptop, điện thoại</summary>
+<b>Máy tính để bàn, laptop (Windows, Mac):</b>
+<ol><li>Cài ứng dụng Claude cho máy tính (claude.ai/download), đăng nhập đúng tài khoản.</li>
+<li>Mở trang này trong ứng dụng Claude, bấm nút <b>“Cài lên máy tính”</b> ở góc trên. Phần mềm có biểu tượng và cửa sổ riêng như một ứng dụng thường.</li></ol>
+<b>Điện thoại Android (Chrome):</b>
+<ol><li>Mở đường dẫn trang này bằng Chrome, đăng nhập claude.ai.</li>
+<li>Bấm dấu <b>⋮</b> góc trên bên phải → <b>Thêm vào Màn hình chính</b> → <b>Thêm</b>.</li></ol>
+<b>iPhone, iPad (Safari):</b>
+<ol><li>Mở đường dẫn trang này bằng Safari, đăng nhập claude.ai.</li>
+<li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên) → <b>Thêm vào MH chính</b> → <b>Thêm</b>.</li></ol>
+<b>Trên web:</b> mở đường dẫn trang ở bất kỳ trình duyệt nào, đăng nhập claude.ai là dùng được.
+<p class="small">Trên điện thoại không chọn được cả thư mục; dùng nút “Chọn từng tệp” và chọn nhiều tệp cùng lúc (từ Tệp/Files, Google Drive, OneDrive…). Biểu Excel và báo cáo Word tải về nằm trong mục Tải xuống của máy.</p>
+</details>
+<nav class="tabs" role="tablist">
+<button role="tab" id="tBM" aria-selected="true" aria-controls="tabBM">Tổng hợp BM 07 – Danh mục công trình</button>
+<button role="tab" id="tGen" aria-selected="false" aria-controls="tabGen">Thống kê chung (mọi loại tệp)</button>
+</nav>
+</header>
+<main id="tabBM">
+<section>
+<h2><b>1</b> Nạp báo cáo BM 07 của các đơn vị</h2>
+<p class="small">Chọn cả thư mục báo cáo (ví dụ "6. Báo cáo tổng kết năm các đơn vị"). Phần mềm tự tìm các tệp BM 07 trong từng thư mục con, nhận ra cột theo tên tiêu đề, quy đổi về triệu đồng và đối chiếu với dòng Tổng cộng của từng đơn vị. Các biểu đấu thầu BM 10, BM 11 trong cùng thư mục cũng được đọc để vẽ Dashboard và tổng hợp đấu thầu.</p>
+<div id="bDrop" class="drop" tabindex="0" role="button" aria-label="Chọn thư mục báo cáo">
+<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M2 10a4 4 0 0 1 4-4h18l6 6h28a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="var(--acc)"/><path d="M2 18h60v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="color-mix(in srgb,var(--acc) 70%,#000)"/><path d="M32 22v18M24 30l8-8 8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<strong>Kéo thả thư mục hoặc tệp BM 07 vào đây</strong>
+<span class="small">Hoặc dùng các nút bên dưới. Nhận .xls, .xlsx; bản PDF, ảnh của BM 07 được liệt kê để nhận dạng bằng Claude.</span>
+</div>
+<div class="row" style="margin-top:12px">
+<button id="bPickDir" class="pri">Chọn cả thư mục</button>
+<button id="bPickFiles">Chọn từng tệp</button>
+<button id="bClear" class="hide">Làm lại từ đầu</button>
+<span class="small" id="bMsg"></span>
+</div>
+<input type="file" id="bDir" class="hide" webkitdirectory directory multiple>
+<input type="file" id="bFiles" class="hide" multiple accept=".xls,.xlsx,.xlsm,.pdf,.jpg,.jpeg,.png">
+<div class="bar hide" id="bBar"><i></i></div>
+<div class="grid" style="margin-top:14px">
+<div><label for="bY1">Năm thực hiện</label><input type="number" id="bY1" value="2026"></div>
+<div><label for="bY2">Năm kế hoạch</label><input type="number" id="bY2" value="2027"></div>
+<div style="display:flex;align-items:end"><label style="display:flex;gap:8px;align-items:center;font-weight:500;margin:0;min-height:44px"><input type="checkbox" id="bBal" checked> Bù phần chênh để khớp dòng Tổng cộng của đơn vị</label></div>
+</div>
+</section>
+
+<section id="bS2" class="hide">
+<h2><b>2</b> Rà soát từng đơn vị</h2>
+<p class="small">Sửa tên đơn vị, đơn vị tính ngay trên bảng nếu cần. Bấm "Ghép cột" để xem hoặc sửa cách phần mềm hiểu từng cột của đơn vị đó. Các thay đổi được nhớ cho lần sau.</p>
+<div class="kpis" id="bK"></div>
+<div class="box" style="max-height:none"><table id="bUnits" class="stack"></table></div>
+<div id="bPdf" class="hide" style="margin-top:16px"></div>
+<div id="bMap" class="hide" style="margin-top:18px"></div>
+</section>
+
+<section id="bS5" class="hide dash">
+<h2><b>★</b> Dashboard</h2>
+<p class="small" style="margin-top:-4px">Biểu đồ tự cập nhật khi Anh bật, tắt đơn vị hoặc sửa số liệu ở bước 2. Nạp thêm biểu BM 10, BM 11 để có phần đấu thầu.</p>
+<div id="bDash"></div>
+</section>
+
+<section id="bS3" class="hide">
+<h2><b>3</b> Kết quả tổng hợp</h2>
+<div class="kpis" id="bK2"></div>
+<h3 style="font-size:18px;margin-top:6px">Theo đơn vị</h3>
+<div class="box"><table id="bSum"></table></div>
+<h3 style="font-size:18px;margin-top:18px">Theo lĩnh vực</h3>
+<div class="box"><table id="bSec"></table></div>
+</section>
+
+<section id="bS4" class="hide">
+<h2><b>4</b> Xuất kết quả</h2>
+<div class="grid">
+<div><label for="bTop">Cơ quan cấp trên</label><input type="text" id="bTop" value="TỔNG CÔNG TY THÀNH AN"></div>
+<div><label for="bOrg">Cơ quan lập báo cáo</label><input type="text" id="bOrg" value="PHÒNG THAM MƯU - KẾ HOẠCH"></div>
+<div><label for="bNo">Số, ký hiệu</label><input type="text" id="bNo" placeholder="Số:      /BC-TMKH"></div>
+<div><label for="bPlace">Địa danh</label><input type="text" id="bPlace" placeholder="Hà Nội"></div>
+<div><label for="bSign">Chức vụ người ký</label><input type="text" id="bSign" value="TRƯỞNG PHÒNG"></div>
+<div><label for="bName">Họ tên người ký</label><input type="text" id="bName"></div>
+<div><label for="bStyle">Cách trình bày báo cáo Word</label><select id="bStyle"><option value="f">Trang trọng: đủ thể thức, bảng theo đơn vị, nơi nhận</option><option value="s">Đơn giản: số liệu chính và nhận xét</option></select></div>
+</div>
+<div class="row" style="margin-top:14px">
+<button id="bXlsx" class="pri">Tải BM 07 tổng hợp (Excel)</button>
+<span class="small">Gồm 4 trang: BM 07 tổng hợp đúng mẫu, tổng hợp theo đơn vị, theo lĩnh vực, rà soát số liệu.</span>
+</div>
+<div class="row" style="margin-top:10px">
+<button id="bXlsxDT" class="pri hide">Tải tổng hợp đấu thầu (Excel)</button>
+<span class="small hide" id="bDTNote">Kết quả đấu thầu năm thực hiện (BM 10) và kế hoạch tiếp thị đấu thầu năm sau (BM 11), phân loại như BM 07.</span>
+</div>
+<label for="bEval">Đánh giá chung</label><textarea id="bEval" placeholder="Bấm nút Claude viết dự thảo, hoặc tự nhập"></textarea>
+<label for="bTask">Nhiệm vụ, giao việc cho cơ quan, đơn vị (mỗi dòng một việc)</label><textarea id="bTask"></textarea>
+<label for="bRecv">Nơi nhận (mỗi dòng một nơi)</label><textarea id="bRecv" style="min-height:70px">- Thủ trưởng Tổng công ty (để b/c);
+- Các cơ quan, đơn vị;
+- Lưu: VT, TMKH.</textarea>
+<div class="row" style="margin-top:12px">
+<button id="bAi" class="acc hide">Claude viết đánh giá và giao nhiệm vụ</button>
+<button id="bDocx" class="pri">Tải báo cáo Word</button>
+<span class="small" id="bWMsg"></span>
+</div>
+</section>
+</main>
+
+<main id="tabGen" class="hide">
+
+<section id="s1">
+<h2><b>1</b> Nạp tệp nguồn</h2>
+<div id="drop" tabindex="0" role="button" aria-label="Chọn tệp">
+<strong>Kéo thả tệp vào đây hoặc bấm để chọn</strong>
+<span class="small">Hỗ trợ .xlsx .xls .csv .docx .pdf .jpg .png .webp .txt. Ảnh và PDF dạng scan được Claude nhận dạng chữ.</span>
+</div>
+<input type="file" id="fi" multiple class="hide" accept=".xlsx,.xls,.xlsm,.csv,.docx,.pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.txt">
+<ul class="files" id="flist"></ul>
+<div class="row" style="margin-top:12px">
+<button id="ocrAll" class="acc hide">Nhận dạng tất cả ảnh, bản scan</button>
+<button id="clearAll" class="hide">Xóa toàn bộ</button>
+</div>
+<p id="aiNote" class="note small hide">Chức năng nhận dạng ảnh và phân tích bằng Claude chưa khả dụng ở chế độ xem này. Tệp Excel, Word, PDF có chữ vẫn xử lý bình thường.</p>
+</section>
+
+<section id="s2" class="hide">
+<h2><b>2</b> Chọn bảng và rà soát</h2>
+<p class="small">Đánh dấu các bảng cần tổng hợp. Các bảng cùng tên cột sẽ được gộp. Ô "Dòng tiêu đề" là số thứ tự dòng chứa tên cột (phần mềm tự đoán, Anh có thể sửa).</p>
+<div class="tbls" id="tbls"></div>
+<div class="row" style="margin-top:12px">
+<label style="display:flex;gap:8px;align-items:center;margin:0;font-weight:500"><input type="checkbox" id="exTot" checked> Loại các dòng "Tổng", "Cộng" có sẵn để tránh cộng trùng</label>
+</div>
+<div class="kpis" id="kpis"></div>
+<details id="issWrap"><summary style="cursor:pointer;font-weight:600;min-height:32px">Chi tiết các điểm cần kiểm tra</summary><div class="box" id="iss"></div></details>
+<h3 style="margin-top:18px;font-size:18px">Dữ liệu đã gộp</h3>
+<div class="box" id="prev"></div>
+
+<div id="aiX" class="hide" style="margin-top:20px">
+<h3 style="font-size:18px">Trích xuất số liệu từ văn bản bằng Claude</h3>
+<p class="small">Dùng khi số liệu nằm trong lời văn của báo cáo Word, PDF (không ở dạng bảng). Ví dụ yêu cầu: "Lấy tên đơn vị, quân số, số hoàn thành, tỷ lệ %".</p>
+<div class="grid">
+<div><label for="xSrc">Tệp nguồn</label><select id="xSrc"></select></div>
+<div><label for="xReq">Yêu cầu trích xuất</label><input type="text" id="xReq" placeholder="Các cột cần lấy, mỗi đơn vị một dòng"></div>
+</div>
+<div class="row" style="margin-top:10px"><button id="xGo" class="acc">Trích xuất thành bảng</button><span class="small" id="xMsg"></span></div>
+</div>
+</section>
+
+<section id="s3" class="hide">
+<h2><b>3</b> Lọc và thống kê</h2>
+<div class="grid">
+<div>
+<label>Điều kiện lọc</label>
+<div id="flt"></div>
+<button id="addF" style="margin-top:8px">Thêm điều kiện</button>
+</div>
+<div>
+<label for="grp">Nhóm theo cột</label>
+<select id="grp"></select>
+<label>Chỉ tiêu thống kê</label>
+<div class="metrics" id="mets"></div>
+</div>
+</div>
+<div class="kpis" id="sk"></div>
+<div class="box" id="res"></div>
+</section>
+
+<section id="s4" class="hide">
+<h2><b>4</b> Xuất kết quả</h2>
+<div class="row"><button id="xlsx" class="pri">Tải tệp Excel</button><span class="small">Gồm 3 trang: Thống kê, Dữ liệu chi tiết, Rà soát.</span></div>
+<h3 style="margin-top:20px;font-size:18px">Báo cáo Word</h3>
+<div class="grid">
+<div><label for="mTop">Cơ quan cấp trên</label><input type="text" id="mTop" placeholder="BỘ TƯ LỆNH ..."></div>
+<div><label for="mOrg">Cơ quan ban hành</label><input type="text" id="mOrg" placeholder="PHÒNG THAM MƯU - KẾ HOẠCH"></div>
+<div><label for="mNo">Số, ký hiệu</label><input type="text" id="mNo" placeholder="Số:      /BC-TMKH"></div>
+<div><label for="mPlace">Địa danh</label><input type="text" id="mPlace" placeholder="Hà Nội"></div>
+<div><label for="mTitle">Trích yếu</label><input type="text" id="mTitle" placeholder="Kết quả tổng hợp số liệu tháng 12 năm 2026"></div>
+<div><label for="mSign">Chức vụ người ký</label><input type="text" id="mSign" placeholder="TRƯỞNG PHÒNG"></div>
+<div><label for="mName">Họ tên người ký</label><input type="text" id="mName"></div>
+<div><label for="mStyle">Cách trình bày</label><select id="mStyle"><option value="f">Trang trọng (đủ thể thức, nơi nhận, chữ ký)</option><option value="s">Đơn giản (tiêu đề, bảng, nhận xét)</option></select></div>
+</div>
+<label for="mEval">Đánh giá chung</label><textarea id="mEval" placeholder="Nhận xét kết quả, điểm nổi bật, tồn tại"></textarea>
+<label for="mTask">Nhiệm vụ thời gian tới (mỗi dòng một nhiệm vụ, ghi rõ cơ quan, đơn vị thực hiện)</label><textarea id="mTask"></textarea>
+<label for="mRecv">Nơi nhận (mỗi dòng một nơi)</label><textarea id="mRecv" style="min-height:70px">- Thủ trưởng (để b/c);
+- Các cơ quan, đơn vị;
+- Lưu: VT, ...</textarea>
+<div class="row" style="margin-top:12px">
+<button id="aiW" class="acc hide">Claude viết đánh giá và giao nhiệm vụ</button>
+<button id="docx" class="pri">Tải báo cáo Word</button>
+<span class="small" id="wMsg"></span>
+</div>
+</section>
+</main>
+<footer class="small">Tệp được xử lý ngay trong trình duyệt. Chỉ ảnh, bản scan và đoạn văn bản Anh chủ động gửi nhận dạng mới được chuyển cho Claude.</footer>
+<div id="toast" role="status"></div>
+
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/mammoth.browser.min.js"></script>
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf.worker.min.js"></script>
+<script src="lib/docx.umd.js"></script>
+<script src="lib/exceljs.min.js"></script>
+<script src="bm07.js"></script>
+<script src="bm07-xlsx.js"></script>
+<script src="dauthau.js"></script>
+<script src="dauthau-xlsx.js"></script>
+<script src="dashboard.js"></script>
+<script src="ocr/tesseract.min.js"></script>
+<script src="ocr-offline.js"></script>
+<script>if(window.Dash)document.head.insertAdjacentHTML('beforeend','<style>'+Dash.CSS+'</style>')</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={files:[],tables:[],sel:new Set(),filters:[],mets:{},grp:'',ds:null,stat:null,issues:[]};
+let uid=0,sample=null,dl=null;
+const offOK=()=>!sample&&!!(window.OCRX&&OCRX.ready());
+const toast=(m,t=3500)=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',t)};
+const fmt=v=>typeof v==='number'?v.toLocaleString('vi-VN',{maximumFractionDigits:2}):String(v??'');
+
+/* ---------- số liệu ---------- */
+function num(v){
+  if(typeof v==='number')return isFinite(v)?v:null;
+  if(v==null)return null;
+  let s=String(v).trim().replace(/\s/g,'').replace(/%$/,'');
+  if(!s||s==='-')return null;
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d+,\d+$/.test(s))s=s.replace(',','.');
+  else if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');
+  if(!/^-?\d+(\.\d+)?$/.test(s))return null;
+  return parseFloat(s);
+}
+const blank=v=>v==null||String(v).trim()==='';
+function autoHdr(rows){
+  const max=Math.max(1,...rows.slice(0,15).map(r=>r.filter(c=>!blank(c)).length));
+  for(let i=0;i<Math.min(15,rows.length);i++){
+    const ne=rows[i].filter(c=>!blank(c));
+    if(ne.length>=Math.max(2,Math.ceil(max*.5))&&ne.filter(c=>num(c)!==null).length<ne.length/2)return i;
+  }
+  return 0;
+}
+function addTable(f,name,rows){
+  rows=rows.map(r=>r.map(c=>c instanceof Date?c.toLocaleDateString('vi-VN'):c)).filter(r=>r.some(c=>!blank(c)));
+  if(rows.length<2)return;
+  const t={id:++uid,name,src:f.name,rows,hdr:autoHdr(rows)};
+  S.tables.push(t);f.tables.push(t.id);S.sel.add(t.id);
+}
+
+/* ---------- đọc tệp ---------- */
+async function readFile(file){
+  const f={id:++uid,name:file.name,kind:'',status:'Đang đọc...',cls:'',text:'',images:[],tables:[]};
+  S.files.push(f);render();
+  const ext=file.name.split('.').pop().toLowerCase();
+  try{
+    if(['xlsx','xls','xlsm','csv'].includes(ext)){
+      f.kind='Excel';
+      const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
+      wb.SheetNames.forEach(n=>addTable(f,wb.SheetNames.length>1?`${file.name} / ${n}`:file.name,XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:true})));
+      f.status=`${f.tables.length} bảng`;f.cls='ok';
+    }else if(ext==='docx'){
+      f.kind='Word';
+      const ab=await file.arrayBuffer();
+      const {value}=await mammoth.convertToHtml({arrayBuffer:ab});
+      const doc=new DOMParser().parseFromString(value,'text/html');
+      doc.querySelectorAll('table').forEach((tb,i)=>{
+        const rows=[...tb.rows].map(r=>[...r.cells].flatMap(c=>{const v=c.textContent.trim();return [v,...Array(Math.max(0,(c.colSpan||1)-1)).fill('')]}));
+        addTable(f,`${file.name} / bảng ${i+1}`,rows);
+        tb.remove();
+      });
+      f.text=[...doc.body.children].map(e=>e.textContent.trim()).filter(Boolean).join('\n');
+      f.status=`${f.tables.length} bảng, ${f.text.length.toLocaleString('vi-VN')} ký tự văn bản`;f.cls='ok';
+    }else if(ext==='pdf'){
+      f.kind='PDF';await readPdf(file,f);
+    }else if(['jpg','jpeg','png','webp','gif','bmp'].includes(ext)){
+      f.kind='Ảnh';f.images.push({blob:await shrink(file),label:file.name});
+      f.status='Chờ nhận dạng';f.cls='warn';
+    }else if(ext==='txt'){
+      f.kind='Văn bản';f.text=await file.text();
+      const rows=f.text.split(/\r?\n/).map(l=>l.split(/\t|;/));
+      if(rows.filter(r=>r.length>1).length>2)addTable(f,file.name,rows);
+      f.status=`${f.tables.length} bảng`;f.cls='ok';
+    }else if(ext==='doc'){
+      throw new Error('Tệp .doc đời cũ: Anh mở bằng Word, Lưu thành .docx rồi nạp lại');
+    }else throw new Error('Chưa hỗ trợ định dạng này');
+  }catch(e){f.status=e.message||'Không đọc được tệp';f.cls='err';console.error(e)}
+  render();
+}
+async function readPdf(file,f){
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  const rows=[],lines=[];
+  for(let p=1;p<=pdf.numPages;p++){
+    const pg=await pdf.getPage(p);
+    const tc=await pg.getTextContent();
+    const its=tc.items.filter(i=>i.str&&i.str.trim()).map(i=>({x:i.transform[4],y:i.transform[5],w:i.width,s:i.str}));
+    its.sort((a,b)=>b.y-a.y||a.x-b.x);
+    const grp=[];
+    its.forEach(i=>{const g=grp.find(g=>Math.abs(g.y-i.y)<3);g?g.it.push(i):grp.push({y:i.y,it:[i]})});
+    grp.sort((a,b)=>b.y-a.y).forEach(g=>{
+      g.it.sort((a,b)=>a.x-b.x);
+      const cells=[];let end=-1e9;
+      g.it.forEach(i=>{if(i.x-end>8||!cells.length)cells.push(i.s.trim());else cells[cells.length-1]+=(i.x-end>1.5?' ':'')+i.s.trim();end=i.x+i.w});
+      rows.push(cells);lines.push(cells.join('  '));
+    });
+  }
+  f.text=lines.join('\n');
+  if(f.text.replace(/\s/g,'').length<40*pdf.numPages){
+    const n=Math.min(pdf.numPages,20);
+    for(let p=1;p<=n;p++){
+      const pg=await pdf.getPage(p),vp=pg.getViewport({scale:2});
+      const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+      await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+      f.images.push({blob:await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),label:`${file.name} / trang ${p}`});
+    }
+    f.status=`PDF scan ${pdf.numPages} trang, chờ nhận dạng`;f.cls='warn';
+  }else{
+    const multi=rows.filter(r=>r.length>=3);
+    if(multi.length>=3)addTable(f,`${file.name} (bảng trích từ PDF)`,multi);
+    f.status=`${pdf.numPages} trang, ${f.tables.length} bảng`;f.cls='ok';
+  }
+}
+async function shrink(file){
+  try{
+    const bm=await createImageBitmap(file),k=Math.min(1,2200/Math.max(bm.width,bm.height));
+    const c=document.createElement('canvas');c.width=bm.width*k;c.height=bm.height*k;
+    c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(r,'image/jpeg',.88));
+  }catch{return file}
+}
+
+/* ---------- Claude ---------- */
+const OCR_PROMPT=`Bạn là công cụ nhận dạng văn bản hành chính tiếng Việt. Đọc chính xác ảnh đính kèm.
+Trả về DUY NHẤT một đối tượng JSON dạng {"text":"toàn bộ chữ trong ảnh, giữ xuống dòng","tables":[{"name":"tên bảng hoặc tiêu đề biểu","rows":[["tên cột 1","tên cột 2"],["giá trị","giá trị"]]}]}.
+Quy tắc: giữ nguyên số liệu, dấu chấm phân cách hàng nghìn và dấu phẩy thập phân như trong ảnh; không tự tính, không suy đoán; ô không đọc rõ ghi "?"; ô trống ghi ""; tiêu đề nhiều tầng thì ghép thành một dòng tên cột (ví dụ "Quân số - Có mặt"). Mỗi dòng cùng số cột với dòng tên cột. Không có bảng thì "tables":[].`;
+async function ocrFileOff(f){
+  const texts=[];let n=0;
+  for(const im of f.images){
+    n++;const lab=`Đang nhận dạng ${n}/${f.images.length}`;f.status=lab+'...';f.cls='warn';render();
+    try{
+      const r=await OCRX.readImage(im.blob,m=>{const t=`${lab}: ${m.status==='refine'?'soát lại ô số':m.status==='recognizing text'?'đọc chữ':'nạp bộ nhận dạng'} ${Math.round((m.progress||0)*100)}%`;if(t!==f.status){f.status=t;render()}});
+      if(r.text)texts.push(r.text);
+      const rows=r.rows.filter(x=>x.filter(c=>c!=='').length>=2).map(x=>x.map(c=>{const v=OCRX.okNum(c)?OCRX.toNumber(c):null;return v!=null?v:c}));
+      if(rows.length>=2)addTable(f,`${im.label} (nhận dạng không cần mạng)`,rows);
+    }catch(e){texts.push(`[Trang không nhận dạng được: ${e?.message||e}]`);console.error(e)}
+  }
+  f.text=texts.join('\n\n');f.images=[];f.done=true;
+  f.status=`Đã nhận dạng, ${f.tables.length} bảng. Cần soát lại số liệu với bản gốc`;f.cls='ok';render();
+}
+async function ocrFile(f){
+  if(!sample&&offOK()&&f.images.length)return ocrFileOff(f);
+  if(!sample||!f.images.length)return;
+  const lim=await sample.limits().catch(()=>({}));
+  if(!lim.images){toast('Chế độ xem này chưa cho gửi ảnh cho Claude');return}
+  const texts=[];let n=0;
+  for(const im of f.images){
+    f.status=`Đang nhận dạng ${++n}/${f.images.length}...`;f.cls='warn';render();
+    try{
+      const r=await sample.json(OCR_PROMPT,{images:[im.blob],modelTier:'default'});
+      if(r?.text)texts.push(r.text);
+      (r?.tables||[]).forEach((t,i)=>Array.isArray(t.rows)&&addTable(f,`${im.label} / ${t.name||'bảng '+(i+1)}`,t.rows.map(x=>Array.isArray(x)?x.map(c=>c==null?'':typeof c==='number'?c:String(c)):[])));
+    }catch(e){
+      if(e?.code==='rate_limited'){f.status='Claude đang bận, Anh thử lại sau ít phút';f.cls='err';render();return}
+      if(e?.code==='not_granted'){f.status='Chưa được phép dùng Claude';f.cls='err';render();return}
+      texts.push(`[Trang không nhận dạng được: ${e?.message||e}]`);
+    }
+  }
+  f.text=texts.join('\n\n');f.images=[];f.done=true;
+  f.status=`Đã nhận dạng, ${f.tables.length} bảng`;f.cls='ok';render();
+}
+async function extractText(){
+  const f=S.files.find(x=>x.id==$('xSrc').value),req=$('xReq').value.trim();
+  if(!f||!f.text){toast('Tệp này chưa có nội dung văn bản');return}
+  if(!req){toast('Anh nhập yêu cầu trích xuất');$('xReq').focus();return}
+  $('xGo').disabled=true;$('xMsg').textContent='Claude đang đọc văn bản...';
+  try{
+    const r=await sample.json(`Bạn là trợ lý tổng hợp số liệu của cơ quan tham mưu. Từ văn bản dưới đây, lập bảng số liệu theo yêu cầu: "${req}".
+Trả về DUY NHẤT JSON {"name":"tên bảng ngắn","rows":[["tên cột",...],[giá trị,...]]}. Dòng đầu là tên cột. Số liệu ghi dạng số (không kèm đơn vị, dùng dấu chấm thập phân); không có trong văn bản thì để "". Không suy đoán, không tự cộng thêm dòng tổng.
+VĂN BẢN:
+"""${f.text.slice(0,80000)}"""`,{modelTier:'default'});
+    const before=f.tables.length;
+    if(r?.rows)addTable(f,`${f.name} / ${r.name||'trích xuất'}`,r.rows.map(x=>Array.isArray(x)?x:[]));
+    $('xMsg').textContent=f.tables.length>before?'Đã thêm bảng mới vào danh sách ở trên.':'Không tìm thấy số liệu phù hợp.';
+    render();
+  }catch(e){$('xMsg').textContent='Lỗi: '+(e?.message||e)}
+  $('xGo').disabled=false;
+}
+
+/* ---------- gộp và rà soát ---------- */
+const TOT=/^\s*(tổng\s*cộng|tổng\s*số|tổng|cộng|total|sum)\b/i;
+function build(){
+  const sel=S.tables.filter(t=>S.sel.has(t.id));
+  const cols=['Nguồn'],rows=[];
+  sel.forEach(t=>{
+    const h=t.rows[t.hdr]||[],w=Math.max(...t.rows.map(r=>r.length));
+    const names=[];
+    for(let j=0;j<w;j++){
+      let n=String(h[j]??'').replace(/\s+/g,' ').trim()||`Cột ${j+1}`;
+      while(names.includes(n))n+=' (2)';
+      names.push(n);if(!cols.includes(n))cols.push(n);
+    }
+    t.rows.slice(t.hdr+1).forEach((r,i)=>{
+      if(!r.some(c=>!blank(c)))return;
+      const o={'Nguồn':t.name,_line:t.hdr+i+2};
+      names.forEach((n,j)=>o[n]=r[j]??'');
+      o._tot=names.slice(0,3).some(n=>TOT.test(String(o[n])));
+      rows.push(o);
+    });
+  });
+  const type={};
+  cols.forEach(c=>{const v=rows.map(r=>r[c]).filter(x=>!blank(x));type[c]=v.length&&v.filter(x=>num(x)!==null).length>=v.length*.6?'n':'t'});
+  // bỏ cột STT khỏi chỉ tiêu
+  cols.forEach(c=>{if(/^(stt|tt|số\s*tt|số thứ tự)$/i.test(c))type[c]='t'});
+  S.ds={cols,rows,type};
+  // rà soát
+  const iss=[],seen=new Map();
+  rows.forEach((r,i)=>{
+    if(r._tot)iss.push([r['Nguồn'],r._line,'','Dòng tổng/cộng có sẵn',$('exTot').checked?'Đã loại khỏi thống kê':'Đang tính vào thống kê']);
+    cols.forEach(c=>{
+      if(type[c]!=='n'||c==='Nguồn')return;
+      if(blank(r[c]))iss.push([r['Nguồn'],r._line,c,'Ô số liệu bị trống','']);
+      else if(num(r[c])===null)iss.push([r['Nguồn'],r._line,c,'Giá trị không phải số',String(r[c])]);
+      else if(num(r[c])<0)iss.push([r['Nguồn'],r._line,c,'Số âm',String(r[c])]);
+    });
+    const k=cols.slice(1).map(c=>String(r[c]??'').trim()).join('|');
+    if(seen.has(k))iss.push([r['Nguồn'],r._line,'','Trùng với dòng '+seen.get(k),'']);else seen.set(k,r._line);
+  });
+  S.issues=iss;
+  // giữ lựa chọn chỉ tiêu
+  const nc=cols.filter(c=>type[c]==='n');
+  Object.keys(S.mets).forEach(k=>{if(!nc.includes(k))delete S.mets[k]});
+  nc.forEach(c=>{if(!S.mets[c])S.mets[c]={on:true,agg:'sum'}});
+  if(S.grp&&!cols.includes(S.grp))S.grp='';
+  if(!S.grp)S.grp=cols.find(c=>c!=='Nguồn'&&type[c]==='t'&&!/^(stt|tt)$/i.test(c))||'';
+  S.filters=S.filters.filter(x=>cols.includes(x.c));
+}
+function filtered(){
+  const {rows}=S.ds,ex=$('exTot').checked;
+  return rows.filter(r=>(!ex||!r._tot)&&S.filters.every(f=>{
+    if(blank(f.v))return true;
+    const a=r[f.c],na=num(a),nv=num(f.v);
+    switch(f.op){
+      case 'has':return String(a??'').toLowerCase().includes(f.v.toLowerCase());
+      case 'not':return !String(a??'').toLowerCase().includes(f.v.toLowerCase());
+      case 'eq':return na!==null&&nv!==null?na===nv:String(a??'').trim().toLowerCase()===f.v.trim().toLowerCase();
+      case 'gt':return na!==null&&nv!==null&&na>nv;
+      case 'lt':return na!==null&&nv!==null&&na<nv;
+    }
+    return true;
+  }));
+}
+const AGG={sum:'Tổng',avg:'Trung bình',max:'Lớn nhất',min:'Nhỏ nhất',cnt:'Số ô có số liệu'};
+function agg(vals,a){
+  const v=vals.map(num).filter(x=>x!==null);
+  if(a==='cnt')return v.length;
+  if(!v.length)return '';
+  if(a==='sum')return v.reduce((s,x)=>s+x,0);
+  if(a==='avg')return v.reduce((s,x)=>s+x,0)/v.length;
+  if(a==='max')return Math.max(...v);
+  if(a==='min')return Math.min(...v);
+}
+function stats(){
+  const rows=filtered(),g=S.grp,m=Object.entries(S.mets).filter(([,x])=>x.on);
+  const head=[g||'Nội dung','Số dòng',...m.map(([c,x])=>x.agg==='sum'?c:`${c} (${AGG[x.agg].toLowerCase()})`)];
+  const groups=new Map();
+  rows.forEach(r=>{const k=g?String(r[g]??'').trim()||'(Không ghi)':'Toàn bộ';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)});
+  const body=[...groups].map(([k,rs])=>[k,rs.length,...m.map(([c,x])=>agg(rs.map(r=>r[c]),x.agg))]);
+  const tot=['Cộng',rows.length,...m.map(([c,x])=>agg(rows.map(r=>r[c]),x.agg))];
+  S.stat={head,body,tot:g&&body.length>1?tot:null,n:rows.length};
+}
+
+/* ---------- giao diện ---------- */
+function render(){
+  $('flist').innerHTML=S.files.map(f=>`<li><span><b>${esc(f.name)}</b> <span class="tag">${esc(f.kind||'...')}</span></span>
+  <span class="row"><span class="tag ${f.cls}">${esc(f.status)}</span>
+  ${f.images.length&&(sample||offOK())?`<button data-ocr="${f.id}">${sample?'Nhận dạng bằng Claude':'Nhận dạng (không cần mạng)'}</button>`:''}
+  <button data-del="${f.id}" aria-label="Bỏ tệp ${esc(f.name)}">Bỏ</button></span></li>`).join('');
+  const pend=S.files.filter(f=>f.images.length);
+  $('ocrAll').classList.toggle('hide',!(sample||offOK())||pend.length<2);
+  $('clearAll').classList.toggle('hide',!S.files.length);
+  $('aiNote').classList.toggle('hide',!!sample||offOK()||!pend.length);
+  const has=S.tables.length>0;
+  ['s2','s3','s4'].forEach(id=>$(id).classList.toggle('hide',!has&&!(id==='s2'&&S.files.some(f=>f.text))));
+  $('tbls').innerHTML=S.tables.map(t=>`<label><input type="checkbox" data-sel="${t.id}" ${S.sel.has(t.id)?'checked':''}>
+  <span style="flex:1">${esc(t.name)} <span class="small">(${t.rows.length} dòng)</span></span>
+  <span class="small">Dòng tiêu đề</span><input type="number" min="1" max="${t.rows.length}" value="${t.hdr+1}" data-hdr="${t.id}" aria-label="Dòng tiêu đề của ${esc(t.name)}"></label>`).join('')||'<p class="small">Chưa có bảng. Với văn bản Word, PDF không có bảng, dùng mục trích xuất bằng Claude bên dưới.</p>';
+  const txt=S.files.filter(f=>f.text);
+  $('aiX').classList.toggle('hide',!sample||!txt.length);
+  const cur=$('xSrc').value;
+  $('xSrc').innerHTML=txt.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');
+  if(txt.some(f=>f.id==cur))$('xSrc').value=cur;
+  if(!has)return;
+  build();renderDs();renderStats();
+}
+function tableHtml(head,rows,isNum,tot){
+  return `<table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,j)=>`<td class="${isNum(j,c)?'n':''}">${esc(fmt(c))}</td>`).join('')}</tr>`).join('')}${tot?`<tr class="tot">${tot.map((c,j)=>`<td class="${j?'n':''}">${esc(fmt(c))}</td>`).join('')}</tr>`:''}</tbody></table>`;
+}
+function renderDs(){
+  const {cols,rows,type}=S.ds,iss=S.issues;
+  const cnt=k=>iss.filter(i=>i[3].startsWith(k)).length;
+  const k=[['Bảng đã chọn',S.sel.size],['Dòng dữ liệu',rows.length],['Cột số liệu',cols.filter(c=>type[c]==='n').length],['Ô trống',cnt('Ô số'),1],['Giá trị lỗi',cnt('Giá trị')+cnt('Số âm'),1],['Dòng trùng',cnt('Trùng'),1],['Dòng tổng có sẵn',cnt('Dòng tổng'),1]];
+  $('kpis').innerHTML=k.map(([l,v,b])=>`<div class="kpi ${b&&v?'bad':''}"><b>${v.toLocaleString('vi-VN')}</b><span class="small">${l}</span></div>`).join('');
+  $('issWrap').classList.toggle('hide',!iss.length);
+  $('iss').innerHTML=tableHtml(['Nguồn','Dòng','Cột','Vấn đề','Ghi chú'],iss.slice(0,500),()=>false);
+  const show=rows.slice(0,300);
+  $('prev').innerHTML=tableHtml(cols,show.map(r=>cols.map(c=>{const v=r[c];return type[c]==='n'&&num(v)!==null?num(v):v})),(j,c)=>typeof c==='number')+(rows.length>300?`<p class="small" style="padding:8px">Đang hiển thị 300/${rows.length} dòng. Tệp Excel xuất ra có đủ toàn bộ.</p>`:'');
+  // điều khiển thống kê
+  const opts=(sel,list)=>list.map(c=>`<option ${c===sel?'selected':''} value="${esc(c)}">${esc(c)}</option>`).join('');
+  $('grp').innerHTML=`<option value="">Không nhóm (cộng toàn bộ)</option>`+opts(S.grp,cols.filter(c=>type[c]==='t'));
+  $('mets').innerHTML=Object.entries(S.mets).map(([c,x])=>`<div><input type="checkbox" data-mon="${esc(c)}" ${x.on?'checked':''} aria-label="${esc(c)}"><span>${esc(c)}</span><select data-magg="${esc(c)}">${Object.entries(AGG).map(([a,l])=>`<option value="${a}" ${a===x.agg?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')||'<p class="small">Chưa nhận ra cột số liệu nào. Anh kiểm tra lại dòng tiêu đề.</p>';
+  $('flt').innerHTML=S.filters.map((f,i)=>`<div class="row" style="margin-bottom:6px"><select data-fc="${i}" style="flex:2 1 140px">${opts(f.c,cols)}</select>
+  <select data-fo="${i}" style="flex:1 1 110px">${[['has','có chứa'],['not','không chứa'],['eq','bằng'],['gt','lớn hơn'],['lt','nhỏ hơn']].map(([v,l])=>`<option value="${v}" ${v===f.op?'selected':''}>${l}</option>`).join('')}</select>
+  <input type="text" data-fv="${i}" value="${esc(f.v)}" style="flex:2 1 120px" aria-label="Giá trị lọc"><button data-fx="${i}" aria-label="Bỏ điều kiện">Bỏ</button></div>`).join('')||'<p class="small" style="margin:0">Chưa lọc, đang lấy toàn bộ dòng.</p>';
+}
+function renderStats(){
+  stats();const s=S.stat;
+  $('sk').innerHTML=`<div class="kpi"><b>${s.n.toLocaleString('vi-VN')}</b><span class="small">Dòng sau lọc</span></div><div class="kpi"><b>${s.body.length.toLocaleString('vi-VN')}</b><span class="small">Nhóm</span></div>`;
+  $('res').innerHTML=tableHtml(s.head,s.body,j=>j>0,s.tot);
+}
+
+/* ---------- xuất Excel ---------- */
+async function save(name,data){
+  if(!dl)return offlineSave(name,data);
+  try{await dl.save({filename:name,data});toast('Đã tải '+name)}
+  catch(e){if(e?.code!=='declined')toast('Không tải được: '+(e?.message||e?.code))}
+}
+const stamp=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`};
+function exportXlsx(){
+  const s=S.stat,{cols,type}=S.ds,wb=XLSX.utils.book_new();
+  const a1=[[ $('mTitle').value||'KẾT QUẢ TỔNG HỢP SỐ LIỆU'],[],s.head,...s.body,...(s.tot?[s.tot]:[])];
+  const w1=XLSX.utils.aoa_to_sheet(a1);
+  w1['!cols']=s.head.map((h,j)=>({wch:Math.min(45,Math.max(10,String(h).length+2,...s.body.map(r=>String(fmt(r[j])).length+2)))}));
+  w1['!merges']=[{s:{r:0,c:0},e:{r:0,c:Math.max(0,s.head.length-1)}}];
+  XLSX.utils.book_append_sheet(wb,w1,'Thống kê');
+  const rows=filtered().map(r=>cols.map(c=>type[c]==='n'&&num(r[c])!==null?num(r[c]):r[c]));
+  const w2=XLSX.utils.aoa_to_sheet([cols,...rows]);w2['!cols']=cols.map(()=>({wch:18}));
+  XLSX.utils.book_append_sheet(wb,w2,'Dữ liệu chi tiết');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Nguồn','Dòng','Cột','Vấn đề','Ghi chú'],...S.issues]),'Rà soát');
+  save(`Thong_ke_${stamp()}.xlsx`,new Uint8Array(XLSX.write(wb,{bookType:'xlsx',type:'array'})));
+}
+
+/* ---------- xuất Word ---------- */
+async function aiWrite(){
+  const s=S.stat;
+  $('aiW').disabled=true;$('wMsg').textContent='Claude đang viết...';
+  const tsv=[s.head,...s.body,...(s.tot?[s.tot]:[])].map(r=>r.map(fmt).join('\t')).join('\n');
+  const issues=S.issues.length?`Rà soát phát hiện: ${$('kpis').innerText.replace(/\n/g,' ')}`:'Rà soát không phát hiện sai sót.';
+  try{
+    const r=await sample.json(`Bạn là trợ lý tham mưu - kế hoạch, 35 năm kinh nghiệm soạn văn bản hành chính. Dựa trên bảng số liệu tổng hợp dưới đây, viết phần nội dung báo cáo bằng văn phong hành chính: trang trọng, ngắn gọn, rõ ràng, như người viết, không dùng từ ngữ sáo rỗng.
+Trích yếu báo cáo: ${$('mTitle').value||'Kết quả tổng hợp số liệu'}.
+Bảng số liệu (tab phân cách):
+${tsv}
+${issues}
+Trả về DUY NHẤT JSON {"danh_gia":"2-3 đoạn đánh giá chung, nêu số liệu nổi bật, đơn vị làm tốt, đơn vị còn hạn chế","nhiem_vu":["nhiệm vụ cụ thể, ghi rõ cơ quan, đơn vị, chỉ huy chịu trách nhiệm và thời hạn nếu hợp lý"]}. Chỉ dùng số liệu có trong bảng, không bịa thêm.`,{modelTier:'default'});
+    if(r?.danh_gia)$('mEval').value=r.danh_gia;
+    if(Array.isArray(r?.nhiem_vu))$('mTask').value=r.nhiem_vu.map(x=>'- '+String(x).replace(/^[-\s]+/,'')).join('\n');
+    $('wMsg').textContent='Đã điền dự thảo, Anh xem và chỉnh sửa trước khi tải.';
+  }catch(e){$('wMsg').textContent='Lỗi: '+(e?.message||e)}
+  $('aiW').disabled=false;
+}
+async function exportDocx(){
+  if(!window.docx){toast('Chưa tải được thư viện Word, Anh tải lại trang');return}
+  const D=window.docx,{Paragraph:P,TextRun:R,Table:T,TableRow:TR,TableCell:TC,AlignmentType:A,WidthType:W,BorderStyle:B}=D;
+  const s=S.stat,formal=$('mStyle').value==='f';
+  const v=id=>$(id).value.trim();
+  const p=(text,o={})=>new P({alignment:o.al||A.JUSTIFIED,spacing:{before:o.b??60,after:o.a??60,line:o.line??300},indent:o.ind?{firstLine:567}:undefined,children:[new R({text,bold:o.bold,italics:o.it,size:o.size||28,font:'Times New Roman',underline:o.u?{}:undefined})]});
+  const none={style:B.NONE,size:0,color:'FFFFFF'},nob={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
+  const d=new Date();
+  const kids=[];
+  if(formal){
+    const cell=(ps,w)=>new TC({width:{size:w,type:W.PERCENTAGE},borders:{top:none,bottom:none,left:none,right:none},children:ps});
+    kids.push(new T({width:{size:100,type:W.PERCENTAGE},borders:nob,rows:[new TR({children:[
+      cell([p((v('mTop')||'CƠ QUAN CẤP TRÊN').toUpperCase(),{al:A.CENTER,size:26,b:0,a:0}),p((v('mOrg')||'CƠ QUAN BAN HÀNH').toUpperCase(),{al:A.CENTER,bold:true,size:26,b:0,a:0,u:true}),p(v('mNo')||'Số:        /BC-',{al:A.CENTER,size:26,b:120})],40),
+      cell([p('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{al:A.CENTER,bold:true,size:26,b:0,a:0}),p('Độc lập - Tự do - Hạnh phúc',{al:A.CENTER,bold:true,size:28,b:0,a:0,u:true}),p(`${v('mPlace')||'..........'}, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`,{al:A.CENTER,it:true,b:120})],60)
+    ]})]}));
+  }
+  kids.push(p('BÁO CÁO',{al:A.CENTER,bold:true,size:30,b:formal?360:0,a:0}));
+  kids.push(p(v('mTitle')||'Kết quả tổng hợp số liệu',{al:A.CENTER,bold:true,a:240}));
+  kids.push(p('I. KẾT QUẢ TỔNG HỢP SỐ LIỆU',{bold:true}));
+  kids.push(p(`Tổng hợp từ ${S.sel.size} bảng số liệu của ${new Set(S.tables.filter(t=>S.sel.has(t.id)).map(t=>t.src)).size} tệp nguồn, gồm ${s.n.toLocaleString('vi-VN')} dòng dữ liệu${S.grp?`, nhóm theo ${S.grp.toLowerCase()}`:''}. Kết quả cụ thể như sau:`,{ind:true}));
+  const hc=(t,b,al)=>new TC({children:[new P({alignment:al,children:[new R({text:String(t),bold:b,size:24,font:'Times New Roman'})]})]});
+  kids.push(new T({width:{size:100,type:W.PERCENTAGE},rows:[
+    new TR({tableHeader:true,children:['TT',...s.head].map(h=>hc(h,true,A.CENTER))}),
+    ...s.body.map((r,i)=>new TR({children:[hc(i+1,false,A.CENTER),...r.map((c,j)=>hc(fmt(c),false,j?A.RIGHT:A.LEFT))]})),
+    ...(s.tot?[new TR({children:[hc('',true),...s.tot.map((c,j)=>hc(fmt(c),true,j?A.RIGHT:A.LEFT))]})]:[])
+  ]}));
+  if(S.issues.length)kids.push(p(`Qua rà soát, phát hiện ${S.issues.length} điểm cần kiểm tra lại (ô trống, giá trị sai định dạng, dòng trùng hoặc dòng tổng có sẵn); chi tiết tại phụ lục Excel kèm theo.`,{ind:true,it:true,b:120}));
+  const ev=v('mEval'),tk=v('mTask');
+  if(ev){kids.push(p('II. ĐÁNH GIÁ CHUNG',{bold:true,b:200}));ev.split(/\n+/).forEach(x=>kids.push(p(x.trim(),{ind:true})))}
+  if(tk){kids.push(p(`${ev?'III':'II'}. NHIỆM VỤ THỜI GIAN TỚI`,{bold:true,b:200}));tk.split(/\n+/).forEach(x=>kids.push(p(x.trim(),{ind:true})))}
+  if(formal){
+    const rc=v('mRecv').split(/\n+/).filter(Boolean);
+    const cell=(ps,w)=>new TC({width:{size:w,type:W.PERCENTAGE},borders:{top:none,bottom:none,left:none,right:none},children:ps});
+    kids.push(new P({spacing:{before:240},children:[]}));
+    kids.push(new T({width:{size:100,type:W.PERCENTAGE},borders:nob,rows:[new TR({children:[
+      cell([p('Nơi nhận:',{bold:true,it:true,size:24,al:A.LEFT,a:0}),...rc.map(x=>p(x,{size:22,al:A.LEFT,b:0,a:0,line:240}))],45),
+      cell([p((v('mSign')||'THỦ TRƯỞNG').toUpperCase(),{al:A.CENTER,bold:true,b:0}),p('',{a:1200}),p(v('mName'),{al:A.CENTER,bold:true})],55)
+    ]})]}));
+  }
+  const doc=new D.Document({styles:{default:{document:{run:{font:'Times New Roman',size:28}}}},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1701,right:850}}},children:kids}]});
+  save(`Bao_cao_${stamp()}.docx`,await D.Packer.toBlob(doc));
+}
+
+/* ---------- sự kiện ---------- */
+const add=fl=>{[...fl].forEach(readFile)};
+$('drop').onclick=()=>$('fi').click();
+$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fi').click()}};
+$('fi').onchange=e=>{add(e.target.files);e.target.value=''};
+['dragenter','dragover'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('on')}));
+['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.remove('on')}));
+$('drop').addEventListener('drop',e=>add(e.dataTransfer.files));
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.del){const f=S.files.find(x=>x.id==t.dataset.del);S.tables=S.tables.filter(x=>!f.tables.includes(x.id));f.tables.forEach(i=>S.sel.delete(i));S.files=S.files.filter(x=>x!==f);render()}
+  if(t.dataset.ocr){const f=S.files.find(x=>x.id==t.dataset.ocr);if(f)ocrFile(f)}
+  if(t.dataset.fx){S.filters.splice(+t.dataset.fx,1);render()}
+});
+$('ocrAll').onclick=async()=>{for(const f of S.files.filter(f=>f.images.length))await ocrFile(f)};
+$('clearAll').onclick=()=>{S.files=[];S.tables=[];S.sel.clear();S.filters=[];render()};
+$('addF').onclick=()=>{S.filters.push({c:S.ds.cols[1]||S.ds.cols[0],op:'has',v:''});renderDs()};
+document.addEventListener('change',e=>{
+  const d=e.target.dataset;
+  if(d.sel){e.target.checked?S.sel.add(+d.sel):S.sel.delete(+d.sel);render()}
+  else if(d.hdr){const t=S.tables.find(x=>x.id==d.hdr);t.hdr=Math.max(0,Math.min(t.rows.length-2,(+e.target.value||1)-1));render()}
+  else if(d.mon){S.mets[d.mon].on=e.target.checked;renderStats()}
+  else if(d.magg){S.mets[d.magg].agg=e.target.value;renderStats()}
+  else if(d.fc!=null){S.filters[+d.fc].c=e.target.value;renderStats()}
+  else if(d.fo!=null){S.filters[+d.fo].op=e.target.value;renderStats()}
+  else if(e.target.id==='grp'){S.grp=e.target.value;renderStats()}
+  else if(e.target.id==='exTot'){render()}
+});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.fv!=null){S.filters[+d.fv].v=e.target.value;renderStats()}});
+$('xGo').onclick=extractText;
+$('xlsx').onclick=exportXlsx;
+$('docx').onclick=()=>exportDocx().catch(e=>toast('Lỗi tạo Word: '+e.message));
+$('aiW').onclick=aiWrite;
+// nhớ thông tin báo cáo
+const keep=['mTop','mOrg','mNo','mPlace','mSign','mName','mStyle','mRecv'];
+try{const m=JSON.parse(localStorage.getItem('tk_meta')||'{}');keep.forEach(k=>{if(m[k]!=null)$(k).value=m[k]})}catch{}
+keep.forEach(k=>$(k).addEventListener('change',()=>{try{localStorage.setItem('tk_meta',JSON.stringify(Object.fromEntries(keep.map(x=>[x,$(x).value]))))}catch{}}));
+
+if(window.claude?.use){
+  claude.use('sample').then(x=>{sample=x;$('aiW').classList.toggle('hide',!x);render()});
+  claude.use('downloads').then(x=>{dl=x});
+}else $('aiW').classList.add('hide');
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>v==null||v===''?'':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:0});
+const pct=(a,b)=>b?(a/b*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%':'';
+const toast=(m)=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',4000)};
+const B=window.BM07;
+const U=[];          // các đơn vị đã đọc
+const PDFS=[];       // bản PDF/ảnh BM 07
+const DTM={};        // đấu thầu BM 10, BM 11 theo thư mục đơn vị
+const DTP=window.DauThau?DauThau(B):null;
+const DTL=()=>Object.values(DTM).filter(u=>u.kq||u.kh);
+const isDT=n=>/dau thau|tiep thi|bm ?1[01]\b/.test(B.nd(n))&&!/^~\$/.test(n);
+let sample=null,dl=null,uid=0,mapFor=null;
+const offOK=()=>!sample&&!!(window.OCRX&&OCRX.ready());
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('bm07_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('bm07_'+k,JSON.stringify(v))}catch{}}};
+const memo=store.get('units',{});   // tên, ĐVT, ghép cột đã sửa theo thư mục
+
+const isBM=n=>{const s=B.nd(n);return /bm\s*-?\s*0?7\b|bm0?7|danh muc cong trinh/.test(s)&&!/^~\$/.test(n)};
+const folderOf=p=>{const a=p.split('/').filter(Boolean);return a.length>2?a[1]:a.length>1?a[0]:''};
+const cleanFolder=f=>f.replace(/^[\d.\-\s]+/,'').trim();
+const years=()=>({Y0:+$('bY1').value-1,Y1:+$('bY1').value,Y2:+$('bY2').value});
+
+/* ---------- nạp tệp ---------- */
+async function walkEntry(entry,path,out){
+  if(entry.isFile){await new Promise(r=>entry.file(f=>{out.push({f,path:path+f.name});r()},r));return}
+  if(entry.isDirectory){
+    const rd=entry.createReader();let batch;
+    do{batch=await new Promise(r=>rd.readEntries(r,()=>r([])));for(const e of batch)await walkEntry(e,path+entry.name+'/',out)}while(batch.length);
+  }
+}
+async function addFiles(list){
+  const xs=list.filter(x=>isBM(x.f.name)&&/\.(xlsx?|xlsm)$/i.test(x.f.name));
+  const ps=list.filter(x=>isBM(x.f.name)&&/\.(pdf|jpe?g|png)$/i.test(x.f.name));
+  if(!xs.length&&!ps.length&&!list.some(x=>isDT(x.f.name))){toast('Không thấy tệp BM 07 nào. Tên tệp cần có "BM 07" hoặc "Danh mục công trình".');return}
+  $('bBar').classList.remove('hide');
+  let i=0;
+  for(const x of xs){
+    $('bMsg').textContent=`Đang đọc ${++i}/${xs.length}: ${x.f.name}`;$('bBar').firstElementChild.style.width=(i/xs.length*100)+'%';
+    await new Promise(r=>setTimeout(r,0));
+    try{await readUnit(x)}catch(e){U.push({id:++uid,file:x.path,folder:folderOf(x.path),name:cleanFolder(folderOf(x.path))||x.f.name,err:e.message||String(e),on:false,recs:[],adj:[],issues:[{lv:'err',t:'Không đọc được tệp: '+(e.message||e)}]});console.error(e)}
+  }
+  // thư mục chưa có tệp BM 07 riêng: tìm sheet "BM 07" trong các tệp Excel tổng hợp khác của đơn vị (vd. Cty 665)
+  const have=new Set(U.filter(u=>!u.err).map(u=>u.folder));
+  const extra=list.filter(x=>!isBM(x.f.name)&&/\.(xlsx?|xlsm)$/i.test(x.f.name)&&!/^~\$/.test(x.f.name)&&!have.has(folderOf(x.path))&&!/dau thau|bm ?1\d|bm ?0?[1-689]\b|tong ?hop|ra ?soat|quan so|tien luong|ld ?tl|nld/.test(B.nd(x.f.name))&&x.f.size<15e6);
+  for(const x of extra){if(have.has(folderOf(x.path)))continue;
+    try{const wb=XLSX.read(await x.f.arrayBuffer(),{type:'array',bookSheets:true});if(!wb.SheetNames.some(n=>/^bm ?0?7\b/.test(B.nd(n).trim())))continue;
+      $('bMsg').textContent=`Đang đọc ${x.f.name}`;await readUnit(x);have.add(folderOf(x.path))}catch(e){}}
+  await readBids(list);
+  ps.forEach(x=>PDFS.push({id:++uid,file:x.path,folder:folderOf(x.path),f:x.f,state:''}));
+  $('bBar').classList.add('hide');
+  dedupe();
+  $('bMsg').textContent=`Đã đọc ${U.length} tệp BM 07`+(PDFS.length?`, ${PDFS.length} bản PDF/ảnh`:'')+(DTL().length?`, biểu đấu thầu của ${DTL().length} đơn vị`:'');
+  render();
+}
+/* đấu thầu: BM 10 kết quả năm Y1, BM 11 kế hoạch năm Y2 */
+async function readBids(list){
+  if(!DTP)return;
+  const Y=years();
+  const xl=list.filter(x=>/\.(xlsx?|xlsm)$/i.test(x.f.name)&&!/^~\$/.test(x.f.name)&&x.f.size<15e6&&!/tong ?hop|ra ?soat/.test(B.nd(x.f.name)));
+  const order=xl.filter(x=>isDT(x.f.name)).concat(xl.filter(x=>!isDT(x.f.name)));
+  for(const x of order){
+    const fo=folderOf(x.path)||x.f.name,own=isDT(x.f.name);let u=DTM[fo];
+    if(u&&u.kq&&u.kh)continue;
+    if(!own&&u&&(u.kq||u.kh))continue;
+    try{
+      const buf=await x.f.arrayBuffer();
+      if(!own){const h=XLSX.read(buf,{type:'array',bookSheets:true});if(!h.SheetNames.some(n=>/bm ?1[01]\b|dau thau|tiep thi/.test(B.nd(n))))continue}
+      $('bMsg').textContent=`Đang đọc biểu đấu thầu: ${x.f.name}`;await new Promise(r=>setTimeout(r,0));
+      const wb=XLSX.read(buf,{type:'array'});const p=DTP.pickSheets(wb,XLSX,Y);
+      if(!p.kq&&!p.kh)continue;
+      u=DTM[fo]||(DTM[fo]={name:B.unitInfo(fo).name||cleanFolder(fo),folder:fo});
+      for(const k of ['kh','kq'])if(p[k]&&!u[k]){
+        const other=u.kh&&!/mac dinh/.test(B.nd(u.kh.scale.unit))?u.kh.scale:null;
+        const r=DTP.parseSheet(wb.Sheets[p[k].name],XLSX,k,{defScale:other});
+        if(r&&r.recs.length)u[k]={sheet:p[k].name,file:x.path,...r};
+      }
+    }catch(e){console.error(e)}
+  }
+}
+async function readUnit(x){
+  const wb=XLSX.read(await x.f.arrayBuffer(),{type:'array',cellDates:true});
+  const cands=B.pickSheets(wb,XLSX);
+  if(!cands.length)throw new Error('Không thấy sheet có tiêu đề BM 07');
+  const folder=folderOf(x.path);
+  const u={id:++uid,wb,file:x.path,folder,sheets:cands.map(c=>c.name),sheet:cands[0].name,mtime:x.f.lastModified,on:true};
+  const m=memo[folder||x.f.name]||{};
+  if(m.sheet&&u.sheets.includes(m.sheet))u.sheet=m.sheet;
+  u.scaleSel=m.scale??null;u.mapOv=m.map||{};
+  parse(u);
+  u.name=m.name||B.unitInfo(folder,u.p.unit).name||niceName(u.p.unit)||cleanFolder(folder)||x.f.name.replace(/\.\w+$/,'');
+  if(!years.set){const y=u.p.years;$('bY1').value=y.Y1;$('bY2').value=y.Y2;years.set=true}
+  U.push(u);
+}
+function niceName(s){
+  if(!s)return '';
+  if(s!==s.toUpperCase())return s;
+  const low=s.toLocaleLowerCase('vi');
+  return low.replace(/(^|\s)(\S)/g,(a,b,c)=>b+c.toLocaleUpperCase('vi')).replace(/\bCông Ty\b/g,'Công ty').replace(/\bBan Điều Hành Dự Án\b/g,'Ban Điều hành dự án').replace(/\bTrung Tâm\b/g,'Trung tâm').replace(/\bTnhh Mtv\b/g,'TNHH MTV').replace(/\bĐhda\b/g,'ĐHDA').replace(/\b(\d+)([a-z])\b/gi,(a,b,c)=>b+c.toUpperCase());
+}
+function parse(u){
+  const ws=u.wb.Sheets[u.sheet];
+  u.p=B.parseSheet(ws,XLSX,{years:years.set?years():undefined,map:u.mapOv,scale:u.scaleSel??undefined,unitLabel:u.scaleSel!=null?({1:'triệu đồng',0.001:'nghìn đồng',0.000001:'đồng',1000:'tỷ đồng'}[u.scaleSel]||''):undefined,balance:$('bBal').checked});
+  u.recs=u.p.recs;u.adj=u.p.adj;u.issues=B.check(u.p);u.err=null;
+}
+function dedupe(){
+  const g={};U.forEach(u=>{if(u.err)return;const k=u.folder||u.file;(g[k]=g[k]||[]).push(u)});
+  Object.values(g).forEach(list=>{
+    if(list.length<2)return;
+    list.sort((a,b)=>(b.mtime||0)-(a.mtime||0));
+    list.forEach((u,i)=>{u.on=i===0;u.dup=i?`Trùng đơn vị với tệp mới hơn: ${list[0].file.split('/').pop()}`:`Có ${list.length} tệp BM 07 trong cùng thư mục, đang dùng tệp mới nhất`});
+  });
+}
+function saveMemo(u){const k=u.folder||u.file;memo[k]={name:u.name,scale:u.scaleSel,map:u.mapOv,sheet:u.sheet};store.set('units',memo)}
+
+/* ---------- tính tổng ---------- */
+const all=u=>u.recs.concat($('bBal').checked?u.adj:[]);
+const S=(list,k)=>list.reduce((a,r)=>a+(Number(r[k])||0),0);
+const active=()=>U.filter(u=>u.on&&!u.err);
+
+/* ---------- giao diện ---------- */
+function render(){
+  const has=U.length>0||PDFS.length>0||DTL().length>0;
+  ['bS2','bS5','bS3','bS4'].forEach(id=>$(id).classList.toggle('hide',!has));
+  $('bClear').classList.toggle('hide',!has);
+  if(!has)return;
+  const Y=years(),act=active();
+  const warn=act.filter(u=>u.issues.some(i=>i.lv==='warn'||i.lv==='err')).length;
+  $('bK').innerHTML=[[act.length,'Đơn vị đưa vào tổng hợp'],[act.reduce((a,u)=>a+u.recs.length,0),'Công trình, gói thầu'],[warn,'Đơn vị cần xem lại',1],[U.filter(u=>u.err).length,'Tệp không đọc được',1]]
+    .map(([v,l,b])=>`<div class="kpi ${b&&v?'bad':''}"><b>${v.toLocaleString('vi-VN')}</b><span class="small">${l}</span></div>`).join('');
+  const head=['','Đơn vị','Tệp, sheet','ĐVT gốc','Số CT',`KH ${Y.Y1} GTSX`,`Ước TH ${Y.Y1} GTSX`,`KH ${Y.Y2} GTSX`,'Rà soát',''];
+  U.splice(0,U.length,...B.sortUnits(U));
+  $('bUnits').innerHTML=`<thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${U.map(u=>{
+    const L=all(u),lv=u.err?'err':u.issues.some(i=>i.lv==='warn')?'warn':'ok';
+    const iss=(u.dup?[{lv:'info',t:u.dup}]:[]).concat(u.issues);
+    return `<tr>
+    <td><input type="checkbox" data-on="${u.id}" ${u.on?'checked':''} ${u.err?'disabled':''} aria-label="Đưa vào tổng hợp"></td>
+    <td><input type="text" data-name="${u.id}" value="${esc(u.name)}" aria-label="Tên đơn vị" style="min-width:190px"></td>
+    <td class="small">${esc(u.file)}${u.sheets&&u.sheets.length>1?`<br><select data-sheet="${u.id}" aria-label="Chọn sheet" style="min-height:34px;margin-top:4px">${u.sheets.map(s=>`<option ${s===u.sheet?'selected':''}>${esc(s)}</option>`).join('')}</select>`:u.sheet?`<br>Sheet: ${esc(u.sheet)}`:''}</td>
+    <td>${u.err?'':`<select data-scale="${u.id}" aria-label="Đơn vị tính gốc" style="min-height:34px">${[[null,'Tự nhận: '+u.p.scale.unit],[1,'Triệu đồng'],[0.001,'Nghìn đồng'],[0.000001,'Đồng'],[1000,'Tỷ đồng']].map(([v,l])=>`<option value="${v}" ${String(u.scaleSel)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select>`}</td>
+    <td class="n">${u.recs.length}</td>
+    <td class="n">${fmt(S(L,'kh1_sx'))}</td><td class="n">${fmt(S(L,'sx_nam'))}</td><td class="n">${fmt(S(L,'kh2_sx'))}</td>
+    <td><span class="tag ${lv}">${lv==='ok'?'Khớp':lv==='warn'?'Cần xem':'Lỗi'}</span>${iss.length?`<details><summary class="small" style="cursor:pointer">${iss.length} ghi chú</summary><ul class="small" style="padding-left:18px;margin:6px 0">${iss.map(i=>`<li>${esc(i.t)}</li>`).join('')}</ul></details>`:''}</td>
+    <td>${u.err?'':`<button data-map="${u.id}">Ghép cột</button>`}</td></tr>`}).join('')}</tbody>`;
+  // PDF
+  const pdfOnly=PDFS.filter(p=>!U.some(u=>u.folder&&u.folder===p.folder&&u.on));
+  $('bPdf').classList.toggle('hide',!PDFS.length);
+  $('bPdf').innerHTML=PDFS.length?`<h3 style="font-size:18px">Bản PDF, ảnh BM 07</h3><p class="small">${pdfOnly.length?'Các đơn vị dưới đây chưa có tệp Excel BM 07. Có thể nhận dạng bản PDF, ảnh để lấy số liệu chính (thử nghiệm, cần soát lại từng số).':'Các đơn vị này đã có tệp Excel nên không cần dùng bản PDF.'}</p><ul class="files">${PDFS.map(p=>{const dup=!pdfOnly.includes(p);return `<li><span><b>${esc(cleanFolder(p.folder)||p.f.name)}</b> <span class="small">${esc(p.file)}</span></span><span class="row"><span class="tag ${p.state==='ok'?'ok':p.state?'warn':''}">${esc(p.msg||(dup?'Đã có Excel':'Chưa đọc'))}</span>${!dup&&(sample||offOK())&&p.state!=='busy'?`<button data-ocr="${p.id}">${sample?'Nhận dạng bằng Claude':'Nhận dạng (không cần mạng)'}</button>`:''}</span></li>`}).join('')}</ul>`:'';
+  renderSum();
+  if(mapFor)renderMap(U.find(u=>u.id===mapFor));
+}
+function renderSum(){
+  const Y=years(),act=active();
+  const tot=k=>act.reduce((a,u)=>a+S(all(u),k),0);
+  const kh1=tot('kh1_sx'),th=tot('sx_nam'),kh2=tot('kh2_sx'),dt1=tot('kh1_dt'),dth=tot('dt_nam'),dt2=tot('kh2_dt');
+  $('bK2').innerHTML=[[fmt(kh1),`KH ${Y.Y1} GTSX (triệu đồng)`],[fmt(th),`Ước TH ${Y.Y1} GTSX, đạt ${pct(th,kh1)}`],[fmt(dth),`Ước TH ${Y.Y1} doanh thu, đạt ${pct(dth,dt1)}`],[fmt(kh2),`KH ${Y.Y2} GTSX, bằng ${pct(kh2,th)} ước TH`],[fmt(dt2),`KH ${Y.Y2} doanh thu`]]
+    .map(([v,l])=>`<div class="kpi"><b>${v}</b><span class="small">${esc(l)}</span></div>`).join('');
+  const h=['TT','Đơn vị','Số CT',`KH ${Y.Y1} GTSX`,`Ước TH ${Y.Y1}`,'% TH/KH',`KH ${Y.Y1} DT`,`Ước TH DT`,'% DT',`KH ${Y.Y2} GTSX`,`KH ${Y.Y2} DT`];
+  const rows=act.map((u,i)=>{const L=all(u);return [i+1,u.name,u.recs.length,S(L,'kh1_sx'),S(L,'sx_nam'),pct(S(L,'sx_nam'),S(L,'kh1_sx')),S(L,'kh1_dt'),S(L,'dt_nam'),pct(S(L,'dt_nam'),S(L,'kh1_dt')),S(L,'kh2_sx'),S(L,'kh2_dt')]});
+  const tr=['','TỔNG CỘNG',act.reduce((a,u)=>a+u.recs.length,0),kh1,th,pct(th,kh1),dt1,dth,pct(dth,dt1),kh2,dt2];
+  const cell=(c,j)=>`<td class="${j>1?'n':''}">${esc(typeof c==='number'&&j>2?fmt(c):c)}</td>`;
+  $('bSum').innerHTML=`<thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(cell).join('')}</tr>`).join('')}<tr class="tot">${tr.map(cell).join('')}</tr></tbody>`;
+  const allr=act.flatMap(all);
+  const hs=['Mã','Lĩnh vực','Số CT',`KH ${Y.Y1} GTSX`,`Ước TH ${Y.Y1} GTSX`,'% TH/KH',`KH ${Y.Y2} GTSX`,`KH ${Y.Y2} DT`];
+  renderDash();
+  $('bSec').innerHTML=`<thead><tr>${hs.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${B.SECTIONS.flatMap(([L,n])=>{const l=allr.filter(r=>r.sec===L);const Q=r=>B.kvOf(r)==='Q',H=r=>B.lhOf(r)==='H';const sub=L==='A'?[['I','Trong Quân đội',Q],['I.1','– Dân dụng công nghiệp',r=>Q(r)&&!H(r)],['I.2','– Hạ tầng kỹ thuật, giao thông',r=>Q(r)&&H(r)],['II','Ngoài Quân đội',r=>!Q(r)],['II.1','– Dân dụng công nghiệp',r=>!Q(r)&&!H(r)],['II.2','– Hạ tầng kỹ thuật, giao thông',r=>!Q(r)&&H(r)]]:L==='B'?[['I','Trong Quân đội',Q],['II','Ngoài Quân đội',r=>!Q(r)]]:[];const row=(c,t,x,b)=>`<tr${b?' style="font-weight:600"':''}>${[c,t,x.filter(r=>!r._adj).length,S(x,'kh1_sx'),S(x,'sx_nam'),pct(S(x,'sx_nam'),S(x,'kh1_sx')),S(x,'kh2_sx'),S(x,'kh2_dt')].map(cell).join('')}</tr>`;return [row(L,n,l,1)].concat(sub.map(([c,t,f])=>row(L+'.'+c,t,l.filter(f))))}).join('')}</tbody>`;
+}
+function renderDash(){
+  if(!window.Dash)return;const act=active();const D=DTL();
+  $('bDash').innerHTML=Dash.build(B,act.map(u=>({name:u.name,folder:u.folder,file:u.file,recs:u.recs,adj:$('bBal').checked?u.adj:[]})),D,years());
+  $('bXlsxDT').classList.toggle('hide',!D.length);$('bDTNote').classList.toggle('hide',!D.length);
+}
+function renderMap(u){
+  if(!u||u.err){$('bMap').classList.add('hide');mapFor=null;return}
+  const p=u.p,Y=years();
+  const opts=p.paths.map((x,i)=>[i,`${XLSX.utils.encode_col(i)}: ${x.join(' › ').replace(/\n/g,' ')}`.slice(0,140)]);
+  $('bMap').classList.remove('hide');
+  $('bMap').innerHTML=`<h3 style="font-size:18px">Ghép cột: ${esc(u.name)}</h3><p class="small">Bên trái là cột chuẩn của BM 07, bên phải là cột tương ứng trong tệp của đơn vị (dòng tiêu đề ${p.headerRow}, dữ liệu từ dòng ${p.dataRow}). Chọn "Không có" nếu đơn vị không báo cáo chỉ tiêu đó.</p>
+  <div class="box" style="max-height:480px"><table><thead><tr><th>Cột chuẩn BM 07</th><th>Cột trong tệp đơn vị</th><th>Ví dụ giá trị</th></tr></thead><tbody>${B.COLS.map(c=>{const v=p.map[c.k];const ex=u.recs.find(r=>r[c.k]!=null&&r[c.k]!=='');return `<tr><td>${esc(B.label(c.k,Y))}</td><td><select data-mk="${c.k}" style="min-height:34px">${['<option value="">Không có</option>'].concat(opts.map(([i,l])=>`<option value="${i}" ${v===i?'selected':''}>${esc(l)}</option>`)).join('')}</select></td><td class="small">${esc(ex?(typeof ex[c.k]==='number'?fmt(ex[c.k]):String(ex[c.k]).slice(0,40)):'')}</td></tr>`}).join('')}</tbody></table></div>
+  <div class="row" style="margin-top:10px"><button data-mapreset="${u.id}">Trả về tự nhận</button><button data-mapclose="1">Đóng</button></div>`;
+}
+
+/* ---------- Claude đọc bản PDF/ảnh ---------- */
+async function pageImages(p,max){
+  const imgs=[];
+  if(/\.pdf$/i.test(p.f.name)){
+    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await p.f.arrayBuffer())}).promise;
+    for(let i=1;i<=Math.min(pdf.numPages,max);i++){const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2.2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;imgs.push(await new Promise(r=>c.toBlob(r,'image/png')))}
+  }else imgs.push(p.f);
+  return imgs;
+}
+async function ocrPdfOff(p){
+  p.state='busy';p.msg='Đang chuẩn bị trang...';render();
+  try{
+    const imgs=await pageImages(p,12),aoa=[];let n=0;
+    for(const im of imgs){n++;
+      const r=await OCRX.readImage(im,m=>{const t=`Trang ${n}/${imgs.length}: ${m.status==='refine'?'soát ô số':'đọc chữ'} ${Math.round((m.progress||0)*100)}%`;if(p.msg!==t){p.msg=t;render()}});
+      r.rows.forEach(x=>aoa.push(x.map(c=>{const v=OCRX.okNum(c)?OCRX.toNumber(c):null;return v!=null?v:c})));
+    }
+    const SN='Nhận dạng';
+    const u={id:++uid,wb:{SheetNames:[SN],Sheets:{[SN]:XLSX.utils.aoa_to_sheet(aoa)}},file:p.file,folder:p.folder,sheets:[SN],sheet:SN,mtime:p.f.lastModified,on:true,ocr:true,scaleSel:null,mapOv:{}};
+    parse(u);
+    u.name=B.unitInfo(p.folder,u.p.unit).name||niceName(u.p.unit)||cleanFolder(p.folder)||p.f.name;
+    u.issues.unshift({lv:'warn',t:'Số liệu nhận dạng từ bản PDF/ảnh không cần mạng, cần đối chiếu từng số với bản gốc. Cột ghép sai thì bấm "Ghép cột" để chỉnh.'});
+    U.push(u);p.state='ok';p.msg=`Đã lấy ${u.recs.length} công trình, cần soát lại`;
+  }catch(e){p.state='err';p.msg='Không đọc được: '+(e?.message||e);console.error(e)}
+  render();
+}
+async function ocrPdf(p){
+  if(!sample&&offOK())return ocrPdfOff(p);
+  if(!sample)return;
+  p.state='busy';p.msg='Đang chuẩn bị trang...';render();
+  try{
+    const imgs=[];
+    if(/\.pdf$/i.test(p.f.name)){
+      const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await p.f.arrayBuffer())}).promise;
+      for(let i=1;i<=Math.min(pdf.numPages,8);i++){const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2.2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;imgs.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)))}
+    }else imgs.push(p.f);
+    const recs=[];let unitName='',n=0;
+    for(const im of imgs){
+      p.msg=`Claude đang đọc trang ${++n}/${imgs.length}...`;render();
+      const r=await sample.json(`Ảnh là một trang biểu BM 07 "Báo cáo danh mục công trình thực hiện năm ${years().Y1}, kế hoạch năm ${years().Y2}" của một đơn vị. Đọc chính xác, không suy đoán.
+Trả về DUY NHẤT JSON {"don_vi":"tên đơn vị nếu thấy","dvt":"triệu đồng|nghìn đồng|đồng","rows":[{"muc":"A|B|C|D|E|F (A xây lắp, B rà phá bom mìn, C sản xuất khác, D tư vấn, E kinh doanh thương mại, F đào tạo, xuất khẩu lao động)","quan_doi":"Q nếu chủ đầu tư/công trình thuộc Quân đội, N nếu ngoài Quân đội","tt":"","ten":"tên công trình","gt_hd":số,"kh1_sx":số,"kh1_dt":số,"sx_nam":số,"dt_nam":số,"do_dang":số,"kh2_sx":số,"kh2_dt":số}]}.
+Chỉ lấy dòng chi tiết công trình (bỏ dòng mục A, B, nhóm, dòng tổng). Số viết dạng số thuần, ô trống để null. gt_hd: giá trị HĐ; kh1_sx, kh1_dt: kế hoạch năm ${years().Y1}; sx_nam, dt_nam: dự kiến thực hiện cả năm ${years().Y1}; kh2_sx, kh2_dt: kế hoạch năm ${years().Y2} (cột cộng).`,{images:[im],modelTier:'default'});
+      if(r?.don_vi&&!unitName)unitName=r.don_vi;
+      const sc=/nghin|nghìn/.test(B.nd(r?.dvt))?1e-3:/^dong|^đồng/.test(B.nd(r?.dvt))?1e-6:1;
+      (r?.rows||[]).forEach(x=>{const o={sec:/^[A-F]$/.test(x.muc)?x.muc:'A',tt:String(x.tt??''),ten:String(x.ten??''),_ocr:true};B.KEYS.forEach(k=>{if(o[k]===undefined)o[k]=B.COLS[B.KEYS.indexOf(k)].t==='n'?(B.num(x[k])!=null?B.num(x[k])*sc:null):''});o.ghi_chu='Nhận dạng từ bản PDF/ảnh';if(x.quan_doi==='Q'||x.quan_doi==='N')o._kv=x.quan_doi;recs.push(o)});
+    }
+    U.push({id:++uid,file:p.file,folder:p.folder,name:niceName(unitName)||cleanFolder(p.folder)||p.f.name,on:true,recs,adj:[],sheet:'(bản PDF/ảnh)',p:{scale:{unit:'theo bản PDF'},years:years(),paths:[],map:{}},issues:[{lv:'warn',t:'Số liệu do Claude nhận dạng từ bản PDF/ảnh, cần đối chiếu bản gốc trước khi dùng'}],ocr:true});
+    p.state='ok';p.msg=`Đã lấy ${recs.length} công trình`;
+  }catch(e){p.state='err';p.msg=e?.code==='rate_limited'?'Claude đang bận, thử lại sau':'Không đọc được: '+(e?.message||e)}
+  render();
+}
+
+/* ---------- xuất Excel ---------- */
+const stamp=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`};
+async function save(name,data){
+  if(!dl)return offlineSave(name,data);
+  try{await dl.save({filename:name,data});toast('Đã tải '+name)}catch(e){if(e?.code!=='declined')toast('Không tải được: '+(e?.message||e?.code))}
+}
+async function exportXlsx(){
+  if(!window.ExcelJS){toast('Chưa tải được thư viện Excel, Anh tải lại trang');return}
+  const act=active();if(!act.length){toast('Chưa có đơn vị nào được chọn');return}
+  $('bXlsx').disabled=true;
+  try{
+    const wb=BM07X.build(ExcelJS,B,act.map(u=>({name:u.name,file:u.file,sheet:u.sheet,unitLabel:u.p.scale.unit,recs:u.recs,adj:u.adj,issues:(u.dup&&u.on?[{lv:'info',t:u.dup}]:[]).concat(u.issues)})),
+      {years:years(),top:$('bTop').value,org:$('bOrg').value,signer:$('bSign').value,signerName:$('bName').value,includeAdj:$('bBal').checked});
+    const buf=await wb.xlsx.writeBuffer();
+    await save(`BM07_tong_hop_${years().Y1}_${years().Y2}_${stamp()}.xlsx`,new Uint8Array(buf));
+  }catch(e){toast('Lỗi tạo Excel: '+(e.message||e));console.error(e)}
+  $('bXlsx').disabled=false;
+}
+
+async function exportDT(){
+  if(!window.ExcelJS||!window.DauThauX){toast('Chưa tải được thư viện Excel, Anh tải lại trang');return}
+  const D=DTL();if(!D.length){toast('Chưa có biểu đấu thầu BM 10, BM 11');return}
+  $('bXlsxDT').disabled=true;
+  try{
+    const missing=B.blockRows(D).filter(x=>x.type==='unit'&&!x.u).map(x=>({name:x.name,missingNote:'Chưa có biểu BM 10, BM 11 trong thư mục đã nạp'}));
+    const wb=DauThauX.build(ExcelJS,B,D,{years:years(),top:$('bTop').value,org:$('bOrg').value,signer:$('bSign').value,signerName:$('bName').value,missing});
+    const buf=await wb.xlsx.writeBuffer();
+    await save(`DauThau_KQ${years().Y1}_KH${years().Y2}_${stamp()}.xlsx`,new Uint8Array(buf));
+  }catch(e){toast('Lỗi tạo Excel đấu thầu: '+(e.message||e));console.error(e)}
+  $('bXlsxDT').disabled=false;
+}
+
+/* ---------- báo cáo Word ---------- */
+function facts(){
+  const Y=years(),act=active();
+  const rows=act.map(u=>{const L=all(u);return {name:u.name,n:u.recs.length,kh1:S(L,'kh1_sx'),th:S(L,'sx_nam'),kd1:S(L,'kh1_dt'),dth:S(L,'dt_nam'),kh2:S(L,'kh2_sx'),kd2:S(L,'kh2_dt'),dd:S(L,'do_dang'),warn:u.issues.filter(i=>i.lv==='warn'||i.lv==='err').map(i=>i.t)}});
+  const t=k=>rows.reduce((a,r)=>a+r[k],0);
+  return {Y,rows,T:{n:t('n'),kh1:t('kh1'),th:t('th'),kd1:t('kd1'),dth:t('dth'),kh2:t('kh2'),kd2:t('kd2'),dd:t('dd')}};
+}
+async function aiWrite(){
+  const {Y,rows,T}=facts();if(!rows.length)return;
+  $('bAi').disabled=true;$('bWMsg').textContent='Claude đang viết...';
+  const tsv=['Đơn vị\tSố CT\tKH GTSX '+Y.Y1+'\tƯớc TH GTSX\t% đạt\tKH DT\tƯớc TH DT\tKH GTSX '+Y.Y2+'\tKH DT '+Y.Y2].concat(rows.map(r=>[r.name,r.n,fmt(r.kh1),fmt(r.th),pct(r.th,r.kh1),fmt(r.kd1),fmt(r.dth),fmt(r.kh2),fmt(r.kd2)].join('\t'))).join('\n');
+  const rs=rows.filter(r=>r.warn.length).map(r=>`- ${r.name}: ${r.warn.join('; ').slice(0,300)}`).join('\n')||'Không có';
+  try{
+    const r=await sample.json(`Bạn là trợ lý tham mưu - kế hoạch 35 năm kinh nghiệm của ${$('bOrg').value||'cơ quan kế hoạch'}, ${$('bTop').value}. Viết phần đánh giá và giao nhiệm vụ cho báo cáo tổng hợp BM 07 "Danh mục công trình thực hiện năm ${Y.Y1}, kế hoạch năm ${Y.Y2}", văn phong hành chính quân đội, trang trọng, súc tích, như người viết, không sáo rỗng.
+Số liệu (triệu đồng):
+${tsv}
+Tổng: KH GTSX ${fmt(T.kh1)}, ước TH ${fmt(T.th)} (${pct(T.th,T.kh1)}); KH DT ${fmt(T.kd1)}, ước TH DT ${fmt(T.dth)} (${pct(T.dth,T.kd1)}); KH ${Y.Y2}: GTSX ${fmt(T.kh2)}, DT ${fmt(T.kd2)}; GTSX dở dang ${fmt(T.dd)}.
+Kết quả rà soát số liệu từng đơn vị:
+${rs}
+Trả về DUY NHẤT JSON {"danh_gia":"3-4 đoạn: kết quả chung; đơn vị vượt, đạt, chưa đạt kế hoạch (nêu tên, tỷ lệ); đánh giá kế hoạch ${Y.Y2} so với ước thực hiện; tồn tại về số liệu, biểu mẫu","nhiem_vu":["mỗi phần tử một nhiệm vụ cụ thể, ghi rõ cơ quan, đơn vị hoặc chỉ huy thực hiện, nội dung, thời hạn; có nhiệm vụ cho từng đơn vị có số liệu cần xem lại"]}. Chỉ dùng số liệu đã cho.`,{modelTier:'default'});
+    if(r?.danh_gia)$('bEval').value=r.danh_gia;
+    if(Array.isArray(r?.nhiem_vu))$('bTask').value=r.nhiem_vu.map(x=>'- '+String(x).replace(/^[-\s]+/,'')).join('\n');
+    $('bWMsg').textContent='Đã điền dự thảo, Anh xem và sửa trước khi tải.';
+  }catch(e){$('bWMsg').textContent='Lỗi: '+(e?.message||e)}
+  $('bAi').disabled=false;
+}
+async function exportDocx(){
+  if(!window.docx){toast('Chưa tải được thư viện Word, Anh tải lại trang');return}
+  const {Y,rows,T}=facts();if(!rows.length){toast('Chưa có đơn vị nào được chọn');return}
+  const D=window.docx,{Paragraph:P,TextRun:R,Table:Tb,TableRow:TR,TableCell:TC,AlignmentType:A,WidthType:W,BorderStyle:BS,PageOrientation:PO}=D;
+  const formal=$('bStyle').value==='f',v=id=>$(id).value.trim();
+  const p=(text,o={})=>new P({alignment:o.al||A.JUSTIFIED,spacing:{before:o.b??60,after:o.a??60,line:o.line??312},indent:o.ind?{firstLine:567}:undefined,children:[new R({text,bold:o.bold,italics:o.it,size:o.size||28,font:'Times New Roman',underline:o.u?{}:undefined})]});
+  const none={style:BS.NONE,size:0,color:'FFFFFF'},nob={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
+  const cellN=(ps,w)=>new TC({width:{size:w,type:W.PERCENTAGE},borders:{top:none,bottom:none,left:none,right:none},children:ps});
+  const tc=(t,o={})=>new TC({children:[new P({alignment:o.al??A.LEFT,children:[new R({text:String(t),bold:o.bold,size:22,font:'Times New Roman'})]})]});
+  const table=(head,body,foot)=>new Tb({width:{size:100,type:W.PERCENTAGE},rows:[new TR({tableHeader:true,children:head.map(h=>tc(h,{bold:true,al:A.CENTER}))}),...body.map(r=>new TR({children:r.map((c,j)=>tc(c,{al:j>1?A.RIGHT:j===0?A.CENTER:A.LEFT}))})),...(foot?[new TR({children:foot.map((c,j)=>tc(c,{bold:true,al:j>1?A.RIGHT:A.LEFT}))})]:[])]});
+  const d=new Date(),kids=[];
+  if(formal){
+    kids.push(new Tb({width:{size:100,type:W.PERCENTAGE},borders:nob,rows:[new TR({children:[
+      cellN([p(v('bTop').toUpperCase(),{al:A.CENTER,size:26,b:0,a:0}),p(v('bOrg').toUpperCase(),{al:A.CENTER,bold:true,size:26,b:0,a:0,u:true}),p(v('bNo')||'Số:        /BC-',{al:A.CENTER,size:26,b:120})],42),
+      cellN([p('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{al:A.CENTER,bold:true,size:26,b:0,a:0}),p('Độc lập - Tự do - Hạnh phúc',{al:A.CENTER,bold:true,b:0,a:0,u:true}),p(`${v('bPlace')||'..........'}, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`,{al:A.CENTER,it:true,b:120})],58)]})]}));
+  }
+  kids.push(p('BÁO CÁO',{al:A.CENTER,bold:true,size:30,b:formal?360:0,a:0}));
+  kids.push(p(`Tổng hợp danh mục công trình thực hiện năm ${Y.Y1}, kế hoạch năm ${Y.Y2}`,{al:A.CENTER,bold:true,a:240}));
+  kids.push(p(`Trên cơ sở báo cáo theo biểu BM 07/KHTC.DMCT của ${rows.length} cơ quan, đơn vị, ${v('bOrg')?v('bOrg').charAt(0)+v('bOrg').slice(1).toLowerCase():'cơ quan kế hoạch'} tổng hợp, báo cáo như sau:`,{ind:true}));
+  kids.push(p(`I. KẾT QUẢ THỰC HIỆN NĂM ${Y.Y1}`,{bold:true,b:200}));
+  kids.push(p(`Tổng số ${T.n.toLocaleString('vi-VN')} công trình, gói thầu. Giá trị sản xuất ước thực hiện ${fmt(T.th)} triệu đồng, đạt ${pct(T.th,T.kh1)} kế hoạch năm (${fmt(T.kh1)} triệu đồng); doanh thu ước thực hiện ${fmt(T.dth)} triệu đồng, đạt ${pct(T.dth,T.kd1)} kế hoạch (${fmt(T.kd1)} triệu đồng). Giá trị sản xuất dở dang ${fmt(T.dd)} triệu đồng.`,{ind:true}));
+  const over=rows.filter(r=>r.kh1&&r.th>=r.kh1),under=rows.filter(r=>r.kh1&&r.th<r.kh1);
+  if(over.length)kids.push(p(`Đơn vị hoàn thành, vượt kế hoạch giá trị sản xuất: ${over.map(r=>`${r.name} (${pct(r.th,r.kh1)})`).join('; ')}.`,{ind:true}));
+  if(under.length)kids.push(p(`Đơn vị chưa hoàn thành kế hoạch giá trị sản xuất: ${under.map(r=>`${r.name} (${pct(r.th,r.kh1)})`).join('; ')}.`,{ind:true}));
+  if(formal){
+    kids.push(p('Chi tiết theo đơn vị (triệu đồng):',{it:true,b:120}));
+    kids.push(table(['TT','Đơn vị','KH GTSX','Ước TH GTSX','Tỷ lệ','KH doanh thu','Ước TH doanh thu','Tỷ lệ'],rows.map((r,i)=>[i+1,r.name,fmt(r.kh1),fmt(r.th),pct(r.th,r.kh1),fmt(r.kd1),fmt(r.dth),pct(r.dth,r.kd1)]),['','Tổng cộng',fmt(T.kh1),fmt(T.th),pct(T.th,T.kh1),fmt(T.kd1),fmt(T.dth),pct(T.dth,T.kd1)]));
+  }
+  kids.push(p(`II. KẾ HOẠCH NĂM ${Y.Y2}`,{bold:true,b:200}));
+  kids.push(p(`Các đơn vị đăng ký giá trị sản xuất ${fmt(T.kh2)} triệu đồng, bằng ${pct(T.kh2,T.th)} ước thực hiện năm ${Y.Y1}; doanh thu ${fmt(T.kd2)} triệu đồng, bằng ${pct(T.kd2,T.dth)} ước thực hiện năm ${Y.Y1}.`,{ind:true}));
+  if(formal){
+    kids.push(p('Chi tiết theo đơn vị (triệu đồng):',{it:true,b:120}));
+    kids.push(table(['TT','Đơn vị',`KH GTSX ${Y.Y2}`,`So ước TH ${Y.Y1}`,`KH doanh thu ${Y.Y2}`,`So ước TH ${Y.Y1}`],rows.map((r,i)=>[i+1,r.name,fmt(r.kh2),pct(r.kh2,r.th),fmt(r.kd2),pct(r.kd2,r.dth)]),['','Tổng cộng',fmt(T.kh2),pct(T.kh2,T.th),fmt(T.kd2),pct(T.kd2,T.dth)]));
+  }
+  const ws=rows.filter(r=>r.warn.length);
+  kids.push(p('III. KẾT QUẢ RÀ SOÁT SỐ LIỆU',{bold:true,b:200}));
+  if(ws.length){kids.push(p(`Qua rà soát, ${ws.length} đơn vị có số liệu cần kiểm tra lại:`,{ind:true}));ws.forEach(r=>kids.push(p(`- ${r.name}: ${r.warn.join('; ')}`,{ind:true})))}
+  else kids.push(p('Số liệu chi tiết công trình của các đơn vị khớp với dòng tổng cộng trong biểu báo cáo.',{ind:true}));
+  const ev=v('bEval'),tk=v('bTask');
+  if(ev){kids.push(p('IV. ĐÁNH GIÁ CHUNG',{bold:true,b:200}));ev.split(/\n+/).forEach(x=>kids.push(p(x.trim(),{ind:true})))}
+  if(tk){kids.push(p(`${ev?'V':'IV'}. NHIỆM VỤ THỜI GIAN TỚI`,{bold:true,b:200}));tk.split(/\n+/).forEach(x=>kids.push(p(x.trim(),{ind:true})))}
+  kids.push(p('(Kèm theo Phụ lục BM 07 tổng hợp chi tiết công trình)',{it:true,b:120}));
+  if(formal){
+    const rc=v('bRecv').split(/\n+/).filter(Boolean);
+    kids.push(new P({spacing:{before:240},children:[]}));
+    kids.push(new Tb({width:{size:100,type:W.PERCENTAGE},borders:nob,rows:[new TR({children:[
+      cellN([p('Nơi nhận:',{bold:true,it:true,size:24,al:A.LEFT,a:0}),...rc.map(x=>p(x,{size:22,al:A.LEFT,b:0,a:0,line:240}))],45),
+      cellN([p(v('bSign').toUpperCase()||'THỦ TRƯỞNG',{al:A.CENTER,bold:true,b:0}),p('',{a:1200}),p(v('bName'),{al:A.CENTER,bold:true})],55)]})]}));
+  }
+  const doc=new D.Document({styles:{default:{document:{run:{font:'Times New Roman',size:28}}}},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1701,right:850}}},children:kids}]});
+  await save(`Bao_cao_tong_hop_BM07_${stamp()}.docx`,await D.Packer.toBlob(doc));
+}
+
+/* ---------- sự kiện ---------- */
+$('bPickDir').onclick=()=>$('bDir').click();
+if(matchMedia('(pointer:coarse) and (max-width:900px)').matches){$('bPickDir').classList.add('hide');$('bPickFiles').classList.add('pri');$('bPickFiles').textContent='Chọn tệp (chọn được nhiều tệp)'}
+$('bPickFiles').onclick=()=>$('bFiles').click();
+$('bDir').onchange=e=>{addFiles([...e.target.files].map(f=>({f,path:f.webkitRelativePath||f.name})));e.target.value=''};
+$('bFiles').onchange=e=>{addFiles([...e.target.files].map(f=>({f,path:f.name})));e.target.value=''};
+$('bDrop').onclick=()=>$('bDir').click();
+$('bDrop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('bDir').click()}};
+['dragenter','dragover'].forEach(t=>$('bDrop').addEventListener(t,e=>{e.preventDefault();$('bDrop').classList.add('on')}));
+['dragleave','drop'].forEach(t=>$('bDrop').addEventListener(t,e=>{e.preventDefault();$('bDrop').classList.remove('on')}));
+$('bDrop').addEventListener('drop',async e=>{
+  const out=[],items=[...(e.dataTransfer.items||[])];
+  const ents=items.map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  if(ents.length){for(const en of ents)await walkEntry(en,'',out)}else [...e.dataTransfer.files].forEach(f=>out.push({f,path:f.name}));
+  addFiles(out);
+});
+$('bClear').onclick=()=>{U.length=0;PDFS.length=0;Object.keys(DTM).forEach(k=>delete DTM[k]);mapFor=null;years.set=false;$('bMsg').textContent='';$('bMap').classList.add('hide');render()};
+const reparseAll=()=>{U.forEach(u=>{if(!u.err&&u.wb)parse(u)});render()};
+$('bBal').onchange=reparseAll;$('bY1').onchange=()=>{years.set=true;reparseAll()};$('bY2').onchange=()=>{years.set=true;reparseAll()};
+document.addEventListener('change',e=>{
+  const d=e.target.dataset;const u=U.find(x=>x.id==(d.on||d.name||d.sheet||d.scale));
+  if(d.on&&u){u.on=e.target.checked;render()}
+  else if(d.name&&u){u.name=e.target.value.trim()||u.name;saveMemo(u);renderSum()}
+  else if(d.sheet&&u){u.sheet=e.target.value;u.mapOv={};parse(u);saveMemo(u);render()}
+  else if(d.scale&&u){u.scaleSel=e.target.value==='null'?null:+e.target.value;parse(u);saveMemo(u);render()}
+  else if(d.mk&&mapFor){const m=U.find(x=>x.id===mapFor);m.mapOv[d.mk]=e.target.value===''?null:+e.target.value;parse(m);saveMemo(m);render()}
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.map){mapFor=+d.map;renderMap(U.find(u=>u.id===mapFor));$('bMap').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(d.mapclose){mapFor=null;$('bMap').classList.add('hide')}
+  if(d.mapreset){const u=U.find(x=>x.id==d.mapreset);u.mapOv={};parse(u);saveMemo(u);render()}
+  if(d.ocr){const p=PDFS.find(p=>p.id==d.ocr);if(p)ocrPdf(p)}
+});
+$('bXlsx').onclick=exportXlsx;
+$('bXlsxDT').onclick=exportDT;
+$('bDocx').onclick=()=>exportDocx().catch(e=>{toast('Lỗi tạo Word: '+e.message);console.error(e)});
+$('bAi').onclick=aiWrite;
+const keep=['bTop','bOrg','bNo','bPlace','bSign','bName','bStyle','bRecv'];
+const meta=store.get('meta',{});keep.forEach(k=>{if(meta[k]!=null)$(k).value=meta[k]});
+keep.forEach(k=>$(k).addEventListener('change',()=>store.set('meta',Object.fromEntries(keep.map(x=>[x,$(x).value])))));
+if(window.claude?.use){
+  claude.use('sample').then(x=>{sample=x;$('bAi').classList.toggle('hide',!x);render()});
+  claude.use('downloads').then(x=>{dl=x});
+}
+}
+
+</script>
+<script>
+{
+const tabs=[['tBM','tabBM'],['tGen','tabGen']];
+const show=id=>tabs.forEach(([t,m])=>{const on=t===id;document.getElementById(t).setAttribute('aria-selected',on);document.getElementById(m).classList.toggle('hide',!on)});
+tabs.forEach(([t])=>document.getElementById(t).onclick=()=>{show(t);try{location.hash=t==='tGen'?'thong-ke-chung':'bm07'}catch{}});
+if(location.hash==='#thong-ke-chung')show('tGen');
+if(window.claude?.use)claude.use('desktop').then(async d=>{
+  if(!d?.install)return;const b=document.getElementById('install');
+  try{const st=await d.install.state();
+    if(st==='available'){b.classList.remove('hide');b.onclick=()=>d.install.request().catch(()=>{})}
+    else if(st==='installed'&&d.install.open){b.textContent='Mở ứng dụng trên máy tính';b.classList.remove('hide');b.onclick=()=>d.install.open()}
+  }catch{}
+});
+}
+</script>
+<script>{
+const st=[...document.querySelectorAll('#steps li')];
+const ids={tabBM:['bS2','bS3','bS4'],tabGen:['s2','s3','s4']};
+const upd=()=>{const tab=document.getElementById('tabGen').classList.contains('hide')?'tabBM':'tabGen';
+  const vis=ids[tab].map(i=>{const e=document.getElementById(i);return e&&!e.classList.contains('hide')});
+  const n=vis.lastIndexOf(true)+1;st.forEach((li,i)=>{li.classList.toggle('done',i<n);li.classList.toggle('on',i===n||(n===3&&i===3))})};
+const mo=new MutationObserver(upd);document.querySelectorAll('main section,main').forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['class']}));upd();
+}</script>
+</body>
+</html>
