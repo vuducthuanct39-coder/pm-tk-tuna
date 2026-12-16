@@ -29,7 +29,7 @@ function build(ExcelJS,BM,units,opt){
     ws.mergeCells(4,1,4,ncol);ws.getCell(4,1).value=title;ws.getCell(4,1).font={...F,bold:true,size:14};ws.getCell(4,1).alignment={horizontal:'center',wrapText:true};ws.getRow(4).height=22;
     ws.mergeCells(5,1,5,ncol);ws.getCell(5,1).value=sub;ws.getCell(5,1).font={...F,italic:true};ws.getCell(5,1).alignment={horizontal:'center'};
     ws.getCell(6,ncol).value='ĐVT: Triệu đồng';ws.getCell(6,ncol).font={...F,italic:true};ws.getCell(6,ncol).alignment={horizontal:'right'};
-    const st={font:{...F,bold:true},alignment:{horizontal:'center',vertical:'middle',wrapText:true},border:BD,fill:{type:'pattern',pattern:'solid',fgColor:{argb:'FFE8F1F5'}}};
+    const st={font:{...F,bold:true},alignment:{horizontal:'center',vertical:'middle',wrapText:true},border:BD,fill:{type:'pattern',pattern:'solid',fgColor:{argb:'FFD9EAD3'}}};
     for(let r=7;r<=8;r++)for(let c=1;c<=ncol;c++)Object.assign(ws.getCell(r,c),st);
     cols.forEach(([r1,c1,r2,c2,t])=>{if(r1!==r2||c1!==c2)ws.mergeCells(7+r1,c1+1,7+r2,c2+1);ws.getCell(7+r1,c1+1).value=t});
     ws.getRow(7).height=24;ws.getRow(8).height=30;
@@ -40,7 +40,7 @@ function build(ExcelJS,BM,units,opt){
   }
   function body(ws,kind,ncol,numCols,rowVals){
     let r=10;const first=r;
-    const put=(c,v,s={})=>{const cell=ws.getCell(r,c+1);cell.value=v;cell.font={...F,...(s.font||{})};cell.border=BD;if(s.fill)cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:s.fill}};if(numCols.includes(c))cell.numFmt=NUM;cell.alignment={vertical:'top',wrapText:c===1||c===2||c===ncol-1,horizontal:c===0?'center':undefined}};
+    const put=(c,v,s={})=>{const cell=ws.getCell(r,c+1);cell.value=v;cell.font={...F,...(s.font||{})};cell.border=BD;if(s.fill)cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:s.fill}};if(numCols.includes(c))cell.numFmt=NUM;cell.alignment={vertical:'top',wrapText:!numCols.includes(c),horizontal:c===0?'center':undefined}};
     const sumRow=(at,tt,name,from,to,st)=>{const save=r;r=at;
       for(let c=0;c<ncol;c++){if(c===0)put(c,tt,st);else if(c===1)put(c,name,st);
         else if(numCols.includes(c)&&to>=from)put(c,{formula:`SUBTOTAL(9,${colL(c)}${from}:${colL(c)}${to})`},st);else put(c,null,st)}
@@ -50,15 +50,15 @@ function build(ExcelJS,BM,units,opt){
       units.forEach(u=>{const list=(u[kind]?u[kind].recs:[]).filter(x=>x.sec===L&&filter(x));if(!list.length)return;
         const at=r;r++;k++;let n=0;
         list.forEach(x=>{const v=rowVals(x);v[0]=`${k}.${++n}`;v.forEach((y,c)=>put(c,y));r++});
-        sumRow(at,String(k),u.name,at+1,r-1,{font:{bold:true,italic:true},fill:'FFF6FAFB'});
+        sumRow(at,String(k),u.name,at+1,r-1,{font:{bold:true,italic:true},fill:'FFF7FBF5'});
       })};
     const node=(tt,name,kids,L,lv)=>{const at=r;r++;
       if(typeof kids==='function')leaf(kids,L);else kids.forEach(([t,n,k])=>node(t,n,k,L,lv+1));
-      sumRow(at,tt,name,at+1,r-1,{font:{bold:true,italic:lv>1},fill:lv>1?'FFEFF6F8':'FFE5F0F3'})};
+      sumRow(at,tt,name,at+1,r-1,{font:{bold:true,italic:lv>1},fill:lv>1?'FFF0F7EC':'FFE2EFDA'})};
     SECTIONS.forEach(([L,name])=>{const at=r;r++;
       if(TREE[L])TREE[L].forEach(([t,n,k])=>node(t,n,k,L,1));else leaf(()=>true,L);
-      sumRow(at,L,name,at+1,r-1,{font:{bold:true},fill:'FFDDEBF0'})});
-    sumRow(r,'','TỔNG CỘNG',first,r-1,{font:{bold:true},fill:'FFFFE3EC'});r++;
+      sumRow(at,L,name,at+1,r-1,{font:{bold:true},fill:'FFC6E0B4'})});
+    sumRow(r,'','TỔNG CỘNG',first,r-1,{font:{bold:true},fill:'FFFFF2CC'});r++;
     return r;
   }
   function sign(ws,r,ncol){
@@ -93,7 +93,7 @@ function build(ExcelJS,BM,units,opt){
     let r=start;const pos=rows.map(x=>{const at=r;r++;return at});
     const topRows=[];
     rows.forEach((x,k)=>{const at=pos[k];
-      const st=x.type==='total'?{font:{...F,bold:true},fill:fill('FFFFE3EC')}:x.type==='block'||x.single?{font:{...F,bold:true},fill:fill('FFDDEBF0')}:{font:F};
+      const st=x.type==='total'?{font:{...F,bold:true},fill:fill('FFFFF2CC')}:x.type==='block'||x.single?{font:{...F,bold:true},fill:fill('FFC6E0B4')}:{font:F};
       const v=new Array(ncol).fill(null);
       if(x.type==='total'){v[1]='TỔNG CỘNG'}
       else if(x.type==='block'){v[0]=x.code;v[1]=x.name;topRows.push(at);
@@ -113,7 +113,7 @@ function build(ExcelJS,BM,units,opt){
   s3.columns=H3.map((h,i)=>({width:i===1?34:i===0?6:i===15?34:13}));
   s3.mergeCells(1,1,1,H3.length);s3.getCell(1,1).value=`TỔNG HỢP CÔNG TÁC ĐẤU THẦU THEO ĐƠN VỊ – KẾT QUẢ NĂM ${Y.Y1}, KẾ HOẠCH NĂM ${Y.Y2}`;s3.getCell(1,1).font={...F,bold:true,size:13};s3.getCell(1,1).alignment={horizontal:'center'};
   s3.mergeCells(2,1,2,H3.length);s3.getCell(2,1).value='ĐVT: Triệu đồng';s3.getCell(2,1).font={...F,italic:true};s3.getCell(2,1).alignment={horizontal:'right'};
-  H3.forEach((h,i)=>{const c=s3.getCell(4,i+1);c.value=h;c.font={...F,bold:true};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=BD;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8F1F5'}}});s3.getRow(4).height=48;
+  H3.forEach((h,i)=>{const c=s3.getCell(4,i+1);c.value=h;c.font={...F,bold:true};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=BD;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFD9EAD3'}}});s3.getRow(4).height=48;
   const cnt=(l,k)=>l.filter(x=>x.kq===k||(k==='truot'&&x.kq==='huy')).length,val=(l,k)=>l.filter(x=>x.kq===k||(k==='truot'&&x.kq==='huy')).reduce((a,x)=>a+(x.gia_tri||0),0),tot=l=>l.reduce((a,x)=>a+(x.gia_tri||0),0);
   {const rb=renderBlocks(s3,5,H3.length,u=>{const a=u.kq?u.kq.recs:[],b=u.kh?u.kh.recs:[];
       if(!u.kq&&!u.kh)return [null,null,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,u.missingNote||'Không có biểu BM 10, BM 11'];
@@ -127,13 +127,13 @@ function build(ExcelJS,BM,units,opt){
   s4.columns=H4.map((h,i)=>({width:i===1?50:i===0?9:14}));
   s4.mergeCells(1,1,1,H4.length);s4.getCell(1,1).value=`TỔNG HỢP ĐẤU THẦU THEO LĨNH VỰC VÀ PHÂN LOẠI CÔNG TRÌNH (THEO MẪU BM 07)`;s4.getCell(1,1).font={...F,bold:true,size:13};s4.getCell(1,1).alignment={horizontal:'center'};
   s4.mergeCells(2,1,2,H4.length);s4.getCell(2,1).value='ĐVT: Triệu đồng';s4.getCell(2,1).font={...F,italic:true};s4.getCell(2,1).alignment={horizontal:'right'};
-  H4.forEach((h,i)=>{const c=s4.getCell(4,i+1);c.value=h;c.font={...F,bold:true};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=BD;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8F1F5'}}});s4.getRow(4).height=36;
+  H4.forEach((h,i)=>{const c=s4.getCell(4,i+1);c.value=h;c.font={...F,bold:true};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=BD;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFD9EAD3'}}});s4.getRow(4).height=36;
   const allKQ=units.flatMap(u=>u.kq?u.kq.recs:[]),allKH=units.flatMap(u=>u.kh?u.kh.recs:[]);
   let r4=5;const top=[];
   GROUPS.forEach(g=>{const a=allKQ.filter(g.f),b=allKH.filter(g.f);if(!g.lv)top.push(r4);
     const v=[g.code,(g.lv?'   '.repeat(g.lv):'')+g.name,a.length,tot(a),val(a,'trung'),val(a,'cdth'),val(a,'truot'),val(a,'cho'),{formula:`IF(D${r4}=0,"",(E${r4}+F${r4})/D${r4})`},b.length,tot(b)];
-    v.forEach((x,j)=>{const c=s4.getCell(r4,j+1);c.value=x;c.font={...F,bold:!g.lv,italic:g.lv>1};c.border=BD;if(j>=2)c.numFmt=j===8?PCT:NUM;if(!g.lv)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFDDEBF0'}}});r4++});
-  for(let j=1;j<=H4.length;j++){const c=s4.getCell(r4,j);c.border=BD;c.font={...F,bold:true};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFE3EC'}}}
+    v.forEach((x,j)=>{const c=s4.getCell(r4,j+1);c.value=x;c.font={...F,bold:!g.lv,italic:g.lv>1};c.border=BD;if(j>=2)c.numFmt=j===8?PCT:NUM;if(!g.lv)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFC6E0B4'}}});r4++});
+  for(let j=1;j<=H4.length;j++){const c=s4.getCell(r4,j);c.border=BD;c.font={...F,bold:true};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF2CC'}}}
   s4.getCell(r4,2).value='TỔNG CỘNG';
   ['C','D','E','F','G','H','J','K'].forEach(L=>{const c=s4.getCell(`${L}${r4}`);c.value={formula:top.map(n=>L+n).join('+')};c.numFmt=NUM});
   s4.getCell(`I${r4}`).value={formula:`IF(D${r4}=0,"",(E${r4}+F${r4})/D${r4})`};s4.getCell(`I${r4}`).numFmt=PCT;
@@ -142,7 +142,7 @@ function build(ExcelJS,BM,units,opt){
   const s5=wb.addWorksheet('Ra soat so lieu');
   const H5=['STT','Đơn vị','Biểu','Tệp nguồn','Sheet','ĐVT gốc','Số dòng','Nội dung cần kiểm tra'];
   s5.columns=[{width:6},{width:30},{width:8},{width:55},{width:26},{width:24},{width:9},{width:90}];
-  H5.forEach((h,i)=>{const c=s5.getCell(1,i+1);c.value=h;c.font={...F,bold:true};c.border=BD;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8F1F5'}}});
+  H5.forEach((h,i)=>{const c=s5.getCell(1,i+1);c.value=h;c.font={...F,bold:true};c.border=BD;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFD9EAD3'}}});
   let r5=2,n5=0;
   units.concat(opt.missing||[]).forEach(u=>{n5++;
     const parts=[['kq','BM 10'],['kh','BM 11']];

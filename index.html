@@ -101,25 +101,86 @@ footer{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 40px}
 .row>button{flex:1 1 100%}#install{width:100%}table{font-size:12.5px}th,td{padding:6px 7px}.box{max-height:62vh}}
 @media(pointer:coarse) and (max-width:900px){.mobonly{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== Giao diện gọn (v3) ===== */
+:root{--bg:light-dark(#f2f5f3,#07130c);--card:light-dark(#ffffff,#0f2018);--soft:light-dark(#f6f9f7,#14281d);--line:light-dark(#dfe7e1,#24402f);--r:14px}
+body{font-size:15px}
+header{background:var(--hero);padding:0 max(3vw,14px);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgb(0 0 0/.18)}
+header>*{max-width:1280px}
+.hbar{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap;padding:8px 0}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;margin-right:auto}
+.logo svg{width:40px;height:40px;flex:none}
+.logo h1{font-size:24px;letter-spacing:.3px;line-height:1}
+.logo span{display:block;font-size:12.5px;color:#b9d4c4;margin-top:3px}
+nav.tabs{margin:0;gap:4px;background:rgb(255 255 255/.08);padding:4px;border-radius:12px}
+nav.tabs button{min-height:38px;border-radius:9px;padding:6px 16px;font-size:14px;color:#cfe3d6}
+nav.tabs button[aria-selected=true]{background:#fff;color:#0b3d23}
+.hact{display:flex;gap:8px;align-items:center;position:relative}
+.devhelp{margin:0;border:0;padding:0;background:none;max-width:none}
+.devhelp summary{min-height:38px;padding:0 14px;border:1px solid #2d5a42;border-radius:10px;color:#e3efe8;font-size:14px;list-style:none}
+.devhelp summary::-webkit-details-marker{display:none}
+.devhelp .pop{position:absolute;right:0;top:46px;width:min(460px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;box-shadow:0 12px 30px rgb(0 0 0/.2);font-size:14px;z-index:30}
+.devhelp .pop .small{color:var(--mute)}
+#install{min-height:38px;padding:6px 14px;font-size:14px}
+.stepbar{position:sticky;top:64px;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(3vw,14px)}
+.steps{max-width:1280px;margin:0 auto;display:flex;gap:6px;padding:10px 0;grid-template-columns:none}
+.steps li{flex:1;display:flex;align-items:center;gap:10px;border:0;border-radius:10px;padding:8px 12px;color:var(--mute);font-size:14px;font-weight:600;cursor:pointer;background:transparent}
+.steps li b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:700 14px/1 system-ui,sans-serif;background:var(--line);color:var(--mute);flex:none}
+.steps li.done{color:var(--ink)}.steps li.done b{background:var(--acc);color:var(--acc-ink)}
+.steps li.on{background:color-mix(in srgb,var(--yel) 18%,var(--card));color:var(--ink)}.steps li.on b{background:var(--yel);color:#0c1a12}
+.steps li:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+main{max-width:1280px;padding:24px max(3vw,14px) 0}
+section{border-radius:var(--r);padding:22px 24px;margin-bottom:18px;box-shadow:0 1px 2px rgb(16 40 24/.06);border-color:var(--line);scroll-margin-top:130px}
+h2{font-family:inherit;font-size:20px;font-weight:700;gap:12px;margin-bottom:4px;letter-spacing:0}
+h2 b{width:32px;height:32px;font-size:15px;border-radius:9px}
+h3{font-family:inherit;font-weight:700}
+section>p.small:first-of-type{font-size:14px;margin:0 0 4px}
+#drop,.drop{padding:22px 16px;border-radius:12px;margin-top:14px;border-width:1.5px}
+#drop strong,.drop strong{font-family:inherit;font-weight:700;font-size:17px}
+.drop svg,#drop svg{width:44px;height:36px;margin-bottom:6px}
+button{min-height:40px;padding:8px 16px;border-radius:10px;font-size:14.5px}
+select,input[type=text],input[type=number],textarea{min-height:40px;border-radius:10px;font-size:15px;background:var(--card);border-width:1px}
+textarea{min-height:84px}
+label{font-size:13px;color:var(--mute);margin:12px 0 4px}
+.grid{gap:12px 16px}
+.kpis{gap:12px;border:0;margin:16px 0}
+.kpi{border:1px solid var(--line);border-radius:12px;background:var(--soft);border-top:3px solid var(--acc);padding:12px 14px}
+.kpi:last-child{border-right:1px solid var(--line)}
+.kpi b{font-family:inherit;font-weight:800;font-size:clamp(22px,2.4vw,30px)}
+.kpi.bad{border-top-color:var(--red)}
+.box{border-radius:12px}
+th{font-size:12.5px}
+.exp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:20px;margin-top:12px;align-items:start}
+.exp h3{font-size:15px;margin:0 0 4px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+.expa{display:grid;gap:12px;position:sticky;top:140px}
+.expa .dl{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--soft);display:grid;gap:8px}
+.expa .dl button{width:100%}
+.expa .dl p{margin:0}
+.expa label{margin-top:0}
+footer{max-width:1280px;padding:6px max(3vw,14px) 32px}
+@media(max-width:900px){.exp{grid-template-columns:1fr}.expa{position:static}}
+@media(max-width:760px){header{position:static}.hbar{gap:10px}.logo h1{font-size:20px}.logo span{display:none}nav.tabs{order:3;width:100%}nav.tabs button{flex:1}
+.stepbar{top:auto;position:static}.steps li span{display:none}.steps li.on span{display:inline}.steps li{flex:none}.steps li.on{flex:1}
+section{padding:16px}}
+main{box-sizing:content-box}
+section .dfind{font-weight:700;font-size:clamp(17px,1.8vw,21px);line-height:1.35;font-family:inherit;max-width:900px;color:var(--ink)}
+section .dhead{margin:10px 0 4px;padding:12px 16px;border-left:4px solid var(--yel);background:var(--soft);border-radius:0 10px 10px 0}
+section .dk1{border-radius:12px;padding:12px 14px;border-top-width:3px}section .dk1 b{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-family:inherit}
+section .dc{border-radius:12px;padding:16px}section .dc h3{font-size:16px;font-family:inherit}
+section .dg{gap:14px;margin-bottom:18px}
 </style>
 </head>
 <body>
 <header>
-<svg class="art" viewBox="0 0 560 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-<rect x="40" y="250" width="70" height="170" rx="4" fill="#1d5a38"/><rect x="40" y="250" width="70" height="10" fill="#2a7049"/>
-<rect x="130" y="190" width="70" height="230" rx="4" fill="#237047"/><rect x="130" y="190" width="70" height="10" fill="#2f8a58"/>
-<rect x="220" y="140" width="70" height="280" rx="4" fill="#16a34a"/><rect x="220" y="140" width="70" height="10" fill="#3fcf7c"/>
-<rect x="310" y="80" width="70" height="340" rx="4" fill="#22c55e"/><rect x="310" y="80" width="70" height="10" fill="#6ee79a"/>
-<rect x="400" y="30" width="70" height="390" rx="4" fill="#f2b705"/><rect x="400" y="30" width="70" height="10" fill="#ffd24d"/>
-<path d="M75 230 C160 180 210 150 255 120 S380 40 435 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-<circle cx="435" cy="14" r="10" fill="#e53935" stroke="#fff" stroke-width="3"/>
-</svg>
-<div class="top"><span class="brand"><i></i>Phòng Tham mưu – Kế hoạch</span><button id="install" class="hide">Cài lên máy tính</button></div>
-<h1>TUNA THỐNG KÊ</h1>
-<p class="lead">Chọn thư mục báo cáo của các đơn vị, phần mềm tự đọc, rà soát, cộng số và xuất biểu Excel đúng mẫu cùng báo cáo Word theo thể thức hành chính.</p>
-<ol class="steps" id="steps"><li class="on" data-s="0"><b>1. Nạp</b>Chọn thư mục, tệp</li><li data-s="1"><b>2. Rà soát</b>Kiểm tra từng đơn vị</li><li data-s="2"><b>3. Tổng hợp</b>Xem số liệu</li><li data-s="3"><b>4. Xuất</b>Excel, Word</li></ol>
-<details class="devhelp" id="devhelp">
-<summary>Cài đặt trên máy tính, laptop, điện thoại</summary>
+<div class="hbar">
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0f7a3d"/><rect x="8" y="22" width="5" height="10" rx="1" fill="#8fe0ad"/><rect x="15.5" y="17" width="5" height="15" rx="1" fill="#bdeccd"/><rect x="23" y="12" width="5" height="20" rx="1" fill="#fff"/><rect x="30" y="7" width="3" height="25" rx="1" fill="#f2b705"/><circle cx="31.5" cy="7" r="2.6" fill="#e53935"/></svg>
+<div><h1>TUNA THỐNG KÊ</h1><span>Phòng Tham mưu – Kế hoạch</span></div></div>
+<nav class="tabs" role="tablist">
+<button role="tab" id="tBM" aria-selected="true" aria-controls="tabBM">Tổng hợp BM 07</button>
+<button role="tab" id="tGen" aria-selected="false" aria-controls="tabGen">Thống kê chung</button>
+</nav>
+<div class="hact"><details class="devhelp" id="devhelp">
+<summary>Hướng dẫn cài đặt</summary><div class="pop">
 <b>Máy tính để bàn, laptop (Windows, Mac):</b>
 <ol><li>Cài ứng dụng Claude cho máy tính (claude.ai/download), đăng nhập đúng tài khoản.</li>
 <li>Mở trang này trong ứng dụng Claude, bấm nút <b>“Cài lên máy tính”</b> ở góc trên. Phần mềm có biểu tượng và cửa sổ riêng như một ứng dụng thường.</li></ol>
@@ -131,12 +192,10 @@ footer{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 40px}
 <li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên) → <b>Thêm vào MH chính</b> → <b>Thêm</b>.</li></ol>
 <b>Trên web:</b> mở đường dẫn trang ở bất kỳ trình duyệt nào, đăng nhập claude.ai là dùng được.
 <p class="small">Trên điện thoại không chọn được cả thư mục; dùng nút “Chọn từng tệp” và chọn nhiều tệp cùng lúc (từ Tệp/Files, Google Drive, OneDrive…). Biểu Excel và báo cáo Word tải về nằm trong mục Tải xuống của máy.</p>
-</details>
-<nav class="tabs" role="tablist">
-<button role="tab" id="tBM" aria-selected="true" aria-controls="tabBM">Tổng hợp BM 07 – Danh mục công trình</button>
-<button role="tab" id="tGen" aria-selected="false" aria-controls="tabGen">Thống kê chung (mọi loại tệp)</button>
-</nav>
+</div></details><button id="install" class="hide">Cài lên máy tính</button></div>
+</div>
 </header>
+<div class="stepbar"><ol class="steps" id="steps"><li class="on" data-s="0"><b>1</b><span>Nạp báo cáo</span></li><li data-s="1"><b>2</b><span>Rà soát</span></li><li data-s="2"><b>3</b><span>Tổng hợp</span></li><li data-s="3"><b>4</b><span>Xuất Excel, Word</span></li></ol></div>
 <main id="tabBM">
 <section>
 <h2><b>1</b> Nạp báo cáo BM 07 của các đơn vị</h2>
@@ -171,12 +230,6 @@ footer{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 40px}
 <div id="bMap" class="hide" style="margin-top:18px"></div>
 </section>
 
-<section id="bS5" class="hide dash">
-<h2><b>★</b> Dashboard</h2>
-<p class="small" style="margin-top:-4px">Biểu đồ tự cập nhật khi Anh bật, tắt đơn vị hoặc sửa số liệu ở bước 2. Nạp thêm biểu BM 10, BM 11 để có phần đấu thầu.</p>
-<div id="bDash"></div>
-</section>
-
 <section id="bS3" class="hide">
 <h2><b>3</b> Kết quả tổng hợp</h2>
 <div class="kpis" id="bK2"></div>
@@ -186,34 +239,39 @@ footer{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 40px}
 <div class="box"><table id="bSec"></table></div>
 </section>
 
+<section id="bS5" class="hide dash">
+<h2><b>★</b> Dashboard số liệu</h2>
+<p class="small" style="margin-top:-4px">Biểu đồ tự cập nhật khi Anh bật, tắt đơn vị hoặc sửa số liệu ở bước 2. Nạp thêm biểu BM 10, BM 11 để có phần đấu thầu.</p>
+<div id="bDash"></div>
+</section>
+
 <section id="bS4" class="hide">
 <h2><b>4</b> Xuất kết quả</h2>
-<div class="grid">
-<div><label for="bTop">Cơ quan cấp trên</label><input type="text" id="bTop" value="TỔNG CÔNG TY THÀNH AN"></div>
-<div><label for="bOrg">Cơ quan lập báo cáo</label><input type="text" id="bOrg" value="PHÒNG THAM MƯU - KẾ HOẠCH"></div>
-<div><label for="bNo">Số, ký hiệu</label><input type="text" id="bNo" placeholder="Số:      /BC-TMKH"></div>
-<div><label for="bPlace">Địa danh</label><input type="text" id="bPlace" placeholder="Hà Nội"></div>
-<div><label for="bSign">Chức vụ người ký</label><input type="text" id="bSign" value="TRƯỞNG PHÒNG"></div>
-<div><label for="bName">Họ tên người ký</label><input type="text" id="bName"></div>
-<div><label for="bStyle">Cách trình bày báo cáo Word</label><select id="bStyle"><option value="f">Trang trọng: đủ thể thức, bảng theo đơn vị, nơi nhận</option><option value="s">Đơn giản: số liệu chính và nhận xét</option></select></div>
-</div>
-<div class="row" style="margin-top:14px">
-<button id="bXlsx" class="pri">Tải BM 07 tổng hợp (Excel)</button>
-<span class="small">Gồm 4 trang: BM 07 tổng hợp đúng mẫu, tổng hợp theo đơn vị, theo lĩnh vực, rà soát số liệu.</span>
-</div>
-<div class="row" style="margin-top:10px">
-<button id="bXlsxDT" class="pri hide">Tải tổng hợp đấu thầu (Excel)</button>
-<span class="small hide" id="bDTNote">Kết quả đấu thầu năm thực hiện (BM 10) và kế hoạch tiếp thị đấu thầu năm sau (BM 11), phân loại như BM 07.</span>
-</div>
+<div class="exp">
+<div class="expf">
+<h3>Thông tin văn bản</h3>
+<div class="f2"><div><label for="bTop">Cơ quan cấp trên</label><input type="text" id="bTop" value="TỔNG CÔNG TY THÀNH AN"></div><div><label for="bOrg">Cơ quan lập báo cáo</label><input type="text" id="bOrg" value="PHÒNG THAM MƯU - KẾ HOẠCH"></div><div><label for="bNo">Số, ký hiệu</label><input type="text" id="bNo" placeholder="Số:      /BC-TMKH"></div><div><label for="bPlace">Địa danh</label><input type="text" id="bPlace" placeholder="Hà Nội"></div><div><label for="bSign">Chức vụ người ký</label><input type="text" id="bSign" value="TRƯỞNG PHÒNG"></div><div><label for="bName">Họ tên người ký</label><input type="text" id="bName"></div></div>
 <label for="bEval">Đánh giá chung</label><textarea id="bEval" placeholder="Bấm nút Claude viết dự thảo, hoặc tự nhập"></textarea>
 <label for="bTask">Nhiệm vụ, giao việc cho cơ quan, đơn vị (mỗi dòng một việc)</label><textarea id="bTask"></textarea>
 <label for="bRecv">Nơi nhận (mỗi dòng một nơi)</label><textarea id="bRecv" style="min-height:70px">- Thủ trưởng Tổng công ty (để b/c);
 - Các cơ quan, đơn vị;
 - Lưu: VT, TMKH.</textarea>
-<div class="row" style="margin-top:12px">
-<button id="bAi" class="acc hide">Claude viết đánh giá và giao nhiệm vụ</button>
+</div>
+<aside class="expa">
+<div class="dl"><h3>Biểu Excel</h3>
+<button id="bXlsx" class="pri">Tải BM 07 tổng hợp</button>
+<p class="small">4 trang: BM 07 đúng mẫu (A3 ngang), theo đơn vị, theo lĩnh vực, rà soát.</p>
+<button id="bXlsxDT" class="pri hide">Tải tổng hợp đấu thầu</button>
+<p class="small hide" id="bDTNote">Kết quả đấu thầu (BM 10) và kế hoạch tiếp thị đấu thầu (BM 11), phân loại như BM 07.</p>
+</div>
+<div class="dl"><h3>Báo cáo Word</h3>
+<div><label for="bStyle">Cách trình bày báo cáo Word</label><select id="bStyle"><option value="f">Trang trọng (đủ thể thức, bảng, nơi nhận)</option><option value="s">Đơn giản (số liệu chính, nhận xét)</option></select></div>
+<button id="bAi" class="acc hide">Claude viết đánh giá, nhiệm vụ</button>
 <button id="bDocx" class="pri">Tải báo cáo Word</button>
+<p class="small">Để trống mục Nhiệm vụ, phần mềm tự giao việc cho từng cơ quan, đơn vị theo kết quả rà soát.</p>
 <span class="small" id="bWMsg"></span>
+</div>
+</aside>
 </div>
 </section>
 </main>
@@ -680,8 +738,8 @@ async function exportDocx(){
   if(formal){
     const cell=(ps,w)=>new TC({width:{size:w,type:W.PERCENTAGE},borders:{top:none,bottom:none,left:none,right:none},children:ps});
     kids.push(new T({width:{size:100,type:W.PERCENTAGE},borders:nob,rows:[new TR({children:[
-      cell([p((v('mTop')||'CƠ QUAN CẤP TRÊN').toUpperCase(),{al:A.CENTER,size:26,b:0,a:0}),p((v('mOrg')||'CƠ QUAN BAN HÀNH').toUpperCase(),{al:A.CENTER,bold:true,size:26,b:0,a:0,u:true}),p(v('mNo')||'Số:        /BC-',{al:A.CENTER,size:26,b:120})],40),
-      cell([p('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{al:A.CENTER,bold:true,size:26,b:0,a:0}),p('Độc lập - Tự do - Hạnh phúc',{al:A.CENTER,bold:true,size:28,b:0,a:0,u:true}),p(`${v('mPlace')||'..........'}, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`,{al:A.CENTER,it:true,b:120})],60)
+      cell([p((v('mTop')||'CƠ QUAN CẤP TRÊN').toUpperCase(),{al:A.CENTER,size:26,b:0,a:0}),p((v('mOrg')||'CƠ QUAN BAN HÀNH').toUpperCase(),{al:A.CENTER,bold:true,size:26,b:0,a:0,u:true}),p(v('mNo')||'Số:        /BC-',{al:A.CENTER,size:26,b:120})],36),
+      cell([p('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{al:A.CENTER,bold:true,size:24,b:0,a:0}),p('Độc lập - Tự do - Hạnh phúc',{al:A.CENTER,bold:true,size:28,b:0,a:0,u:true}),p(`${v('mPlace')||'..........'}, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`,{al:A.CENTER,it:true,b:120})],64)
     ]})]}));
   }
   kids.push(p('BÁO CÁO',{al:A.CENTER,bold:true,size:30,b:formal?360:0,a:0}));
@@ -1051,51 +1109,74 @@ Trả về DUY NHẤT JSON {"danh_gia":"3-4 đoạn: kết quả chung; đơn v�
 async function exportDocx(){
   if(!window.docx){toast('Chưa tải được thư viện Word, Anh tải lại trang');return}
   const {Y,rows,T}=facts();if(!rows.length){toast('Chưa có đơn vị nào được chọn');return}
-  const D=window.docx,{Paragraph:P,TextRun:R,Table:Tb,TableRow:TR,TableCell:TC,AlignmentType:A,WidthType:W,BorderStyle:BS,PageOrientation:PO}=D;
+  const D=window.docx,{Paragraph:P,TextRun:R,Table:Tb,TableRow:TR,TableCell:TC,AlignmentType:A,WidthType:W,BorderStyle:BS,VerticalAlign:VA}=D;
+  const FIX=D.TableLayoutType?D.TableLayoutType.FIXED:undefined,PW=9355;
   const formal=$('bStyle').value==='f',v=id=>$(id).value.trim();
-  const p=(text,o={})=>new P({alignment:o.al||A.JUSTIFIED,spacing:{before:o.b??60,after:o.a??60,line:o.line??312},indent:o.ind?{firstLine:567}:undefined,children:[new R({text,bold:o.bold,italics:o.it,size:o.size||28,font:'Times New Roman',underline:o.u?{}:undefined})]});
+  const p=(text,o={})=>new P({alignment:o.al||A.JUSTIFIED,spacing:{before:o.b??0,after:o.a??120,line:o.line??312},indent:o.ind?{firstLine:567}:undefined,keepNext:o.kn,children:[new R({text,bold:o.bold,italics:o.it,size:o.size||28,font:'Times New Roman',underline:o.u?{}:undefined})]});
   const none={style:BS.NONE,size:0,color:'FFFFFF'},nob={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
-  const cellN=(ps,w)=>new TC({width:{size:w,type:W.PERCENTAGE},borders:{top:none,bottom:none,left:none,right:none},children:ps});
-  const tc=(t,o={})=>new TC({children:[new P({alignment:o.al??A.LEFT,children:[new R({text:String(t),bold:o.bold,size:22,font:'Times New Roman'})]})]});
-  const table=(head,body,foot)=>new Tb({width:{size:100,type:W.PERCENTAGE},rows:[new TR({tableHeader:true,children:head.map(h=>tc(h,{bold:true,al:A.CENTER}))}),...body.map(r=>new TR({children:r.map((c,j)=>tc(c,{al:j>1?A.RIGHT:j===0?A.CENTER:A.LEFT}))})),...(foot?[new TR({children:foot.map((c,j)=>tc(c,{bold:true,al:j>1?A.RIGHT:A.LEFT}))})]:[])]});
-  const d=new Date(),kids=[];
+  const cellN=(ps,w)=>new TC({width:{size:w,type:W.DXA},margins:{left:0,right:0},borders:{top:none,bottom:none,left:none,right:none},children:ps});
+  const frame=(ws,cells)=>new Tb({width:{size:PW,type:W.DXA},columnWidths:ws,layout:FIX,borders:nob,rows:[new TR({children:cells.map((c,i)=>cellN(c,ws[i]))})]});
+  const tc=(t,w,o={})=>new TC({width:{size:w,type:W.DXA},verticalAlign:VA?VA.CENTER:undefined,margins:{left:60,right:60,top:20,bottom:20},shading:o.fill?{fill:o.fill,type:D.ShadingType?D.ShadingType.CLEAR:'clear',color:'auto'}:undefined,children:[new P({alignment:o.al??A.LEFT,spacing:{before:0,after:0,line:264},children:[new R({text:String(t),bold:o.bold,size:o.size||22,font:'Times New Roman'})]})]});
+  const table=(ws,head,body,foot)=>new Tb({width:{size:PW,type:W.DXA},columnWidths:ws,layout:FIX,rows:[
+    new TR({tableHeader:true,children:head.map((h,j)=>tc(h,ws[j],{bold:true,al:A.CENTER,fill:'E2EFDA'}))}),
+    ...body.map(r=>new TR({cantSplit:true,children:r.map((c,j)=>tc(c,ws[j],{al:j>1?A.RIGHT:j===0?A.CENTER:A.LEFT}))})),
+    ...(foot?[new TR({children:foot.map((c,j)=>tc(c,ws[j],{bold:true,al:j>1?A.RIGHT:A.CENTER,fill:'FFF2CC'}))})]:[])]});
+  const W8=[520,2475,1060,1060,1060,1060,1060,1060],W6=[520,2835,1500,1500,1500,1500];
+  const d=new Date(),kids=[],org=v('bOrg')||'Phòng Tham mưu - Kế hoạch',orgS=org===org.toUpperCase()?org.charAt(0)+org.slice(1).toLowerCase().replace('tham mưu - kế hoạch','Tham mưu - Kế hoạch').replace('tài chính','Tài chính'):org;
+  const list=a=>a.map(r=>r.name).join(', ');
   if(formal){
-    kids.push(new Tb({width:{size:100,type:W.PERCENTAGE},borders:nob,rows:[new TR({children:[
-      cellN([p(v('bTop').toUpperCase(),{al:A.CENTER,size:26,b:0,a:0}),p(v('bOrg').toUpperCase(),{al:A.CENTER,bold:true,size:26,b:0,a:0,u:true}),p(v('bNo')||'Số:        /BC-',{al:A.CENTER,size:26,b:120})],42),
-      cellN([p('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{al:A.CENTER,bold:true,size:26,b:0,a:0}),p('Độc lập - Tự do - Hạnh phúc',{al:A.CENTER,bold:true,b:0,a:0,u:true}),p(`${v('bPlace')||'..........'}, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`,{al:A.CENTER,it:true,b:120})],58)]})]}));
+    kids.push(frame([3900,5455],[
+      [p((v('bTop')||'CƠ QUAN CẤP TRÊN').toUpperCase(),{al:A.CENTER,size:24,a:0,line:240}),p(org.toUpperCase(),{al:A.CENTER,bold:true,size:24,a:0,line:240}),p('──────',{al:A.CENTER,size:16,a:60,line:240}),p(v('bNo')||'Số:        /BC-TMKH',{al:A.CENTER,size:26,a:0})],
+      [p('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{al:A.CENTER,bold:true,size:24,a:0,line:240}),p('Độc lập - Tự do - Hạnh phúc',{al:A.CENTER,bold:true,size:26,a:0,line:240}),p('──────────────',{al:A.CENTER,size:16,a:60,line:240}),p(`${v('bPlace')||'..........'}, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`,{al:A.CENTER,it:true,size:28,a:0})]]));
   }
-  kids.push(p('BÁO CÁO',{al:A.CENTER,bold:true,size:30,b:formal?360:0,a:0}));
-  kids.push(p(`Tổng hợp danh mục công trình thực hiện năm ${Y.Y1}, kế hoạch năm ${Y.Y2}`,{al:A.CENTER,bold:true,a:240}));
-  kids.push(p(`Trên cơ sở báo cáo theo biểu BM 07/KHTC.DMCT của ${rows.length} cơ quan, đơn vị, ${v('bOrg')?v('bOrg').charAt(0)+v('bOrg').slice(1).toLowerCase():'cơ quan kế hoạch'} tổng hợp, báo cáo như sau:`,{ind:true}));
-  kids.push(p(`I. KẾT QUẢ THỰC HIỆN NĂM ${Y.Y1}`,{bold:true,b:200}));
-  kids.push(p(`Tổng số ${T.n.toLocaleString('vi-VN')} công trình, gói thầu. Giá trị sản xuất ước thực hiện ${fmt(T.th)} triệu đồng, đạt ${pct(T.th,T.kh1)} kế hoạch năm (${fmt(T.kh1)} triệu đồng); doanh thu ước thực hiện ${fmt(T.dth)} triệu đồng, đạt ${pct(T.dth,T.kd1)} kế hoạch (${fmt(T.kd1)} triệu đồng). Giá trị sản xuất dở dang ${fmt(T.dd)} triệu đồng.`,{ind:true}));
+  kids.push(p('BÁO CÁO',{al:A.CENTER,bold:true,size:28,b:formal?360:0,a:0}));
+  kids.push(p(`Tổng hợp danh mục công trình thực hiện năm ${Y.Y1} và kế hoạch năm ${Y.Y2}`,{al:A.CENTER,bold:true,a:0}));
+  kids.push(p('──────────',{al:A.CENTER,size:16,a:240}));
+  kids.push(p(`Trên cơ sở báo cáo theo biểu BM 07/KHTC.DMCT của ${rows.length} cơ quan, đơn vị, ${orgS} tổng hợp, báo cáo như sau:`,{ind:true}));
+  kids.push(p(`I. KẾT QUẢ THỰC HIỆN NĂM ${Y.Y1}`,{bold:true,b:120,kn:true}));
+  kids.push(p(`Toàn đơn vị thực hiện ${T.n.toLocaleString('vi-VN')} công trình, gói thầu. Giá trị sản xuất ước thực hiện ${fmt(T.th)} triệu đồng, đạt ${pct(T.th,T.kh1)} kế hoạch năm (${fmt(T.kh1)} triệu đồng); doanh thu ước thực hiện ${fmt(T.dth)} triệu đồng, đạt ${pct(T.dth,T.kd1)} kế hoạch (${fmt(T.kd1)} triệu đồng). Giá trị sản xuất dở dang ${fmt(T.dd)} triệu đồng.`,{ind:true}));
   const over=rows.filter(r=>r.kh1&&r.th>=r.kh1),under=rows.filter(r=>r.kh1&&r.th<r.kh1);
-  if(over.length)kids.push(p(`Đơn vị hoàn thành, vượt kế hoạch giá trị sản xuất: ${over.map(r=>`${r.name} (${pct(r.th,r.kh1)})`).join('; ')}.`,{ind:true}));
-  if(under.length)kids.push(p(`Đơn vị chưa hoàn thành kế hoạch giá trị sản xuất: ${under.map(r=>`${r.name} (${pct(r.th,r.kh1)})`).join('; ')}.`,{ind:true}));
+  if(over.length)kids.push(p(`- Đơn vị hoàn thành, vượt kế hoạch giá trị sản xuất (${over.length}): ${over.map(r=>`${r.name} (${pct(r.th,r.kh1)})`).join('; ')}.`,{ind:true}));
+  if(under.length)kids.push(p(`- Đơn vị chưa hoàn thành kế hoạch giá trị sản xuất (${under.length}): ${under.map(r=>`${r.name} (${pct(r.th,r.kh1)})`).join('; ')}.`,{ind:true}));
   if(formal){
-    kids.push(p('Chi tiết theo đơn vị (triệu đồng):',{it:true,b:120}));
-    kids.push(table(['TT','Đơn vị','KH GTSX','Ước TH GTSX','Tỷ lệ','KH doanh thu','Ước TH doanh thu','Tỷ lệ'],rows.map((r,i)=>[i+1,r.name,fmt(r.kh1),fmt(r.th),pct(r.th,r.kh1),fmt(r.kd1),fmt(r.dth),pct(r.dth,r.kd1)]),['','Tổng cộng',fmt(T.kh1),fmt(T.th),pct(T.th,T.kh1),fmt(T.kd1),fmt(T.dth),pct(T.dth,T.kd1)]));
+    kids.push(p('Chi tiết theo đơn vị:',{it:true,kn:true,a:60}));
+    kids.push(p('Đơn vị tính: triệu đồng',{it:true,al:A.RIGHT,size:24,a:60,kn:true}));
+    kids.push(table(W8,['TT','Đơn vị','KH GTSX','Ước TH GTSX','Tỷ lệ','KH doanh thu','Ước TH DT','Tỷ lệ'],rows.map((r,i)=>[i+1,r.name,fmt(r.kh1),fmt(r.th),pct(r.th,r.kh1),fmt(r.kd1),fmt(r.dth),pct(r.dth,r.kd1)]),['','Tổng cộng',fmt(T.kh1),fmt(T.th),pct(T.th,T.kh1),fmt(T.kd1),fmt(T.dth),pct(T.dth,T.kd1)]));
   }
-  kids.push(p(`II. KẾ HOẠCH NĂM ${Y.Y2}`,{bold:true,b:200}));
+  kids.push(p(`II. KẾ HOẠCH NĂM ${Y.Y2}`,{bold:true,b:240,kn:true}));
   kids.push(p(`Các đơn vị đăng ký giá trị sản xuất ${fmt(T.kh2)} triệu đồng, bằng ${pct(T.kh2,T.th)} ước thực hiện năm ${Y.Y1}; doanh thu ${fmt(T.kd2)} triệu đồng, bằng ${pct(T.kd2,T.dth)} ước thực hiện năm ${Y.Y1}.`,{ind:true}));
   if(formal){
-    kids.push(p('Chi tiết theo đơn vị (triệu đồng):',{it:true,b:120}));
-    kids.push(table(['TT','Đơn vị',`KH GTSX ${Y.Y2}`,`So ước TH ${Y.Y1}`,`KH doanh thu ${Y.Y2}`,`So ước TH ${Y.Y1}`],rows.map((r,i)=>[i+1,r.name,fmt(r.kh2),pct(r.kh2,r.th),fmt(r.kd2),pct(r.kd2,r.dth)]),['','Tổng cộng',fmt(T.kh2),pct(T.kh2,T.th),fmt(T.kd2),pct(T.kd2,T.dth)]));
+    kids.push(p('Chi tiết theo đơn vị:',{it:true,kn:true,a:60}));
+    kids.push(p('Đơn vị tính: triệu đồng',{it:true,al:A.RIGHT,size:24,a:60,kn:true}));
+    kids.push(table(W6,['TT','Đơn vị',`KH GTSX ${Y.Y2}`,`So ước TH ${Y.Y1}`,`KH doanh thu ${Y.Y2}`,`So ước TH ${Y.Y1}`],rows.map((r,i)=>[i+1,r.name,fmt(r.kh2),pct(r.kh2,r.th),fmt(r.kd2),pct(r.kd2,r.dth)]),['','Tổng cộng',fmt(T.kh2),pct(T.kh2,T.th),fmt(T.kd2),pct(T.kd2,T.dth)]));
   }
   const ws=rows.filter(r=>r.warn.length);
-  kids.push(p('III. KẾT QUẢ RÀ SOÁT SỐ LIỆU',{bold:true,b:200}));
-  if(ws.length){kids.push(p(`Qua rà soát, ${ws.length} đơn vị có số liệu cần kiểm tra lại:`,{ind:true}));ws.forEach(r=>kids.push(p(`- ${r.name}: ${r.warn.join('; ')}`,{ind:true})))}
+  const short=w=>{const a=w.map(x=>String(x).replace(/\s*\(.*$/,'').replace(/\s+/g,' ').trim()).filter(Boolean),u=[...new Set(a)];return u.slice(0,3).map(x=>x.length>170?x.slice(0,x.lastIndexOf(' ',165))+' ...':x).join('; ')+(u.length>3?`; và ${u.length-3} nội dung khác`:'')};
+  kids.push(p('III. KẾT QUẢ RÀ SOÁT SỐ LIỆU',{bold:true,b:240,kn:true}));
+  if(ws.length){kids.push(p(`Qua rà soát, ${ws.length} đơn vị có số liệu chưa khớp hoặc chưa đủ, cần kiểm tra lại:`,{ind:true}));ws.forEach(r=>kids.push(p(`- ${r.name}: ${short(r.warn).replace(/[.\s]+$/,'')}.`,{ind:true})))}
   else kids.push(p('Số liệu chi tiết công trình của các đơn vị khớp với dòng tổng cộng trong biểu báo cáo.',{ind:true}));
-  const ev=v('bEval'),tk=v('bTask');
-  if(ev){kids.push(p('IV. ĐÁNH GIÁ CHUNG',{bold:true,b:200}));ev.split(/\n+/).forEach(x=>kids.push(p(x.trim(),{ind:true})))}
-  if(tk){kids.push(p(`${ev?'V':'IV'}. NHIỆM VỤ THỜI GIAN TỚI`,{bold:true,b:200}));tk.split(/\n+/).forEach(x=>kids.push(p(x.trim(),{ind:true})))}
-  kids.push(p('(Kèm theo Phụ lục BM 07 tổng hợp chi tiết công trình)',{it:true,b:120}));
+  const ev=v('bEval'),tk=v('bTask');let sec=4;const R_=['','I','II','III','IV','V','VI'];
+  if(ev){kids.push(p(`${R_[sec++]}. ĐÁNH GIÁ CHUNG`,{bold:true,b:240,kn:true}));ev.split(/\n+/).forEach(x=>kids.push(p(x.trim(),{ind:true})))}
+  kids.push(p(`${R_[sec++]}. NHIỆM VỤ THỜI GIAN TỚI`,{bold:true,b:240,kn:true}));
+  if(tk)tk.split(/\n+/).forEach(x=>kids.push(p(x.trim(),{ind:true})));
+  else{
+    const hn=`ngày 10/01/${Y.Y2}`,t=[];
+    t.push(`1. Chỉ huy các đơn vị: chỉ đạo tập trung hoàn thành kế hoạch năm ${Y.Y1}; chốt số liệu thực hiện cả năm, gửi biểu BM 07 chính thức về ${orgS} trước ${hn}.`);
+    if(under.length)t.push(`2. Các đơn vị chưa hoàn thành kế hoạch (${list(under)}): đánh giá rõ nguyên nhân, đề ra giải pháp đẩy nhanh thi công, nghiệm thu, thanh toán các công trình chuyển tiếp; báo cáo kết quả trước ${hn}.`);
+    if(ws.length)t.push(`${t.length+1}. Các đơn vị có số liệu cần xem lại (${list(ws)}): rà soát, chỉnh sửa theo nội dung nêu tại Mục III, gửi lại biểu trước ${hn}.`);
+    t.push(`${t.length+1}. Các đơn vị: chi tiết kế hoạch năm ${Y.Y2} theo từng công trình và từng quý; đẩy mạnh tiếp thị, đấu thầu để bảo đảm khối lượng công việc năm ${Y.Y2}.`);
+    t.push(`${t.length+1}. Phòng Tham mưu - Kế hoạch: tổng hợp, tham mưu Thủ trưởng giao kế hoạch sản xuất kinh doanh năm ${Y.Y2}; theo dõi, đôn đốc các đơn vị thực hiện.`);
+    t.push(`${t.length+1}. Phòng Tài chính - Kế toán: phối hợp rà soát số liệu doanh thu, thanh toán, giá trị dở dang của các đơn vị; bảo đảm khớp đúng giữa kế hoạch và tài chính.`);
+    t.forEach(x=>kids.push(p(x,{ind:true})));
+  }
+  kids.push(p(`Trên đây là báo cáo tổng hợp danh mục công trình thực hiện năm ${Y.Y1} và kế hoạch năm ${Y.Y2}${formal?', kính báo cáo Thủ trưởng xem xét, chỉ đạo':''}./.`,{ind:true}));
+  kids.push(p('(Kèm theo Phụ lục BM 07 tổng hợp chi tiết công trình)',{it:true,size:26}));
   if(formal){
-    const rc=v('bRecv').split(/\n+/).filter(Boolean);
-    kids.push(new P({spacing:{before:240},children:[]}));
-    kids.push(new Tb({width:{size:100,type:W.PERCENTAGE},borders:nob,rows:[new TR({children:[
-      cellN([p('Nơi nhận:',{bold:true,it:true,size:24,al:A.LEFT,a:0}),...rc.map(x=>p(x,{size:22,al:A.LEFT,b:0,a:0,line:240}))],45),
-      cellN([p(v('bSign').toUpperCase()||'THỦ TRƯỞNG',{al:A.CENTER,bold:true,b:0}),p('',{a:1200}),p(v('bName'),{al:A.CENTER,bold:true})],55)]})]}));
+    const rc=v('bRecv').split(/\n+/).filter(Boolean);if(!rc.length)rc.push('- Thủ trưởng;','- Các đơn vị;','- Lưu: VT, KH.');
+    kids.push(new P({spacing:{before:120,after:0},children:[]}));
+    kids.push(frame([4300,5055],[
+      [p('Nơi nhận:',{bold:true,it:true,size:24,al:A.LEFT,a:0,line:240}),...rc.map(x=>p(x,{size:22,al:A.LEFT,a:0,line:240}))],
+      [p((v('bSign')||'THỦ TRƯỞNG').toUpperCase(),{al:A.CENTER,bold:true,a:0,line:240}),p('',{a:1500}),p(v('bName'),{al:A.CENTER,bold:true,a:0})]]));
   }
   const doc=new D.Document({styles:{default:{document:{run:{font:'Times New Roman',size:28}}}},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1701,right:850}}},children:kids}]});
   await save(`Bao_cao_tong_hop_BM07_${stamp()}.docx`,await D.Packer.toBlob(doc));
@@ -1170,6 +1251,7 @@ const ids={tabBM:['bS2','bS3','bS4'],tabGen:['s2','s3','s4']};
 const upd=()=>{const tab=document.getElementById('tabGen').classList.contains('hide')?'tabBM':'tabGen';
   const vis=ids[tab].map(i=>{const e=document.getElementById(i);return e&&!e.classList.contains('hide')});
   const n=vis.lastIndexOf(true)+1;st.forEach((li,i)=>{li.classList.toggle('done',i<n);li.classList.toggle('on',i===n||(n===3&&i===3))})};
+const sid={tabBM:['tabBM','bS2','bS3','bS4'],tabGen:['s1','s2','s3','s4']};st.forEach((li,i)=>{li.tabIndex=0;li.setAttribute('role','button');li.onclick=li.onkeydown=e=>{if(e.key&&e.key!=='Enter'&&e.key!==' ')return;const tab=document.getElementById('tabGen').classList.contains('hide')?'tabBM':'tabGen';const el=document.getElementById(sid[tab][i]);if(el&&!el.classList.contains('hide'))el.scrollIntoView({behavior:'smooth',block:'start'})}});
 const mo=new MutationObserver(upd);document.querySelectorAll('main section,main').forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['class']}));upd();
 }</script>
 </body>
