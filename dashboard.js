@@ -100,7 +100,7 @@ function build(BM,U,DT,Y){
   return out||'<p class="small">Chưa có số liệu để vẽ biểu đồ.</p>';
 }
 const CSS=`
-:root{--c1:light-dark(#12924a,#3fcf7c);--c2:light-dark(#f2b705,#ffd24d);--c3:light-dark(#d32f2f,#ff6b6b);--c4:light-dark(#8fd19e,#2f7a4c);--c5:light-dark(#0b4d2a,#a8ecc0);--c6:light-dark(#c3cfc8,#40564a);--c7:light-dark(#ffe58a,#8a6d10);--c8:light-dark(#2f3b34,#cfdcd4);--c9:light-dark(#f07b3f,#ff9d6b);--c10:light-dark(#7d8c84,#8fa197)}
+:root{--c1:#12924a;--c2:#f2b705;--c3:#d32f2f;--c4:#8fd19e;--c5:#0b4d2a;--c6:#c3cfc8;--c7:#ffe58a;--c8:#2f3b34;--c9:#f07b3f;--c10:#7d8c84}
 .dhead{margin:6px 0 4px}.dfind{font-size:clamp(22px,2.6vw,30px);max-width:980px}
 .dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:16px 0 18px}
 .dk1{border-radius:16px;padding:16px 18px;background:var(--soft);display:flex;flex-direction:column;gap:2px}
@@ -128,6 +128,8 @@ const CSS=`
 .dn{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:center}
 .dn svg{width:100%;height:auto}.dnv{font:800 30px "Sofia Sans Condensed",sans-serif;fill:var(--ink)}.dns{font-size:12px;fill:var(--mute)}
 @media(max-width:600px){.dn{grid-template-columns:1fr}.dn svg{max-width:200px;margin:auto}.pbr,.prr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4em;font-size:13px}.dc{padding:14px}}
+
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--c1:#3fcf7c;--c2:#ffd24d;--c3:#ff6b6b;--c4:#2f7a4c;--c5:#a8ecc0;--c6:#40564a;--c7:#8a6d10;--c8:#cfdcd4;--c9:#ff9d6b;--c10:#8fa197}}
 `;
 const api={build,CSS};
 if(typeof module!=='undefined')module.exports=api;else root.Dash=api;
