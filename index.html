@@ -169,6 +169,9 @@ section .dk1{border-radius:12px;padding:12px 14px;border-top-width:3px}section .
 section .dc{border-radius:12px;padding:16px}section .dc h3{font-size:16px;font-family:inherit}
 section .dg{gap:14px;margin-bottom:18px}
 
+.empty{text-align:center;padding:36px 16px;border:1.5px dashed #9fd3b0;border-radius:12px;background:#f6f9f7;margin-top:12px}
+.empty svg{width:120px;height:80px;display:block;margin:0 auto 10px}.empty strong{display:block;font-size:18px;margin-bottom:4px}.empty p{max-width:560px;margin:0 auto 14px}
+@media(max-width:760px){nav.tabs button{padding:6px 10px}}
 /* Tương thích Edge/Chrome cũ: màu cố định, chế độ tối bằng media query */
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07130c;--ink:#eef6f0;--card:#0f2018;--soft:#14281d;--line:#24402f;--mute:#a9c2b2;--acc:#3fcf7c;--acc-ink:#05200f;--yel:#ffd24d;--red:#ff6b6b;--hero:#0a2416;--ok:#5ed58f;--warn:#ffd24d;--bg:#07130c;--card:#0f2018;--soft:#14281d;--line:#24402f}}
 :root[data-theme=dark]{--bg:#07130c;--ink:#eef6f0;--card:#0f2018;--soft:#14281d;--line:#24402f;--mute:#a9c2b2;--acc:#3fcf7c;--acc-ink:#05200f;--yel:#ffd24d;--red:#ff6b6b;--hero:#0a2416;--ok:#5ed58f;--warn:#ffd24d;--bg:#07130c;--card:#0f2018;--soft:#14281d;--line:#24402f}
@@ -185,6 +188,7 @@ body{font-family:"Segoe UI","Instrument Sans",system-ui,Arial,sans-serif;-webkit
 <div><h1>TUNA THỐNG KÊ</h1><span>Phòng Tham mưu – Kế hoạch</span></div></div>
 <nav class="tabs" role="tablist">
 <button role="tab" id="tBM" aria-selected="true" aria-controls="tabBM">Tổng hợp BM 07</button>
+<button role="tab" id="tDash" aria-selected="false" aria-controls="tabDash">Dashboard</button>
 <button role="tab" id="tGen" aria-selected="false" aria-controls="tabGen">Thống kê chung</button>
 </nav>
 <div class="hact"><details class="devhelp" id="devhelp">
@@ -241,16 +245,11 @@ body{font-family:"Segoe UI","Instrument Sans",system-ui,Arial,sans-serif;-webkit
 <section id="bS3" class="hide">
 <h2><b>3</b> Kết quả tổng hợp</h2>
 <div class="kpis" id="bK2"></div>
+<div class="row" style="margin:4px 0 8px"><button class="pri" id="goDash">Xem Dashboard, biểu đồ</button></div>
 <h3 style="font-size:18px;margin-top:6px">Theo đơn vị</h3>
 <div class="box"><table id="bSum"></table></div>
 <h3 style="font-size:18px;margin-top:18px">Theo lĩnh vực</h3>
 <div class="box"><table id="bSec"></table></div>
-</section>
-
-<section id="bS5" class="hide dash">
-<h2><b>★</b> Dashboard số liệu</h2>
-<p class="small" style="margin-top:-4px">Biểu đồ tự cập nhật khi Anh bật, tắt đơn vị hoặc sửa số liệu ở bước 2. Nạp thêm biểu BM 10, BM 11 để có phần đấu thầu.</p>
-<div id="bDash"></div>
 </section>
 
 <section id="bS4" class="hide">
@@ -281,6 +280,18 @@ body{font-family:"Segoe UI","Instrument Sans",system-ui,Arial,sans-serif;-webkit
 </div>
 </aside>
 </div>
+</section>
+</main>
+
+<main id="tabDash" class="hide">
+<section id="bS5" class="dash">
+<h2><b>★</b> Dashboard số liệu</h2>
+<p class="small" style="margin-top:-4px">Biểu đồ tự cập nhật khi Anh bật, tắt đơn vị hoặc sửa số liệu ở bước 2. Nạp thêm biểu BM 10, BM 11 để có phần đấu thầu.</p>
+<div id="bDashEmpty" class="empty"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="46" width="16" height="26" rx="2" fill="#8fd19e"/><rect x="32" y="34" width="16" height="38" rx="2" fill="#12924a"/><rect x="56" y="22" width="16" height="50" rx="2" fill="#0b4d2a"/><rect x="80" y="10" width="16" height="62" rx="2" fill="#f2b705"/><circle cx="104" cy="14" r="6" fill="#d32f2f"/></svg>
+<strong>Chưa có số liệu để vẽ biểu đồ</strong>
+<p class="small">Anh vào thẻ <b>Tổng hợp BM 07</b>, bấm <b>Chọn cả thư mục</b> và chọn thư mục báo cáo của các đơn vị. Đọc xong, Dashboard và các biểu đồ tự hiện ở đây.</p>
+<button class="pri" id="goLoad">Đi đến bước nạp báo cáo</button></div>
+<div id="bDash"></div>
 </section>
 </main>
 
@@ -945,7 +956,7 @@ const active=()=>U.filter(u=>u.on&&!u.err);
 /* ---------- giao diện ---------- */
 function render(){
   const has=U.length>0||PDFS.length>0||DTL().length>0;
-  ['bS2','bS5','bS3','bS4'].forEach(id=>$(id).classList.toggle('hide',!has));
+  ['bS2','bS3','bS4'].forEach(id=>$(id).classList.toggle('hide',!has));$('bDashEmpty').classList.toggle('hide',has);$('bDash').classList.toggle('hide',!has);
   $('bClear').classList.toggle('hide',!has);
   if(!has)return;
   const Y=years(),act=active();
@@ -1240,10 +1251,11 @@ if(window.claude?.use){
 </script>
 <script>
 {
-const tabs=[['tBM','tabBM'],['tGen','tabGen']];
-const show=id=>tabs.forEach(([t,m])=>{const on=t===id;document.getElementById(t).setAttribute('aria-selected',on);document.getElementById(m).classList.toggle('hide',!on)});
-tabs.forEach(([t])=>document.getElementById(t).onclick=()=>{show(t);try{location.hash=t==='tGen'?'thong-ke-chung':'bm07'}catch{}});
-if(location.hash==='#thong-ke-chung')show('tGen');
+const tabs=[['tBM','tabBM'],['tDash','tabDash'],['tGen','tabGen']];
+const show=id=>{tabs.forEach(([t,m])=>{const on=t===id;document.getElementById(t).setAttribute('aria-selected',on);document.getElementById(m).classList.toggle('hide',!on)});document.querySelector('.stepbar').classList.toggle('hide',id==='tDash');scrollTo(0,0)};window.showTab=show;
+tabs.forEach(([t])=>document.getElementById(t).onclick=()=>{show(t);try{location.hash=t==='tGen'?'thong-ke-chung':t==='tDash'?'dashboard':'bm07'}catch{}});
+if(location.hash==='#thong-ke-chung')show('tGen');if(location.hash==='#dashboard')show('tDash');
+document.getElementById('goDash').onclick=()=>show('tDash');document.getElementById('goLoad').onclick=()=>show('tBM');
 if(window.claude?.use)claude.use('desktop').then(async d=>{
   if(!d?.install)return;const b=document.getElementById('install');
   try{const st=await d.install.state();
