@@ -1,7 +1,7 @@
 {
  "name": "TUNA THỐNG KÊ",
  "short_name": "TUNA THỐNG KÊ",
- "description": "Tổng hợp số liệu BM 07, đấu thầu, Dashboard; đọc Excel, Word, PDF, ảnh không cần mạng",
+ "description": "Tự nhận, sàng lọc, tổng hợp số liệu từ nhiều loại tệp; đọc Excel, Word, PDF, ảnh không cần mạng",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",

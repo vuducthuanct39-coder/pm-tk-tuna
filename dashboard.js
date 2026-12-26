@@ -14,17 +14,18 @@ function card(title,sub,body,wide){return `<article class="dc${wide?' wide':''}"
 /* thanh % hoàn thành, mốc 100% */
 function pctBars(rows){
   const max=Math.max(120,...rows.map(r=>r.p||0));
-  return `<div class="pb">${rows.map(r=>r.head?`<div class="pbh">${esc(r.head)}</div>`:`<div class="pbr"><span class="pbn" title="${esc(r.name)}">${esc(r.name)}</span><span class="pbt"><i style="width:${Math.min(100,(r.p||0)/max*100)}%" class="${(r.p||0)>=100?'ok':(r.p||0)>=80?'mid':'low'}"></i><s style="left:${100/max*100}%"></s></span><b>${r.p==null?'–':f1(r.p)+'%'}</b></div>`).join('')}</div><p class="small leg"><i class="sw ok"></i>Đạt, vượt kế hoạch <i class="sw mid"></i>Đạt 80–100% <i class="sw low"></i>Dưới 80% <i class="sw ln"></i>Mốc 100%</p>`;
+  return `<div class="pb">${rows.map(r=>r.head?`<div class="pbh">${esc(r.head)}</div>`:`<div class="pbr" data-tip="${esc(r.name)}: ${r.p==null?'chưa có kế hoạch':'đạt '+f1(r.p)+'% kế hoạch'}"><span class="pbn">${esc(r.name)}</span><span class="pbt"><i style="width:${Math.min(100,(r.p||0)/max*100)}%" class="${(r.p||0)>=100?'ok':(r.p||0)>=80?'mid':'low'}"></i><s style="left:${100/max*100}%"></s></span><b>${r.p==null?'–':f1(r.p)+'%'}</b></div>`).join('')}</div><p class="small leg"><i class="sw ok"></i>Đạt, vượt kế hoạch <i class="sw mid"></i>Đạt 80–100% <i class="sw low"></i>Dưới 80% <i class="sw ln"></i>Mốc 100%</p>`;
 }
 /* hai thanh so sánh mỗi đơn vị */
 function pairBars(rows,la,lb){
+  rows=rows.filter((r,i)=>!r.head||(rows[i+1]&&!rows[i+1].head));
   const max=Math.max(1,...rows.flatMap(r=>[r.a||0,r.b||0]));
-  return `<div class="pr">${rows.map(r=>r.head?`<div class="pbh">${esc(r.head)}</div>`:`<div class="prr"><span class="pbn" title="${esc(r.name)}">${esc(r.name)}</span><span class="prt"><i class="a" style="width:${(r.a||0)/max*100}%"></i><i class="b" style="width:${(r.b||0)/max*100}%"></i></span><b>${f0(ty(r.a))}<br><em>${f0(ty(r.b))}</em></b></div>`).join('')}</div><p class="small leg"><i class="sw a"></i>${esc(la)} <i class="sw b"></i>${esc(lb)} (tỷ đồng)</p>`;
+  return `<div class="pr">${rows.map(r=>r.head?`<div class="pbh">${esc(r.head)}</div>`:`<div class="prr" data-tip="${esc(r.name)}: ${esc(la)} ${f0(ty(r.a))} tỷ, ${esc(lb)} ${f0(ty(r.b))} tỷ"><span class="pbn">${esc(r.name)}</span><span class="prt"><i class="a" style="width:${(r.a||0)/max*100}%"></i><i class="b" style="width:${(r.b||0)/max*100}%"></i></span><b>${f0(ty(r.a))}<br><em>${f0(ty(r.b))}</em></b></div>`).join('')}</div><p class="small leg"><i class="sw a"></i>${esc(la)} <i class="sw b"></i>${esc(lb)} (tỷ đồng)</p>`;
 }
 /* thanh cơ cấu 100% + chú thích */
 function stack(parts){
   const tot=parts.reduce((a,p)=>a+Math.max(0,p.v||0),0)||1;
-  return `<div class="st">${parts.map((p,i)=>p.v>0?`<i style="width:${p.v/tot*100}%;background:${p.c||COL[i%COL.length]}" title="${esc(p.l)}"></i>`:'').join('')}</div>
+  return `<div class="st">${parts.map((p,i)=>p.v>0?`<i style="width:${p.v/tot*100}%;background:${p.c||COL[i%COL.length]}" data-tip="${esc(p.l)}: ${f0(ty(p.v))} tỷ (${pcs(p.v,tot)})"></i>`:'').join('')}</div>
   <ul class="stl">${parts.map((p,i)=>`<li><i class="sw" style="background:${p.c||COL[i%COL.length]}"></i><span>${esc(p.l)}</span><b>${f0(ty(p.v))}</b><em>${pcs(p.v,tot)}</em></li>`).join('')}</ul>`;
 }
 /* vòng tròn */
@@ -43,7 +44,34 @@ function unitStack(rows,keys){
   <p class="small leg">${keys.map(k=>`<i class="sw" style="background:${k.c}"></i>${esc(k.l)}`).join(' ')} (tỷ đồng)</p>`;
 }
 
-function build(BM,U,DT,Y){
+/* điểm cần chú ý */
+const list=(a,n=6)=>a.slice(0,n).join(', ')+(a.length>n?` và ${a.length-n} đơn vị khác`:'');
+function attention(BM,U,Y,S,all,opt){
+  const o=[],by=U.map(u=>{const L=all(u);return {u,n:sn(u.name),k1:S(L,'kh1_sx'),th:S(L,'sx_nam'),k2:S(L,'kh2_sx'),dd:S(L,'do_dang')}});
+  const td=U.reduce((a,u)=>a+(u.read||0),0);
+  if(td)o.push(['hi',`Còn ${f0(td)} ô số đọc từ bản scan, ảnh chưa đối chiếu`,'Số liệu dưới đây có thể thay đổi sau khi soát.','<button data-go="todo">Soát ngay</button>']);
+  if(opt.queue)o.push(['hi',`Còn ${opt.queue} bản scan, ảnh chưa đọc xong`,'Kết quả chưa đủ các đơn vị này.','']);
+  const low=by.filter(x=>x.k1>0&&x.th/x.k1<.8).sort((a,b)=>a.th/a.k1-b.th/b.k1);
+  if(low.length)o.push(['hi',`${low.length} đơn vị ước đạt dưới 80% kế hoạch GTSX ${Y.Y1}`,list(low.map(x=>`${x.n} (${pcs(x.th,x.k1)})`)),'']);
+  const nk=by.filter(x=>x.u.nokd);if(nk.length)o.push(['md',`${nk.length} đơn vị chưa ghi kế hoạch doanh thu ${Y.Y1}`,list(nk.map(x=>x.n))+'. Tỷ lệ hoàn thành doanh thu chung vì vậy cao hơn thực tế.','']);
+  const nok=by.filter(x=>x.u.off);if(nok.length)o.push(['md',`${nok.length} đơn vị có chi tiết công trình chưa khớp dòng tổng`,list(nok.map(x=>x.n)),'<button data-go="unit">Xem rà soát</button>']);
+  const dn=by.filter(x=>x.th>0&&x.k2/x.th<.7).sort((a,b)=>a.k2/a.th-b.k2/b.th);if(dn.length)o.push(['md',`${dn.length} đơn vị đăng ký kế hoạch ${Y.Y2} thấp hơn 70% ước thực hiện ${Y.Y1}`,list(dn.map(x=>`${x.n} (${pcs(x.k2,x.th)})`)),'']);
+  const T=by.reduce((a,x)=>a+x.dd,0),dd=by.filter(x=>T>0&&x.dd/T>.2).sort((a,b)=>b.dd-a.dd);if(dd.length)o.push(['md','Giá trị sản xuất dở dang tập trung ở một số đơn vị',list(dd.map(x=>`${x.n}: ${f0(ty(x.dd))} tỷ (${pcs(x.dd,T)})`)),'']);
+  if(opt.missing&&opt.missing.length)o.push(['',`${opt.missing.length} đơn vị chưa có báo cáo BM 07 trong đợt nạp này`,list(opt.missing.map(sn),8),'']);
+  return o.length?`<div class="att"><h3>Điểm cần chú ý</h3><ul>${o.map(([c,t,s,b])=>`<li class="${c}"><div><b>${esc(t)}</b>${s?`<span class="small">${esc(s)}</span>`:''}</div>${b}</li>`).join('')}</ul></div>`:'';
+}
+/* bảng điều hành: mỗi đơn vị một dòng */
+function board(BM,U,Y,S,all){
+  const R=BM.blockRows(U).filter(x=>x.type!=='total'&&(x.type==='block'?U.some(u=>BM.unitInfo(u.name,u.folder||u.file).block===x.block):x.u));
+  return `<div class="box bd"><table><thead><tr><th>Đơn vị</th><th>Ước TH ${Y.Y1}</th><th>So với kế hoạch</th><th>KH ${Y.Y2}</th><th>So với ước TH</th><th>Dở dang</th><th>Nguồn, độ tin cậy</th></tr></thead><tbody>${R.map(x=>{if(x.type==='block')return `<tr class="bh"><td colspan="7">${esc(x.code+'. '+x.name)}</td></tr>`;
+    const L=all(x.u),a=S(L,'kh1_sx'),b=S(L,'sx_nam'),c=S(L,'kh2_sx'),p=pc(b,a),g=pc(c,b),u=x.u;
+    return `<tr><td><button class="lk" data-det="${u.id}">${esc(sn(x.name))}</button></td><td class="n">${f0(ty(b))}</td><td><span class="mb"><i class="${p>=100?'ok':p>=80?'mid':'low'}" style="width:${Math.max(0,Math.min(100,(p||0)/1.5))}%"></i><s></s></span><b class="mv">${p==null?'–':f1(p)+'%'}</b></td><td class="n">${f0(ty(c))}</td><td class="n">${g==null?'–':`${g>=100?'▲':'▼'} ${f1(Math.abs(g-100))}%`}</td><td class="n">${f0(ty(S(L,'do_dang')))}</td><td class="small">${esc(u.kind||'')}${u.read?` · <b class="wn">${u.read} ô cần soát</b>`:u.off?' · <b class="wn">chưa khớp dòng tổng</b>':' · số liệu khớp'}</td></tr>`}).join('')}</tbody></table></div><p class="small leg">Đơn vị tính: tỷ đồng. Vạch đen là mốc 100% kế hoạch. Bấm tên đơn vị để xem từng công trình và số gốc.</p>`;
+}
+/* thanh đơn có tên dài */
+function oneBars(rows){const mx=Math.max(1,...rows.map(r=>r.v));return `<div class="ob">${rows.map(r=>`<div data-tip="${esc(r.tip||r.name)}"><span class="obn">${esc(r.name)}</span><span class="small">${esc(r.sub)}</span><span class="obt"><i style="width:${r.v/mx*100}%"></i></span><b>${f0(ty(r.v))}</b></div>`).join('')}</div>`}
+
+function build(BM,U,DT,Y,opt){
+  opt=opt||{};
   const S=(l,k)=>l.reduce((a,r)=>a+(Number(r[k])||0),0);
   const all=u=>u.recs.concat(u.adj||[]);
   let out='';
@@ -55,6 +83,8 @@ function build(BM,U,DT,Y){
     out+=`<div class="dhead"><h3 class="dfind">Ước thực hiện GTSX năm ${Y.Y1} ${p1==null?'':'đạt '+f1(p1)+'% kế hoạch'+(p1>=100?' (vượt '+f1(p1-100)+'%)':'')}; kế hoạch năm ${Y.Y2} ${p2==null?'':(p2>=100?'tăng '+f1(p2-100)+'%':'giảm '+f1(100-p2)+'%')} so với ước thực hiện.</h3>
     <p class="small">Tổng hợp ${U.length} đơn vị, ${f0(n)} công trình. Đơn vị tính trong biểu đồ: tỷ đồng.</p></div>`;
     out+=kpis([{l:`Ước TH GTSX ${Y.Y1}`,v:f0(ty(th)),s:`tỷ đồng · đạt ${pcs(th,kh1)} KH`,hot:1},{l:`Ước TH doanh thu ${Y.Y1}`,v:f0(ty(dt)),s:`tỷ đồng · đạt ${pcs(dt,dt1)} KH`},{l:`Kế hoạch GTSX ${Y.Y2}`,v:f0(ty(kh2)),s:`tỷ đồng · bằng ${pcs(kh2,th)} ước TH`},{l:'GTSX dở dang chuyển sang',v:f0(ty(dd)),s:`tỷ đồng · ${f0(n)} công trình`}]);
+    out+=attention(BM,U,Y,S,all,opt);
+    out+=`<div class="dg">`+card('Bảng theo dõi các đơn vị','',board(BM,U,Y,S,all),true)+`</div>`;
     // theo khối/đơn vị
     const rows=[];const rowsP=[];
     BM.blockRows(U).forEach(x=>{if(x.type==='total')return;
@@ -72,12 +102,15 @@ function build(BM,U,DT,Y){
       .map(p=>({l:p.l,v:S(R.filter(p.f),'sx_nam')}));
     const XQ=R.filter(r=>r.sec==='A'||r.sec==='B');
     out+=`<div class="dg">`;
-    out+=card(`Mức hoàn thành kế hoạch GTSX ${Y.Y1} theo đơn vị`,`Ước thực hiện so với kế hoạch năm ${Y.Y1}`,pctBars(rowsP));
-    out+=card(`Ước TH ${Y.Y1} và kế hoạch ${Y.Y2} theo đơn vị`,'Giá trị sản xuất, tỷ đồng',pairBars(rows,`Ước TH ${Y.Y1}`,`KH ${Y.Y2}`));
+    out+=card(`Ước TH ${Y.Y1} và kế hoạch ${Y.Y2} theo đơn vị`,'Giá trị sản xuất, tỷ đồng',pairBars(rows,`Ước TH ${Y.Y1}`,`KH ${Y.Y2}`),1);
     out+=card(`Cơ cấu GTSX ước thực hiện ${Y.Y1} theo lĩnh vực`,'Phân loại theo mẫu BM 07',stack(parts.filter(p=>p.v>0)),true);
     out+=card('Xây lắp và rà phá bom mìn: trong và ngoài Quân đội',`GTSX ước thực hiện ${Y.Y1}`,donut([{l:'Trong Quân đội',v:S(XQ.filter(Q),'sx_nam'),c:'var(--c1)'},{l:'Ngoài Quân đội',v:S(XQ.filter(r=>!Q(r)),'sx_nam'),c:'var(--c2)'}],pcs(S(XQ.filter(Q),'sx_nam'),S(XQ,'sx_nam')),'trong Quân đội'));
     const kb=BM.SECTIONS.map(([L,n])=>({l:n,a:S(R.filter(r=>r.sec===L),'sx_nam'),b:S(R.filter(r=>r.sec===L),'kh2_sx')})).filter(x=>x.a||x.b);
     out+=card(`Kế hoạch ${Y.Y2} so với ước TH ${Y.Y1} theo lĩnh vực`,'Tỷ đồng',pairBars(kb.map(x=>({name:x.l,a:x.a,b:x.b})),`Ước TH ${Y.Y1}`,`KH ${Y.Y2}`));
+    const qs=['I','II','III','IV'].map((q,i)=>({name:'Quý '+q,a:S(R,'kh2_sx'+(i+1)),b:S(R,'kh2_dt'+(i+1))})),qt=qs.reduce((a,q)=>a+q.a,0);
+    if(qt>0)out+=card(`Kế hoạch ${Y.Y2} chia theo quý`,kh2-qt>kh2*.01?`Tỷ đồng. Còn ${f0(ty(kh2-qt))} tỷ GTSX các đơn vị chưa chia theo quý`:'Tỷ đồng',pairBars(qs,'GTSX','Doanh thu'));
+    const top=U.flatMap(u=>u.recs.map(r=>({r,u}))).filter(x=>x.r.sx_nam>0).sort((a,b)=>b.r.sx_nam-a.r.sx_nam).slice(0,8);
+    if(top.length)out+=card(`Công trình có GTSX lớn nhất năm ${Y.Y1}`,`Tỷ đồng. ${top.length} công trình chiếm ${pcs(top.reduce((a,x)=>a+x.r.sx_nam,0),th)} tổng GTSX`,oneBars(top.map(x=>({name:x.r.ten,sub:sn(x.u.name),v:x.r.sx_nam,tip:`${x.r.ten}: ước TH ${f0(ty(x.r.sx_nam))} tỷ, giá trị HĐ ${f0(ty(x.r.gt_hd))} tỷ`}))));
     out+=`</div>`;
   }
   if(DT&&DT.length){
@@ -128,6 +161,17 @@ const CSS=`
 .dn{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:center}
 .dn svg{width:100%;height:auto}.dnv{font:800 30px "Sofia Sans Condensed",sans-serif;fill:var(--ink)}.dns{font-size:12px;fill:var(--mute)}
 @media(max-width:600px){.dn{grid-template-columns:1fr}.dn svg{max-width:200px;margin:auto}.pbr,.prr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4em;font-size:13px}.dc{padding:14px}}
+
+.att{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px;background:var(--card)}.att h3{font-size:16px;margin-bottom:6px}
+.att ul{list-style:none;margin:0;padding:0}.att li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:9px 0 9px 14px;border-top:1px solid var(--line);position:relative}
+.att li:before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:4px;border-radius:2px;background:var(--c6)}.att li.hi:before{background:var(--c3)}.att li.md:before{background:var(--c2)}
+.att li b{display:block;font-size:15px}.att li button{flex:none;min-height:36px;padding:6px 14px}
+.bd{max-height:none;margin-top:8px}.bd table{font-size:14px}.bd th:nth-child(2),.bd th:nth-child(4),.bd th:nth-child(5),.bd th:nth-child(6){text-align:right}.bd td{vertical-align:middle;padding:7px 10px}.bd td .lk{font-size:14px;font-weight:600;min-height:24px}.bh td{font-weight:700;font-size:12.5px;color:var(--mute);background:var(--soft)}
+.mb{display:inline-block;position:relative;width:calc(100% - 62px);min-width:70px;height:12px;background:var(--soft);border-radius:3px;vertical-align:middle}.mb i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}.mb i.ok{background:var(--c1)}.mb i.mid{background:var(--c2)}.mb i.low{background:var(--c3)}
+.mb s{position:absolute;left:66.67%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}.mv{display:inline-block;width:56px;text-align:right;font-variant-numeric:tabular-nums;font-size:13.5px}.wn{color:var(--warn)}
+.ob{display:grid;gap:10px}.ob>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}.obn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ob .small{text-align:right}.obt{height:10px;background:var(--soft);border-radius:3px;align-self:center}.obt i{display:block;height:100%;background:var(--c1);border-radius:3px}.ob b{text-align:right;min-width:3em;font-variant-numeric:tabular-nums}
+.dflt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0}.dflt span{font-size:13px;color:var(--mute);font-weight:600}.dflt select{width:auto;min-width:190px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#0c1a12;color:#fff;font-size:13px;padding:7px 11px;border-radius:8px;max-width:320px;display:none}
 
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--c1:#3fcf7c;--c2:#ffd24d;--c3:#ff6b6b;--c4:#2f7a4c;--c5:#a8ecc0;--c6:#40564a;--c7:#8a6d10;--c8:#cfdcd4;--c9:#ff9d6b;--c10:#8fa197}}
 `;

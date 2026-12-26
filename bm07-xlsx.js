@@ -12,6 +12,7 @@ function build(ExcelJS,BM,units,opt){
   const col=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
   const roman=n=>{const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';m.forEach(([v,r])=>{while(n>=v){s+=r;n-=v}});return s};
 
+  const s0=wb.addWorksheet('Tong quan',{views:[{showGridLines:false}],pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0}});
   /* ---------- Sheet 1: BM 07 tổng hợp ---------- */
   const ws=wb.addWorksheet('BM 07 tong hop',{views:[{state:'frozen',xSplit:2,ySplit:10}],
     pageSetup:{paperSize:8,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.3,right:.3,top:.4,bottom:.4,header:.2,footer:.2},printTitlesRow:'7:10'}});
@@ -48,7 +49,8 @@ function build(ExcelJS,BM,units,opt){
     for(let c=0;c<NC;c++){
       let v=c===0?tt:valOf(rec,c);
       if(c===NC-1&&rec._adj)v=(v?v+'; ':'')+'Phần chênh giữa chi tiết và dòng tổng của đơn vị';
-      put(r,c,v,{b:1,nf:isN(c)?NUM:undefined,font:style.font||{},al:{vertical:'top',wrapText:!isN(c),horizontal:c===0||(c>=3&&c<=9&&c!==4&&c!==5)?'center':undefined},fill:style.fill});
+      put(r,c,v,{b:1,nf:isN(c)?NUM:undefined,font:style.font||{},al:{vertical:'top',wrapText:!isN(c),horizontal:c===0||(c>=3&&c<=9&&c!==4&&c!==5)?'center':undefined},fill:rec._doubt&&rec._doubt[KEYS[c]]?'FFFFEB84':style.fill});
+      if(rec._doubt&&rec._doubt[KEYS[c]])ws.getCell(r,c+1).note='Chưa đối chiếu bản gốc: '+rec._doubt[KEYS[c]];
     }
     r++;
   };
@@ -130,7 +132,11 @@ function build(ExcelJS,BM,units,opt){
       pct.forEach(([c,f])=>{v[c]={formula:f(at)}});
       v.forEach((y,c)=>{const cell=ws.getCell(at,c+1);cell.value=y;cell.font=st.font;cell.border=B;if(st.fill)cell.fill=st.fill;cell.alignment={vertical:'top',wrapText:c===1||c===noteIdx,horizontal:c===0?'center':undefined}});
     });
-    const t=pos[0];sumIdx.forEach(c=>{ws.getCell(t,c+1).value={formula:topRows.map(n=>L(c)+n).join('+')||'0'}});
+    // ghi sẵn kết quả công thức để điện thoại, phần xem trước cũng hiện số
+    const val=(at,c)=>{const v=ws.getCell(at,c+1).value;return v&&v.formula!=null?v.result||0:Number(v)||0};
+    rows.forEach((x,k)=>{if(x.type==='block')sumIdx.forEach(c=>{let a=0;for(let i=1;i<=x.n;i++)a+=val(pos[k]+i,c);const q=ws.getCell(pos[k],c+1);q.value={formula:q.value.formula,result:a}})});
+    const t=pos[0];sumIdx.forEach(c=>{ws.getCell(t,c+1).value={formula:topRows.map(n=>L(c)+n).join('+')||'0',result:topRows.reduce((a,n)=>a+val(n,c),0)}});
+    pct.forEach(([c,f])=>pos.forEach(at=>{const m=f(at).match(/([A-Z]+)\d+\/([A-Z]+)\d+\)$/),ix=q=>q.split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1,d=val(at,ix(m[2]));ws.getCell(at,c+1).value={formula:f(at),result:d?val(at,ix(m[1]))/d:''}}));
     return {end:r,fmt:(c,f)=>{for(let i=start;i<r;i++)ws.getCell(i,c+1).numFmt=f}};
   }
 
@@ -180,6 +186,27 @@ function build(ExcelJS,BM,units,opt){
       r4++;
     });
   });
+  /* ---------- Ô số chưa đối chiếu với bản scan, ảnh ---------- */
+  const td=units.flatMap(u=>(u.todo||[]).map(t=>({u,t})));
+  if(td.length){const s5=wb.addWorksheet('O so can soat');s5.columns=[{width:6},{width:28},{width:40},{width:56},{width:36},{width:18},{width:38}];
+    ['STT','Đơn vị','Tệp nguồn','Công trình','Chỉ tiêu','Số đọc được','Lý do'].forEach((h,i)=>{const c=s5.getCell(1,i+1);c.value=h;c.font={...F,bold:true};c.border=B;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFD9EAD3'}}});
+    td.forEach(({u,t},i)=>[i+1,u.name,u.file,t.ten,t.label,t.raw,t.why].forEach((v,k)=>{const c=s5.getCell(i+2,k+1);c.value=v;c.font=F;c.border=B;c.alignment={vertical:'top',wrapText:k>1};if(typeof v==='number'&&k)c.numFmt='#,##0.##'}))}
+  /* ---------- Trang tổng quan: số chính, biểu đồ, điểm cần chú ý ---------- */
+  s0.columns=Array.from({length:10},()=>({width:11.5}));
+  const p0=(r,c1,c2,v,o={})=>{s0.mergeCells(r,c1,r,c2);const c=s0.getCell(r,c1);c.value=v;c.font={...F,size:o.s||11,bold:!!o.b,italic:!!o.i,color:o.c?{argb:o.c}:undefined};c.alignment={horizontal:o.al||'left',vertical:'middle',wrapText:true};if(o.nf)c.numFmt=o.nf;if(o.fill)for(let q=c1;q<=c2;q++)s0.getCell(r,q).fill={type:'pattern',pattern:'solid',fgColor:{argb:o.fill}};return c};
+  const T0=k=>S(all,k),k1=T0('kh1_sx'),th=T0('sx_nam'),d1=T0('kh1_dt'),dn=T0('dt_nam'),k2=T0('kh2_sx'),d2=T0('kh2_dt'),dd=T0('do_dang'),pc=(a,b)=>b?(a/b*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%':'–';
+  p0(1,1,10,`TỔNG QUAN SỐ LIỆU THỰC HIỆN NĂM ${Y.Y1}, KẾ HOẠCH NĂM ${Y.Y2}`,{b:1,s:15,al:'center'});s0.getRow(1).height=28;
+  p0(2,1,10,`Tổng hợp ${units.length} đơn vị, ${all.filter(x=>!x._adj).length.toLocaleString('vi-VN')} công trình. Đơn vị tính: tỷ đồng`,{i:1,al:'center'});
+  const REF=c=>`'Tong hop theo don vi'!${c}5/1000`;
+  [[`Ước TH GTSX ${Y.Y1}`,'G',th,`đạt ${pc(th,k1)} KH`],[`Ước TH doanh thu ${Y.Y1}`,'H',dn,`đạt ${pc(dn,d1)} KH`],[`KH GTSX ${Y.Y2}`,'L',k2,`bằng ${pc(k2,th)} ước TH`],[`KH doanh thu ${Y.Y2}`,'M',d2,`bằng ${pc(d2,dn)} ước TH`],['GTSX dở dang','K',dd,'chuyển sang năm sau']].forEach(([l,c,v,s],i)=>{const a=i*2+1,f=i?'FFF1F6F2':'FFC6E0B4';p0(4,a,a+1,l,{al:'center',fill:f});p0(5,a,a+1,{formula:REF(c),result:v/1000},{b:1,s:20,al:'center',nf:'#,##0',fill:f});p0(6,a,a+1,s,{al:'center',i:1,fill:f})});
+  s0.getRow(5).height=32;let r0=8;
+  const low=units.map(u=>{const L=listOf(u);return {n:u.name,a:S(L,'kh1_sx'),b:S(L,'sx_nam')}}).filter(x=>x.a>0&&x.b/x.a<.8).sort((a,b)=>a.b/a.a-b.b/b.a),bad=units.filter(u=>(u.issues||[]).some(i=>/chưa khớp dòng tổng/.test(i.t))),nt=[];
+  if(td.length)nt.push(`Còn ${td.length} ô số đọc từ bản scan, ảnh chụp chưa đối chiếu (ô nền vàng ở trang BM 07, danh sách ở trang "O so can soat").`);
+  if(low.length)nt.push(`${low.length} đơn vị ước đạt dưới 80% kế hoạch: ${low.map(x=>`${x.n} (${pc(x.b,x.a)})`).join(', ')}.`);
+  if(bad.length)nt.push(`${bad.length} đơn vị có chi tiết công trình chưa khớp dòng tổng: ${bad.map(u=>u.name).join(', ')}.`);
+  if(nt.length){p0(r0++,1,10,'Điểm cần chú ý',{b:1,s:13});nt.forEach(t=>{p0(r0,1,10,'- '+t);s0.getRow(r0).height=16*Math.ceil(t.length/105)+2;r0++});r0++}
+  (opt.charts||[]).forEach(c=>{const id=wb.addImage({base64:c.png,extension:'png'}),w=800,h=Math.round(c.h*w/c.w);s0.addImage(id,{tl:{col:0.1,row:r0-1},ext:{width:w,height:h}});r0+=Math.ceil(h/20)+1});
+  wb.calcProperties={fullCalcOnLoad:true};
   return wb;
 }
 const api={build};

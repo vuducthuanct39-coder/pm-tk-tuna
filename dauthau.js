@@ -110,7 +110,8 @@ function parseSheet(ws,XLSX,kind,opt){
   const sum=recs.reduce((a,x)=>a+(x.gia_tri||0),0);
   if(total!=null&&Math.abs(total-sum)>Math.max(1,Math.abs(total)*1e-4))notes.push(`Tổng các dòng chi tiết ${Math.round(sum).toLocaleString('vi-VN')} khác dòng Tổng cộng của đơn vị ${Math.round(total).toLocaleString('vi-VN')} (triệu đồng)`);
   if(sc.scale!==1)notes.push(`Đã quy đổi từ ${sc.unit} sang triệu đồng`);
-  return {recs,total,scale:sc,notes,header:f.h+1};
+  let yr=0;for(let i=f.h-1;i>=0&&!yr;i--){const y=(nd((rows[i]||[]).map(S).join(' ')).match(/nam (20\d\d)/)||[])[1];if(y)yr=+y}
+  return {recs,total,scale:sc,notes,header:f.h+1,yr};
 }
 /* chọn sheet KQ năm Y1 và KH năm Y2 */
 function pickSheets(wb,XLSX,Y){
