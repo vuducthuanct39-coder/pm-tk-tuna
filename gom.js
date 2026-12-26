@@ -213,12 +213,12 @@ function shape(P){
 function agg(P,l){ // cộng một nhóm bản ghi
   if(P.noSum&&l.length>1&&l.some(r=>r.k!==l[0].k))return P.cols.map(c=>c.t==='n'?null:'');   // các chỉ tiêu khác nhau (GTSX, doanh thu…): không cộng dồn
   const v=P.cols.map(c=>{if(c.t!=='n')return '';const x=l.map(r=>r.v[c.i]).filter(isN);if(!x.length)return null;if(c.pct||c.avg)return l.length===1||x.length===1?x[0]:null;return x.reduce((a,b)=>a+b,0)});
-  P.cols.forEach(c=>{if(c.pct){if(c.ra!=null){const g=l.filter(r=>isN(r.v[c.rb])),A=g.reduce((a,r)=>a+(isN(r.v[c.ra])?r.v[c.ra]:0),0),Bb=g.reduce((a,r)=>a+r.v[c.rb],0);v[c.i]=Bb?A/Bb*100:null}else if(l.length>1)v[c.i]=null}else if(c.avg&&l.length>1)v[c.i]=null});
+  P.cols.forEach(c=>{if(c.pct){if(c.ra!=null){const g=c.raw?l:l.filter(r=>isN(r.v[c.rb])),A=g.reduce((a,r)=>a+(isN(r.v[c.ra])?r.v[c.ra]:0),0),Bb=g.reduce((a,r)=>a+(r.v[c.rb]||0),0);v[c.i]=Bb&&g.some(r=>isN(r.v[c.ra]))?A/Bb*100:null}else if(l.length>1)v[c.i]=null}else if(c.avg&&l.length>1)v[c.i]=null});
   return v;
 }
 /* Bảng để hiện, để xuất Excel, Word: cùng một nội dung */
 function view(P,kind,o={}){
-  if(P.lv)return root.GOMLV.view(P,kind,o);
+  if(P.fixV&&kind!=='ds')return P.fixV;if(P.lv)return root.GOMLV.view(P,kind,o);
   kind=P.views.some(v=>v[0]===kind)?kind:P.best;
   const q=nd(o.find||''),hid=o.hide||new Set(),M=P.M.filter(c=>!hid.has(c.i));
   let per=null,R=P.recs;if(P.pers.length>1&&kind!=='ky'){per=P.pers.find(p=>p.k===o.per)||P.pers[P.pers.length-1];R=R.filter(r=>r.per&&r.per.k===per.k)}
@@ -270,6 +270,7 @@ function view(P,kind,o={}){
 }
 /* nhận xét ngắn từ số liệu, dùng chung cho màn hình, Excel, Word */
 function remarks(P,o={}){
+  if(P.rem)return P.rem;if(P.pre&&!o.raw)return P.pre.concat(P.recs.length?remarks(P,{raw:1}):[]);
   if(P.lv)return root.GOMLV.remarks(P);
   const L=[],m=P.main;if(!m)return [`Danh sách gồm ${P.recs.length} dòng của ${P.orgs.length||1} đơn vị.`];
   const per=P.pers[P.pers.length-1],R=P.pers.length>1?P.recs.filter(r=>r.per&&r.per.k===per.k):P.recs,u=m.unit?' '+m.unit.l:'',nm=c=>c.show.charAt(0).toLocaleLowerCase('vi')+c.show.slice(1);
@@ -280,7 +281,7 @@ function remarks(P,o={}){
     const s=g.filter(x=>isN(x.a[m.i])).sort((a,b)=>b.a[m.i]-a.a[m.i]);if(s.length>2&&T[m.i]>0&&s[0].a[m.i]>s[1].a[m.i])L.push(`Cao nhất là ${s[0].n} (${fm(s[0].a[m.i])}${u}, chiếm ${f1(s[0].a[m.i]/T[m.i]*100)}%); thấp nhất là ${s[s.length-1].n} (${fm(s[s.length-1].a[m.i])}${u}).`);
   }
   const kh=P.M.find(c=>c.q.w.includes('kehoach')&&!c.pct),th=kh&&P.M.find(c=>c.q.w.includes('thuchien')&&!c.pct&&c.q.w.filter(w=>w!=='thuchien').join()===kh.q.w.filter(w=>w!=='kehoach').join())||(kh&&P.M.filter(c=>c.q.w.includes('thuchien')&&!c.pct).length===1&&P.M.find(c=>c.q.w.includes('thuchien')&&!c.pct));
-  if(kh&&th&&T[kh.i]>0&&!mixU){L.push(`${th.show} đạt ${f1(T[th.i]/T[kh.i]*100)}% so với ${nm(kh)}.`);const it=(g.length>1?g:R.map(r=>({n:r.name,a:r.v}))).filter(x=>x.a[kh.i]>0&&isN(x.a[th.i])).map(x=>({n:x.n,p:x.a[th.i]/x.a[kh.i]*100})),lo=it.filter(x=>x.p<80).sort((a,b)=>a.p-b.p),hi=it.filter(x=>x.p>=100);
+  const yr=c=>(/20\d\d/.exec(c.show)||[''])[0];if(kh&&th&&yr(kh)===yr(th)&&T[kh.i]>0&&isN(T[th.i])&&!mixU){const tc=P.cols.find(c=>c.ra===th.i&&c.rb===kh.i);L.push(`${th.show} đạt ${f1(tc&&isN(T[tc.i])?T[tc.i]:T[th.i]/T[kh.i]*100)}% so với ${nm(kh)}.`);const it=(g.length>1?g:P.noItem?[]:R.map(r=>({n:r.name.length>70?r.name.slice(0,70).replace(/\s+\S*$/,'')+'…':r.name,a:r.v}))).filter(x=>x.a[kh.i]>0&&isN(x.a[th.i])).map(x=>({n:x.n,p:x.a[th.i]/x.a[kh.i]*100})),lo=it.filter(x=>x.p<80).sort((a,b)=>a.p-b.p),hi=it.filter(x=>x.p>=100);
     if(hi.length)L.push(`Đạt, vượt kế hoạch (${hi.length}): ${hi.slice(0,8).map(x=>`${x.n} (${f1(x.p)}%)`).join('; ')}${hi.length>8?' …':''}.`);if(lo.length)L.push(`Đạt dưới 80% kế hoạch (${lo.length}): ${lo.slice(0,8).map(x=>`${x.n} (${f1(x.p)}%)`).join('; ')}${lo.length>8?' …':''}.`);P.low=lo.map(x=>x.n)}
   if(P.pers.length>1&&!m.avg){const V=view(P,'ky'),nP=P.pers.length,D=V.rows.filter(r=>r.ty==='d'),E=D.filter(r=>isN(r.c[2+nP])),p0=P.pers[nP-2],t=V.rows.find(r=>r.ty==='tot'),d=E.length?(m.pct?(t||E[0]).c[2+nP]:E.reduce((a,r)=>a+r.c[2+nP],0)):null,only=E.length<D.length?`, tính trên ${E.length} ${P.orgs.length>1?'đơn vị':'dòng'} có số liệu cả hai kỳ`:'';if(isN(d))L.push(`So với ${low(p0.l)}${only}: ${d>0?'tăng':d<0?'giảm':'không thay đổi'}${d?` ${fm(Math.abs(d))}${m.pct?' điểm %':u}`:''}.`);
     const S=V.rows.filter(r=>r.ty==='d'&&isN(r.c[2+nP])).sort((a,b)=>a.c[2+nP]-b.c[2+nP]);if(S.length>2&&S[0].c[2+nP]<0)L.push(`Giảm nhiều nhất: ${S[0].c[1]} (${fm(S[0].c[2+nP])}${m.pct?'':u}).`)}

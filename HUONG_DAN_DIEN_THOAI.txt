@@ -10,4 +10,15 @@ Sau đó tắt mạng vẫn mở được từ biểu tượng TUNA THỐNG KÊ 
 
 Trên điện thoại chọn được nhiều tệp một lúc (Excel, Word, PDF, ảnh, ảnh chụp từ máy ảnh); không chọn được cả thư mục.
 Nhận dạng ảnh trên điện thoại chậm hơn máy tính (khoảng 30 đến 90 giây một trang).
+Cập nhật: mở phần mềm khi có mạng, chờ khoảng 1 phút, đóng hẳn rồi mở lại là có bản mới. Số liệu đã lưu được giữ.
+
+Ô "Yêu cầu" (ngay dưới chỗ nạp tệp)
+- Gõ điều cần lấy bằng câu tiếng Việt thường rồi bấm "Thực hiện yêu cầu". Để trống thì phần mềm tự sàng lọc như trước. Mỗi dòng là một yêu cầu.
+- Ví dụ: "Quân số tháng 12 theo đơn vị, xếp từ cao xuống thấp, xuất Word"; "Đơn vị nào chưa đạt kế hoạch doanh thu"; "5 công trình có giá trị hợp đồng cao nhất";
+  "Kinh phí quý 4 các đơn vị trừ 116, đơn vị tính tỷ đồng"; "So sánh quân số tháng 11 với tháng 12".
+- Kết quả ghi rõ phần mềm đã hiểu gì; phần nào chưa hiểu hoặc chưa có số liệu thì báo riêng, không tự đoán.
+- Đếm người trong ảnh: gõ "Đếm số người trong ảnh, phân loại theo màu quần áo" rồi nạp hoặc chụp ảnh. Khung xanh là đã đếm, khung vàng là chưa chắc.
+  Bấm "Đúng", "Bỏ", sửa màu, hoặc "Thêm người bị sót" rồi bấm vào ảnh; bảng tự tính lại. Người ở xa, bị che khuất dễ sót; ánh đèn màu làm lệch màu áo.
+  Phần mềm chỉ đếm và xem màu quần áo, không nhận diện là ai. Ảnh xử lý ngay trên máy.
+
 Tệp kết quả: Android lưu vào Tải xuống hoặc mở bảng chia sẻ; iPhone mở bảng chia sẻ để lưu vào Tệp hoặc gửi Zalo, thư.

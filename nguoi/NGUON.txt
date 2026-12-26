@@ -1,0 +1,1 @@
+nguoi.onnx: YOLOX-tiny (Megvii, Apache-2.0). ao.onnx: MediaPipe selfie multiclass 256 (Google, Apache-2.0). ort*: onnxruntime-web 1.17.3 (Microsoft, MIT).

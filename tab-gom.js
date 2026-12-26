@@ -186,5 +186,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset,P=cur();if(!
 let ft=0;document.addEventListener('input',e=>{if(e.target.id!=='gFind')return;clearTimeout(ft);const v=e.target.value,P=cur();ft=setTimeout(()=>{if(!P)return;opt(P).find=v;renderTopic(P)},250)});
 $('gXlsx').onclick=()=>xlsx().catch(e=>{host.toast('Lỗi tạo Excel: '+e.message);console.error(e)});
 $('gDocx').onclick=()=>docx().catch(e=>{host.toast('Lỗi tạo Word: '+e.message);console.error(e)});
-return {state,setState,reloadStore(){Object.assign(fixes,store.get('fixes',{}));Object.assign(dec,store.get('lv',{}));Object.assign(orgs,store.get('lvorg',{}))},T,docs,get F(){return F},addText,add,removeFile,clear,run,render,facts,get G(){return G},get sel(){return sel},pick(id){sel=id;picked=true}};
+/* cho ô "Yêu cầu": lập lại các biểu từ một phần tệp, không đụng tới biểu đang xem */
+function subset(ok){const tt=T.filter(t=>ok({name:t.file,kind:t.kind})).map(t=>({...t})),dd=docs.filter(d=>ok({name:d.file,kind:d.kind})).map(d=>({...d,D:{...d.D,facts:d.D.facts.map(f=>({...f}))}})),o={force,extra:[],bm:[],dec,orgs,per:window.KY&&KY.cur?KY.cur.per:null};return window.GOMLV&&dd.length?GOMLV.run(tt,dd,o).G:GOM.run(tt,o)}
+return {info:()=>host?host.info():{},subset,tab,chart,png,spec,esc,fn,state,setState,reloadStore(){Object.assign(fixes,store.get('fixes',{}));Object.assign(dec,store.get('lv',{}));Object.assign(orgs,store.get('lvorg',{}))},T,docs,get F(){return F},addText,add,removeFile,clear,run,render,facts,get G(){return G},get sel(){return sel},pick(id){sel=id;picked=true}};
 })();

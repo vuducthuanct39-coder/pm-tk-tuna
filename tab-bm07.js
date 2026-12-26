@@ -93,7 +93,7 @@ async function load(list,o={}){
   Object.values(G).concat(pics.filter(x=>x.files).map(x=>{const l=x.files.map(f=>({f,path:(dirOf(x.path)?dirOf(x.path)+'/':'')+f.name,batch:x.batch}));l[0].ocr=x.ocr;l[0].path=x.path;return l})).forEach(l=>{if(l.length>1)l.sort((a,b)=>a.f.name.localeCompare(b.f.name,'vi',{numeric:true}));const f=folderOf(l[0].path),named=l.some(x=>isBM(x.f.name)||isDT(x.f.name));
     if(f&&have().has(f)&&!few&&l.every(x=>isBM(x.f.name))){src(l[0],{role:'BM 07',state:'skip',msg:'Đã có bản Excel của đơn vị'});return}
     if(l.length>1)l[0].files=l.map(x=>x.f);
-    const e=src(l[0],{name:l.length>1?`${l.length} ảnh: ${l[0].f.name} … ${l[l.length-1].f.name}`:l[0].f.name,files:l.map(x=>x.f)});hold(e,l.map(x=>async()=>x.f),'Ảnh',few||named)});
+    const e=src(l[0],{name:l.length>1?`${l.length} ảnh: ${l[0].f.name} … ${l[l.length-1].f.name}`:l[0].f.name,files:l.map(x=>x.f)});if(window.YC&&YC.wantsPhoto()&&!named&&!l[0].ocr){e.imgs=l.map(x=>async()=>x.f);e.state='none';e.role='';e.photo=1;e.msg='Ảnh để đếm người, không đọc số liệu';return}hold(e,l.map(x=>async()=>x.f),'Ảnh',few||named)});
   $('bBar').classList.add('hide');dedupe();
   $('bMsg').textContent='';if(old.length)toast(`${old.length} tệp Word đời cũ (.doc) chưa đọc được, Anh lưu thành .docx rồi nạp lại`,7000);
   render();if(offOK()||Q.some(q=>q.s.x.ocr))runQueue();
@@ -261,7 +261,11 @@ function generic(){
     info:()=>({formal:$('bStyle').value==='f',...Object.fromEntries([['top','bTop'],['org','bOrg'],['no','bNo'],['place','bPlace'],['sign','bSign'],['name','bName'],['eval','bEval'],['task','bTask'],['recv','bRecv']].map(([k,i])=>[k,$(i).value.trim()]))}),
     swap(a,b){const g=x=>x==='bm'?'bm':'gen';if(g(a)===g(b))return;texts[g(a)]=[$('bEval').value,$('bTask').value];[$('bEval').value,$('bTask').value]=texts[g(b)]||['','']}});
 }
+function ycDraw(){if(window.YC)YC.render({Y:years(),bm:active(),dt:DTL(),all,src:SRC,toast,save,stamp,busy:()=>qRun||!$('bBar').classList.contains('hide'),info:()=>GU.info(),touch(){window.KY&&KY.touch()}})}
 function render(){
+  render0();ycDraw();
+}
+function render0(){
   const has=U.length>0||DTL().length>0;
   renderSrc();generic();const onBM=has&&GU.sel==='bm',any=has||GU.G.topics.length>0;
   ['bS2','bS3'].forEach(id=>$(id).classList.toggle('hide',!onBM));$('bS4').classList.toggle('hide',!any);$('bOpt').classList.toggle('hide',!U.length);$('bDashEmpty').classList.toggle('hide',any);$('bDash').classList.toggle('hide',!has);
@@ -338,13 +342,13 @@ function renderSrc(){
   const el=$('bSrc');el.classList.toggle('hide',!SRC.length);if(!SRC.length)return;
   const wait=SRC.filter(e=>e.state==='wait'),busy=SRC.some(e=>e.state==='busy');
   const cnt=k=>SRC.filter(e=>e.kind===k).length;
-  const act=e=>e.state==='wait'&&(sample||offOK())&&!qRun?`<button data-bocr="${e.id}">${sample?'Đọc bằng Claude':'Nhận dạng'}</button>`:e.state==='none'&&e.text&&sample?`<button data-gtext="${e.id}">Claude lấy số liệu trong lời văn</button>`:'',rm=e=>window.KY&&KY.on&&e.state!=='busy'?`<button class="rmf" data-rmf="${esc(e.path)}" aria-label="Bỏ tệp ${esc(e.name)}">Bỏ</button>`:'';
+  const act=e=>(e.state==='wait'||e.photo&&e.state==='none'&&!YC.wantsPhoto())&&(sample||offOK())&&!qRun?`<button data-bocr="${e.id}">${sample?'Đọc bằng Claude':'Nhận dạng'}</button>`:e.state==='none'&&e.text&&sample?`<button data-gtext="${e.id}">Claude lấy số liệu trong lời văn</button>`:'',rm=e=>window.KY&&KY.on&&e.state!=='busy'?`<button class="rmf" data-rmf="${esc(e.path)}" aria-label="Bỏ tệp ${esc(e.name)}">Bỏ</button>`:'';
   const T={ok:['ok','Đã nhận'],busy:['warn','Đang đọc'],wait:['warn','Chờ'],skip:['','Không cần'],none:['','Không dùng'],err:['err','Lỗi']};
   const first=e=>({err:0,busy:1,wait:2,none:3,ok:4,skip:5}[e.state]);
   el.innerHTML=`<div class="srch"><b>Đã nạp ${SRC.length} tệp</b>${['Excel','Word','PDF','PDF scan','Ảnh'].filter(cnt).map(k=>`<span class="kd k${RANK[k]}">${k} ${cnt(k)}</span>`).join('')}
     <span style="flex:1"></span>${wait.length&&(sample||offOK())&&!qRun?`<button class="pri" data-ocrall="1">Nhận dạng ${wait.length} bản scan, ảnh</button>`:''}${qRun&&Q.length?'<button data-ocrstop="1">Dừng sau tệp này</button>':''}</div>
     ${wait.length&&!sample&&!offOK()?'<p class="note small">Bản scan, ảnh cần bộ nhận dạng chữ: dùng bản cài trên máy hoặc bản điện thoại.</p>':''}
-    <details ${SRC.length<=8||busy||wait.length?'open':''}><summary class="small">Danh sách tệp</summary><ul class="files srcl">${SRC.slice().sort((a,b)=>first(a)-first(b)).map(e=>`<li><span class="kd k${RANK[e.kind]}">${esc(e.kind)}</span><span class="nm" title="${esc(e.path)}">${esc(e.name)}</span><span class="small">${esc(e.role)}</span><span class="small sm" data-sm="${e.id}">${esc(e.msg)}</span><span class="tag ${T[e.state][0]}">${T[e.state][1]}</span>${act(e)}${rm(e)}</li>`).join('')}</ul></details>`;
+    <details ${SRC.length<=8||busy||wait.length?'open':''}><summary class="small">Danh sách tệp</summary><ul class="files srcl">${SRC.slice().sort((a,b)=>first(a)-first(b)).map(e=>`<li><span class="kd k${RANK[e.kind]}">${esc(e.kind)}</span><span class="nm" title="${esc(e.path)}">${esc(e.name)}</span><span class="small">${esc(e.role)}</span><span class="small sm" data-sm="${e.id}">${esc(e.msg)}</span><span class="tag ${e.photo&&e.state==='none'?'ok':T[e.state][0]}">${e.photo&&e.state==='none'?'Đếm người':T[e.state][1]}</span>${act(e)}${rm(e)}</li>`).join('')}</ul></details>`;
 }
 
 /* ---------- soát ô số với bản gốc ---------- */
@@ -629,7 +633,7 @@ $('bDrop').addEventListener('drop',async e=>{
   if(ents.length){for(const en of ents)await walkEntry(en,'',out)}else [...e.dataTransfer.files].forEach(f=>out.push({f,path:f.name}));
   addFiles(out);
 });
-const clearAll=()=>{GU.clear();Object.keys(onSet).forEach(k=>delete onSet[k]);['gen','bm'].forEach(k=>delete texts[k]);$('bEval').value='';$('bTask').value='';U.length=0;SRC.length=0;Q.length=0;qStop=true;Object.keys(DTM).forEach(k=>delete DTM[k]);mapFor=null;years.set=false;$('bMsg').textContent='';$('bMap').classList.add('hide');render()};
+const clearAll=()=>{GU.clear();if(window.YC)YC.clear();Object.keys(onSet).forEach(k=>delete onSet[k]);['gen','bm'].forEach(k=>delete texts[k]);$('bEval').value='';$('bTask').value='';U.length=0;SRC.length=0;Q.length=0;qStop=true;Object.keys(DTM).forEach(k=>delete DTM[k]);mapFor=null;years.set=false;$('bMsg').textContent='';$('bMap').classList.add('hide');render()};
 $('bClear').onclick=clearAll;
 const reparseAll=()=>{U.forEach(u=>{if(!u.err&&u.wb)parse(u)});render()};
 $('bBal').onchange=reparseAll;$('bY1').onchange=()=>{years.set=true;reparseAll()};$('bY2').onchange=()=>{years.set=true;reparseAll()};
@@ -668,8 +672,8 @@ function fileInfo(b){
 const FORM=['bY1','bY2'];
 if(window.KY)KY.start({load,render,toast,save,stamp,clear:clearAll,drop(p){dropPath(p);dedupe();render()},has:()=>SRC.length>0,orgs:orgsNow,info:fileInfo,
   idle:async()=>{while(qRun)await new Promise(r=>setTimeout(r,120))},
-  state:()=>({y:years.set?FORM.map(k=>$(k).value):null,bal:$('bBal').checked,on:{...onSet},gu:GU.state(),tx:[$('bEval').value,$('bTask').value],tx2:{...texts}}),
-  setState(s){if(!s)return;if(s.y){FORM.forEach((k,i)=>$(k).value=s.y[i]);years.set=true}$('bBal').checked=s.bal!==false;Object.assign(onSet,s.on||{});GU.setState(s.gu);if(s.tx){$('bEval').value=s.tx[0];$('bTask').value=s.tx[1]}Object.assign(texts,s.tx2||{});if(U.length)dedupe()},
+  state:()=>({y:years.set?FORM.map(k=>$(k).value):null,bal:$('bBal').checked,on:{...onSet},gu:GU.state(),yc:window.YC&&YC.state(),tx:[$('bEval').value,$('bTask').value],tx2:{...texts}}),
+  setState(s){if(!s)return;if(s.y){FORM.forEach((k,i)=>$(k).value=s.y[i]);years.set=true}$('bBal').checked=s.bal!==false;Object.assign(onSet,s.on||{});GU.setState(s.gu);if(window.YC)YC.setState(s.yc);if(s.tx){$('bEval').value=s.tx[0];$('bTask').value=s.tx[1]}Object.assign(texts,s.tx2||{});if(U.length)dedupe()},
   reloadStore(){Object.assign(fixes,store.get('fixes',{}));Object.assign(memo,store.get('units',{}));GU.reloadStore()}});
 ['bEval','bTask'].forEach(k=>$(k).addEventListener('change',()=>window.KY&&KY.touch()));
 $('bXlsx').onclick=exportXlsx;
@@ -679,6 +683,7 @@ $('bAi').onclick=aiWrite;
 const keep=['bTop','bOrg','bNo','bPlace','bSign','bName','bStyle','bRecv'];
 const meta=store.get('meta',{});keep.forEach(k=>{if(meta[k]!=null)$(k).value=meta[k]});
 keep.forEach(k=>$(k).addEventListener('change',()=>store.set('meta',Object.fromEntries(keep.map(x=>[x,$(x).value])))));
+ycDraw();
 if(window.claude?.use){
   claude.use('sample').then(x=>{sample=x;$('bAi').classList.toggle('hide',!x);render()});
   claude.use('downloads').then(x=>{dl=x});

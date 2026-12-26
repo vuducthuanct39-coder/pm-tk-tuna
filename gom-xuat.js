@@ -82,7 +82,7 @@ async function docx(D,topics,o){
   const one=topics.length===1,pl0=one?perL(topics[0].P,topics[0].V):'';
   k.push(p('BÁO CÁO',{al:A.CENTER,bold:1,b:o.formal?360:0,a:0}),p(one?`Tổng hợp ${low(topics[0].P.name)}${pl0?', '+low(pl0):''}`:`Tổng hợp số liệu báo cáo của các đơn vị`,{al:A.CENTER,bold:1,a:0}),p('──────────',{al:A.CENTER,size:16,a:240}));
   const orgs=[...new Set(topics.flatMap(({P})=>P.orgs))],bad=[...new Set(topics.flatMap(({P})=>P.issues.filter(x=>x.lv==='warn').map(x=>x.t)))];
-  k.push(p(`Trên cơ sở số liệu báo cáo của ${orgs.length||1} cơ quan, đơn vị, ${orgS} tổng hợp, báo cáo như sau:`,{ind:1}));
+  k.push(p(o.intro?o.intro.replace('{org}',orgS):`Trên cơ sở số liệu báo cáo của ${orgs.length||1} cơ quan, đơn vị, ${orgS} tổng hợp, báo cáo như sau:`,{ind:1}));
   k.push(p('I. KẾT QUẢ TỔNG HỢP',{bold:1,b:120,kn:1}));
   topics.forEach(({P:X,V,chart},i)=>{const pl=perL(X,V);if(!one)k.push(p(`${i+1}. ${X.name}${pl?' ('+low(pl)+')':''}`,{bold:1,b:120,kn:1}));
     G().remarks(X).forEach(t=>k.push(p((one?'':'- ')+t,{ind:1})));
@@ -91,11 +91,11 @@ async function docx(D,topics,o){
     const [t,cut]=tab(v);k.push(t);if(cut.length)ex+=cut.length>6?`${ex?' ':''}Còn ${cut.length} cột không in tại đây, xem phụ lục Excel.`:`${ex?' ':''}Các cột không in tại đây: ${cut.reverse().join(', ')}.`;if(v.miss)ex+=(ex?' ':'')+v.miss;if(ex)k.push(p(ex,{it:1,size:24,b:60}));
     if(o.formal&&chart&&D.ImageRun)k.push(new P({alignment:A.CENTER,spacing:{before:160,after:120},children:[new D.ImageRun({data:Uint8Array.from(atob(chart.png),x=>x.charCodeAt(0)),transformation:{width:600,height:Math.round(chart.h*600/chart.w)}})]}))});
   k.push(p('II. KẾT QUẢ RÀ SOÁT SỐ LIỆU',{bold:1,b:240,kn:1}));
-  if(bad.length){k.push(p('Qua rà soát, có các nội dung cần kiểm tra lại:',{ind:1}));bad.slice(0,12).forEach(t=>k.push(p(`- ${t}.`,{ind:1})));if(bad.length>12)k.push(p(`Còn ${bad.length-12} nội dung khác, chi tiết tại phụ lục Excel kèm theo.`,{ind:1}))}else k.push(p('Số liệu các biểu khớp với dòng tổng cộng do đơn vị báo cáo, không có số liệu trùng lặp.',{ind:1}));
+  if(bad.length){k.push(p('Qua rà soát, có các nội dung cần kiểm tra lại:',{ind:1}));bad.slice(0,12).forEach(t=>k.push(p(`- ${t}.`,{ind:1})));if(bad.length>12)k.push(p(`Còn ${bad.length-12} nội dung khác, chi tiết tại phụ lục Excel kèm theo.`,{ind:1}))}else k.push(p(o.okText||'Số liệu các biểu khớp với dòng tổng cộng do đơn vị báo cáo, không có số liệu trùng lặp.',{ind:1}));
   let s=3;const RM=['','I','II','III','IV','V'],sp=t=>t.split(/\n+/).map(x=>x.trim()).filter(Boolean);
   if(o.eval){k.push(p(`${RM[s++]}. ĐÁNH GIÁ CHUNG`,{bold:1,b:240,kn:1}));sp(o.eval).forEach(x=>k.push(p(x,{ind:1})))}
-  k.push(p(`${RM[s++]}. NHIỆM VỤ THỜI GIAN TỚI`,{bold:1,b:240,kn:1}));
-  if(o.task)sp(o.task).forEach(x=>k.push(p(x,{ind:1})));
+  if(!o.noTask||o.task)k.push(p(`${RM[s++]}. NHIỆM VỤ THỜI GIAN TỚI`,{bold:1,b:240,kn:1}));
+  if(o.noTask&&!o.task);else if(o.task)sp(o.task).forEach(x=>k.push(p(x,{ind:1})));
   else{const t=[],lowU=[...new Set(topics.flatMap(({P})=>P.low||[]))].filter(x=>orgs.includes(x)),chk=orgs.filter(g=>bad.some(b=>b.includes(g)));
     t.push(`Chỉ huy các đơn vị: chịu trách nhiệm về số liệu đã báo cáo; tiếp tục chỉ đạo thực hiện các chỉ tiêu nêu tại Mục I, báo cáo đúng biểu, đúng thời hạn.`);
     if(lowU.length)t.push(`Các đơn vị đạt dưới 80% kế hoạch (${lowU.join(', ')}): làm rõ nguyên nhân, có biện pháp bảo đảm hoàn thành kế hoạch, báo cáo về ${orgS}.`);
